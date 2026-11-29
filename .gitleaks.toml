@@ -18,11 +18,16 @@ paths = [
   # Frontend route tests use fake tokens in URLs and request bodies
   # (e.g. `/auth/verify?token=abc1234567890`); none is a credential.
   '''apps/web/src/.*\.test\.tsx$''',
+  # Admin route tests use the public RFC 6238 TOTP test vector as a fixture
+  # (e.g. `secret: 'GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQ'`); not a credential.
+  '''apps/admin/src/.*\.test\.tsx$''',
 ]
 
-# Words that appear in docs and are not secrets.
+# Words and fixtures that appear in docs/tests and are not secrets.
 regexes = [
   '''change-me-to-a-long-random-value''',
   '''your-app-password''',
   '''test-secret-key-for-pytest-only''',
+  # RFC 6238 appendix B test secret (base32 of "12345678901234567890").
+  '''GEZDGNBVGY3TQOJQ''',
 ]

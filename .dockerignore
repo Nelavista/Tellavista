@@ -6,14 +6,15 @@ node_modules
 **/dist
 **/.expo
 .venv
+venv
 **/__pycache__
 *.pyc
 .pytest_cache
 .ruff_cache
 .turbo
-app/static/materials
-app/static/media
-data
+# NOTE: data/, app/static/materials and app/static/media are NOT excluded: the V1
+# Flask app reads them at runtime (Campus Map datasets, study materials, landing media)
+# and the root Dockerfile (Railway) ships the whole app.
 seed_data
 uploads
 extracted_images

@@ -13,11 +13,11 @@ No V2 API is online yet, so for this first test the phone talks to the API runni
 on your PC. The phone and the PC must be on the same Wi-Fi.
 
 - [ ] **You:** create a free Expo account at https://expo.dev/signup.
-- [ ] **You:** in a terminal in `apps/mobile`, run `npx eas login`, then `npx eas init`.
+- [ ] **You:** in a terminal in `apps/mobile`, run `npx eas-cli login`, then `npx eas-cli init`.
       Copy the project id it prints and give it to Dev.
 - [ ] **Dev:** put the project id in `EAS_PROJECT_ID` (EAS environment and CI).
 - [ ] **You:** build the test app in the cloud (about 15–20 min, free):
-      `npx eas build --profile development --platform android`.
+      `npx eas-cli build --profile development --platform android`.
       Open the link it prints on your Android phone and install the APK.
 - [ ] **You:** on the PC, start the API so the phone can reach it:
       `make up`, `make db-upgrade`, `make seed-local`, then
@@ -61,18 +61,18 @@ The store app must talk to a real server, not your PC.
 
 ## Step 5. Signing, push notifications, links
 
-- [ ] **You:** `npx eas credentials` — let EAS create and keep the iOS certificate and
+- [ ] **You:** `npx eas-cli credentials` — let EAS create and keep the iOS certificate and
       the Android keystore. Nothing goes in the repo.
 - [ ] **You:** App Store Connect API key and a Play service-account JSON, saved as EAS secrets
       (for automatic upload).
-- [ ] **You:** Apple push key (APNs) uploaded with `eas credentials`; a Firebase project for
+- [ ] **You:** Apple push key (APNs) uploaded with `npx eas-cli credentials`; a Firebase project for
       Android push, its `google-services.json` saved as an EAS file secret.
 - [ ] **Dev:** serve `/.well-known/apple-app-site-association` and `/.well-known/assetlinks.json`
       from `nelavista.com` (needs the Team ID and the Play signing SHA-256), so links open the app.
 
 ## Step 6. Store builds and listing
 
-- [ ] **You:** preview builds for testers: `npx eas build --profile preview --platform all`.
+- [ ] **You:** preview builds for testers: `npx eas-cli build --profile preview --platform all`.
 - [ ] **You:** screenshots from the real app with the review account
       (`docs/store/mobile-store-readiness.md`).
 - [ ] **You:** listing text, privacy / data-safety answers, age rating 16+, review notes,

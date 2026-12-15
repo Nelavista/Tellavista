@@ -72,7 +72,7 @@ function humanize(value: string): string {
 }
 
 /** `YYYY-MM-DD` as a local calendar date (no UTC shift). */
-function formatDate(value: string | null): string | null {
+function formatDate(value: string | null | undefined): string | null {
   if (!value) return null;
   const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(value);
   const date = m ? new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3])) : new Date(value);
@@ -314,15 +314,15 @@ export function DiscoverDetailScreen({ slug }: { slug: string }): JSX.Element {
   const toggleSave = (): Promise<void> =>
     run(async () => {
       const result = isSaved
-        ? await api.del<SavedOut>(`${path}/save`)
-        : await api.post<SavedOut>(`${path}/save`);
+        ? await api.del<SavedOut>(`/discover/${encodeURIComponent(slug)}/save`)
+        : await api.post<SavedOut>(`/discover/${encodeURIComponent(slug)}/save`);
       setSaved(result.saved);
       setNote(result.saved ? 'Saved. It stays in Saved & applied.' : 'Removed from saved.');
     }, 'Could not update your saved list.');
 
   const markApplied = (): Promise<void> =>
     run(async () => {
-      const result = await api.post<AppliedOut>(`${path}/applied`);
+      const result = await api.post<AppliedOut>(`/discover/${encodeURIComponent(slug)}/applied`);
       setApplied(result.applied);
       setAskApplied(false);
       setNote('Marked as applied. It moves to Saved & applied → Applied.');
@@ -348,12 +348,12 @@ export function DiscoverDetailScreen({ slug }: { slug: string }): JSX.Element {
 
   const where = [opp.location, opp.delivery_format ? humanize(opp.delivery_format) : null].filter(Boolean).join(' · ');
   const sections: Array<[string, string | null]> = [
-    ['Overview', opp.description],
-    ['Eligibility', opp.eligibility],
-    ['What you get', opp.benefits],
-    ["What you'll need", opp.requirements],
-    ['How to apply', opp.application_steps],
-    ['From the partner', opp.partner_note],
+    ['Overview', opp.description ?? null],
+    ['Eligibility', opp.eligibility ?? null],
+    ['What you get', opp.benefits ?? null],
+    ["What you'll need", opp.requirements ?? null],
+    ['How to apply', opp.application_steps ?? null],
+    ['From the partner', opp.partner_note ?? null],
   ];
   const verifiedOn = formatDate(opp.verified_at);
   const checkedOn = formatDate(opp.last_checked_at);
@@ -467,12 +467,12 @@ export function DiscoverDetailScreen({ slug }: { slug: string }): JSX.Element {
         </Card>
       </Section>
 
-      <ReportProblem path={path} />
+      <ReportProblem slug={slug} />
     </Screen>
   );
 }
 
-function ReportProblem({ path }: { path: string }): JSX.Element {
+function ReportProblem({ slug }: { slug: string }): JSX.Element {
   const [open, setOpen] = React.useState(false);
   const [reason, setReason] = React.useState<DiscoverReportReason | null>(null);
   const [details, setDetails] = React.useState('');
@@ -487,7 +487,7 @@ function ReportProblem({ path }: { path: string }): JSX.Element {
     try {
       const body: { reason: DiscoverReportReason; details?: string } = { reason };
       if (details.trim()) body.details = details.trim();
-      await api.post<CreatedOut>(`${path}/report`, body);
+      await api.post<CreatedOut>(`/discover/${encodeURIComponent(slug)}/report`, body);
       setSent(true);
       setOpen(false);
     } catch (err) {

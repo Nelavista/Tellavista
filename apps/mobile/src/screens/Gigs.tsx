@@ -61,7 +61,7 @@ function humanize(value: string): string {
   return text.charAt(0).toUpperCase() + text.slice(1);
 }
 
-function formatDate(value: string | null): string | null {
+function formatDate(value: string | null | undefined): string | null {
   if (!value) return null;
   const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value);
   const date = m ? new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3])) : new Date(value);
@@ -83,7 +83,7 @@ function errorMessage(err: unknown, fallback: string): string {
 }
 
 /** Whole currency units, no cents. */
-function money(value: number, currency: string | null): string {
+function money(value: number, currency: string | null | undefined): string {
   if (!currency) return value.toLocaleString();
   try {
     return new Intl.NumberFormat(undefined, { style: 'currency', currency, maximumFractionDigits: 0 }).format(value);
@@ -301,14 +301,14 @@ export function GigScreen({ slug }: { slug: string }): JSX.Element {
 
   const toggleSave = (): Promise<void> =>
     run(async () => {
-      const result = isSaved ? await api.del<SavedOut>(`${path}/save`) : await api.post<SavedOut>(`${path}/save`);
+      const result = isSaved ? await api.del<SavedOut>(`/gigs/${encodeURIComponent(slug)}/save`) : await api.post<SavedOut>(`/gigs/${encodeURIComponent(slug)}/save`);
       setSaved(result.saved);
       setNote(result.saved ? 'Saved. It stays in Saved & applied.' : 'Removed from saved.');
     }, 'Could not update your saved list.');
 
   const markApplied = (): Promise<void> =>
     run(async () => {
-      const result = await api.post<AppliedOut>(`${path}/applied`);
+      const result = await api.post<AppliedOut>(`/gigs/${encodeURIComponent(slug)}/applied`);
       setApplied(result.applied);
       setAskApplied(false);
       setNote('Marked as applied. It moves to Saved & applied → Applied.');
@@ -334,9 +334,9 @@ export function GigScreen({ slug }: { slug: string }): JSX.Element {
   const posted = formatDate(gig.posted_at);
   const confirmed = formatDate(gig.last_verified_at);
   const sections: Array<[string, string | null]> = [
-    ['About the gig', gig.description],
-    ['Requirements', gig.requirements],
-    ['Who can apply', gig.eligibility],
+    ['About the gig', gig.description ?? null],
+    ['Requirements', gig.requirements ?? null],
+    ['Who can apply', gig.eligibility ?? null],
   ];
 
   return (

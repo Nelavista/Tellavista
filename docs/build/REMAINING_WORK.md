@@ -478,7 +478,7 @@ the code; the suites in Verification were re-run.
   `pnpm check:mobile-drift` in CI. Native sign-up, reset, verify, onboarding/Choose
   Path, re-consent gate, change password, consent history, date of birth, devices,
   newsletter, availability; academia/skills/work/opportunities detail screens.
-  Plan and screen list: `docs/mobile/BUILD-ORDER.md`.
+  Screen list: `apps/mobile/README.md`; what is left: `docs/mobile/BUILD-ORDER.md`.
 - [x] **L2** Mobile UI rebuilt on `docs/design/UI-PRINCIPLES.md` (tonal surfaces,
   pills, floating tab bar, one primary action per screen).
 - [x] **L3** Mobile typecheck and unit tests run in `ci-js.yml` (they did not before).
@@ -491,4 +491,4 @@ the code; the suites in Verification were re-run.
   `docs/v2-ui/V1-DELTA-AUDIT.md`. Merge, re-chain migrations, regenerate the client,
   then replace `apps/mobile/src/lib/contracts.ts` with generated types.
 - [ ] **L8** Owed (external): `eas init`, Apple/Play accounts, signing, APNs/FCM,
-  `.well-known` association files, store screenshots. Order: `BUILD-ORDER.md` §3.
+  `.well-known` association files, store screenshots. Order: `docs/mobile/BUILD-ORDER.md`.

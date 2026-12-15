@@ -52,7 +52,7 @@ The core journey screens ship **in lockstep**:
 ## Amendment — 2026-12-15: the exception is closed
 
 Every row in the table above now has a native mobile screen in mobile 1.0
-(`docs/mobile/BUILD-ORDER.md`, section 2), including the required re-consent gate.
+(`apps/mobile/README.md`, "What is in 1.0"), including the required re-consent gate.
 Sign-up, password reset, email verification and onboarding are native; none opens
 the web.
 

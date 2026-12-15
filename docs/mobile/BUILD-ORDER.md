@@ -44,7 +44,7 @@ on your PC. The phone and the PC must be on the same Wi-Fi.
 
 The store app must talk to a real server, not your PC.
 
-- [ ] **You:** create the `nelavista-v2` project in the Supabase account (see "Database" below).
+- [ ] **Client:** choose where V2's database lives and confirm the current one still exists (see "Database" below).
 - [ ] **You + Dev:** deploy the V2 API, worker and web from `release/mobile-1.0`
       (merged into `develop`) following `docs/runbooks/v2-launch-checklist.md`.
 - [ ] **Dev:** run the four new migrations on the real Postgres (they only add tables
@@ -89,10 +89,14 @@ The store app must talk to a real server, not your PC.
 
 ---
 
-## Database (decided 2026-12-15)
+## Database
 
-V2 gets its **own project in the same Supabase account as V1**. It cannot share
-V1's tables: V2's design is different, and V1 keeps running untouched for 30 days
-after the switch as the rollback. V1's data is copied in once
-(`tools/export_v1` → admin Import; safe to run again on switch day). Setup is in
-`docs/runbooks/v2-launch-checklist.md`, section 2.
+V2 keeps a database of its own, separate from V1's: the two apps share 37 table
+names with different columns and the same migration table, so one database would
+break the live V1 site. V1's students are copied into V2 (`tools/export_v1` →
+admin Import; safe to re-run, so run it again just before the app launches).
+
+**The client chooses where V2's database lives:** Render Postgres (paid; where it
+was) or a new project in the same Supabase account as V1. Both are set up in
+`docs/runbooks/v2-launch-checklist.md`, section 2. Check first that the current
+Render database still exists: free Render Postgres expires after 30 days.

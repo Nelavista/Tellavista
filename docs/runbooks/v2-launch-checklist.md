@@ -53,18 +53,16 @@ missing V1 features.
 
 ## 2. Create the PROD database (Supabase) and services (Render)
 
-**Database: a new project in the same Supabase account as V1** (decided
-2026-12-15). One login and one bill; V1's own project is left untouched so it
-stays the rollback for 30 days.
+**Database: the client chooses where V2's database lives.** It is always a
+database of its own, separate from V1's: the two apps share 37 table names with
+different columns and the same migration table, so they cannot share one database.
+Confirm first that V2's current Render database still exists (free Render
+Postgres expires after 30 days).
 
-1. Supabase → **New project** `nelavista-v2`, in the region closest to the Render
-   region below. Save the database password in a password manager.
-2. Use the **Pro** plan (or higher) for daily backups; the free plan has none and
-   pauses idle projects. The free plan also allows only 2 active projects.
-3. **Connect → Session pooler** → copy the URI (port **5432**). Use this one, not
-   the direct host (IPv6 only; Render cannot reach it) and not the transaction
-   pooler on 6543 (the API takes a Postgres advisory lock while migrating, which
-   needs a session).
+| Option | Setup | Notes |
+|---|---|---|
+| **Render Postgres** (where V2's database was) | Paid Postgres in the same Render region as the API; use its **internal** URL on the API and worker | Fastest path to the API; backups on paid plans |
+| **Supabase**, new project `nelavista-v2` in the same account as V1 | Pro plan for daily backups; use the **Session pooler** URI (IPv4, port 5432), not the direct host (IPv6, unreachable from Render) or the transaction pooler (breaks the migration lock) | One account and bill with V1; V1's own project stays untouched |
 
 **Services on Render:**
 
@@ -80,7 +78,7 @@ everything in the dashboard.
 | `nelavista-web`    | Static Site                | `main` | `corepack enable && pnpm install --frozen-lockfile && pnpm --filter @nelavista/web build`   | — (publish `apps/web/dist`)                                                                                   |
 | `nelavista-admin`  | Static Site                | `main` | `corepack enable && pnpm install --frozen-lockfile && pnpm --filter @nelavista/admin build` | — (publish `apps/admin/dist`)                                                                                 |
 
-That is four application services plus Redis on Render, and Postgres on Supabase.
+That is four application services plus Redis on Render, and Postgres where the client chose.
 
 Migrations run automatically when the API and worker boot (`AUTO_MIGRATE`, on by
 default). Concurrent boots take a Postgres advisory lock, so only one process runs
@@ -108,7 +106,7 @@ APP_ENV=prod
 API_VERSION=v1
 PYTHON_VERSION=3.11
 SECRET_KEY=<the value from the command above>
-DATABASE_URL=<Supabase nelavista-v2 SESSION POOLER URI, port 5432>
+DATABASE_URL=<Render Postgres INTERNAL URL, or the Supabase SESSION POOLER URI>
 REDIS_URL=<Render Key Value INTERNAL URL>
 CORS_ORIGINS=https://nelavista.com,https://www.nelavista.com,https://admin.nelavista.com
 WEB_BASE_URL=https://nelavista.com
@@ -193,11 +191,11 @@ to V1 until step 7.
 
 ## 3. Prepare the PROD database
 
-Use the same Supabase session-pooler URI for this terminal only. Never commit it.
+Use the database's external URL (Render) or session-pooler URI (Supabase) for this terminal only. Never commit it.
 
 ```powershell
 $env:APP_ENV = "prod"
-$env:DATABASE_URL = "<Supabase nelavista-v2 SESSION POOLER URI>"
+$env:DATABASE_URL = "<V2 database external URL>"
 $env:SECRET_KEY = "<any non-empty value for the CLI>"
 $env:PRODGUARD_ALLOW = "1"
 
@@ -416,8 +414,8 @@ Only these records. Do not add `dev`, `api-dev` or `admin-dev`.
 
 ## After launch (first week)
 
-- [ ] Supabase daily backups are on for `nelavista-v2` (Pro plan); do one restore
-  drill (Supabase → Database → Backups) and note the steps in
+- [ ] Daily backups are on for V2's database (Render paid Postgres, or Supabase
+  Pro); do one restore drill and note the steps in
   `docs/runbooks/restore-from-backup.md`.
 - [ ] Add `nelavista.com` to Google Search Console and submit `/sitemap.xml`.
 - [ ] Check the API and worker logs once a day for 5xx or failed jobs.

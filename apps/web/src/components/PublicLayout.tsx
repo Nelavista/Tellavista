@@ -7,6 +7,7 @@ import { usePageMeta } from '../lib/page-meta';
 import { useSession } from '../lib/session';
 import { useTheme } from '../lib/theme-context';
 import { BrandFilm } from './BrandFilm';
+import { MobileAppSoonFooter } from './MobileAppSoon';
 import { NewsletterSignup } from './NewsletterSignup';
 import { PageTransition } from './Reveal';
 import { SocialLinks } from './SocialLinks';
@@ -140,6 +141,7 @@ export function PublicLayout({ children }: { children: React.ReactNode }): JSX.E
               <Link to="/legal/contributor-terms">Contributor terms</Link>
               <Link to="/contact">Contact</Link>
             </div>
+            <MobileAppSoonFooter />
           </div>
           <div className="nv-footer-base">
             <span>Nelavista &copy; 2025 - {new Date().getFullYear()} All rights reserved.</span>

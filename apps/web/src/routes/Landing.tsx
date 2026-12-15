@@ -12,6 +12,7 @@ import * as React from 'react';
 import { Link } from 'react-router-dom';
 
 import { EditorialImage } from '../components/EditorialImage';
+import { MobileAppSoonBand } from '../components/MobileAppSoon';
 import { Reveal } from '../components/Reveal';
 
 const PROOF = [
@@ -262,6 +263,8 @@ export function Landing(): JSX.Element {
           </div>
         </div>
       </section>
+
+      <MobileAppSoonBand />
 
       <section className="nv-container nv-chapter nv-chapter--bare">
         <div className="nv-cta-band">

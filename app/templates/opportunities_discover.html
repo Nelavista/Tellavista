@@ -18,7 +18,7 @@
     <header class="opp-head">
       <div>
         <h1 class="opp-h1">Scholarships &amp; programmes</h1>
-        <p class="opp-lede">Scholarships, fellowships, competitions and programmes that are open now. Each one is checked against the organiser's official page before it's listed.</p>
+        <p class="opp-lede">Grants, startup funding, scholarships, competitions and programmes you can apply for now. Each one is checked against the organiser's official page before it's listed.</p>
       </div>
       <a href="{{ url_for('opportunities.discover_mine') }}" class="opp-head-link">My opportunities <i class="ri-arrow-right-line" aria-hidden="true"></i></a>
     </header>
@@ -29,7 +29,7 @@
           <i class="ri-search-line" aria-hidden="true"></i>
           <input type="search" name="q" value="{{ feed.filters.q }}" placeholder="Search programmes" aria-label="Search opportunities" enterkeyhint="search">
         </div>
-        {% set n_filters = [feed.filters.discipline, feed.filters.level, feed.filters.location, feed.filters.deadline]|select|list|length %}
+        {% set n_filters = [feed.filters.discipline, feed.filters.level, feed.filters.location, feed.filters.deadline, feed.filters.funding]|select|list|length %}
         <details class="opp-filters"{% if n_filters %} open{% endif %}>
           <summary><i class="ri-equalizer-line" aria-hidden="true"></i><span>Filters</span>{% if n_filters %}<span class="opp-filter-n">{{ n_filters }}</span>{% endif %}</summary>
           <div class="opp-filter-panel">
@@ -50,6 +50,12 @@
                 <select name="location" class="sk-select">
                   <option value="">Anywhere</option>
                   {% for k, label in location_scopes %}<option value="{{ k }}"{{ ' selected' if feed.filters.location == k }}>{{ label }}</option>{% endfor %}
+                </select>
+              </label>
+              <label><span class="sk-label">Funding</span>
+                <select name="funding" class="sk-select">
+                  <option value="">Any</option>
+                  {% for k, label in funding_filters %}<option value="{{ k }}"{{ ' selected' if feed.filters.funding == k }}>{{ label }}</option>{% endfor %}
                 </select>
               </label>
               <label><span class="sk-label">Deadline</span>
@@ -85,7 +91,7 @@
       </div>
     {% endmacro %}
 
-    {% if feed.total_active == 0 %}
+    {% if feed.total_active == 0 and not feed.not_open %}
       <div class="opp-empty">
         <h2>Nothing is open right now</h2>
         <p>We only list programmes we've confirmed are accepting applications. New ones appear here as soon as they're checked.</p>
@@ -95,13 +101,15 @@
 
     {% elif feed.filtering %}
       <div class="opp-section-head">
-        <h2>{{ feed.results|length }} result{{ '' if feed.results|length == 1 else 's' }}{% if feed.filters.q %} for “{{ feed.filters.q }}”{% endif %}</h2>
+        <h2>{{ feed.results|length }} open result{{ '' if feed.results|length == 1 else 's' }}{% if feed.filters.q %} for “{{ feed.filters.q }}”{% endif %}</h2>
         {% if feed.results|length > 1 %}{{ sort_links() }}{% endif %}
       </div>
       {% if feed.results %}
       <div class="opp-grid">
         {% for o in feed.results %}{% with st = state.get(o.id, {}), from_section = 'search' %}{% include 'components/opportunity_card.html' %}{% endwith %}{% endfor %}
       </div>
+      {% elif feed.not_open %}
+      <p class="opp-muted">Nothing open matches right now, but these do.</p>
       {% else %}
       <div class="opp-empty">
         <h2>No matches</h2>
@@ -109,16 +117,24 @@
         <a href="{{ url_for('opportunities.discover') }}" class="opp-text-btn">Clear search and filters</a>
       </div>
       {% endif %}
+      {% if feed.not_open %}
+      <section class="opp-section" aria-labelledby="sec-notopen">
+        <div class="opp-section-head"><h2 id="sec-notopen">Not open right now</h2></div>
+        <div class="opp-grid">
+          {% for o in feed.not_open %}{% with st = state.get(o.id, {}), from_section = 'not_open' %}{% include 'components/opportunity_card.html' %}{% endwith %}{% endfor %}
+        </div>
+      </section>
+      {% endif %}
 
     {% else %}
       {% if feed.closing_soon %}
       <section class="opp-section" aria-labelledby="sec-closing">
-        <div class="opp-section-head"><h2 id="sec-closing">Closing this week</h2></div>
+        <div class="opp-section-head"><h2 id="sec-closing">Closing soon</h2></div>
         <ul class="opp-rows">
-          {% for o in feed.closing_soon[:5] %}{% set s = ui.status(o) %}{% set st = state.get(o.id, {}) %}
+          {% for o in feed.closing_soon[:5] %}{% set s = ui.status(o) %}{% set st = state.get(o.id, {}) %}{% set money = ui.funding(o) %}
           <li><a class="opp-row" href="{{ url_for('opportunities.discover_detail', slug=o.slug) }}?from=closing">
-            <span class="opp-row-when">{{ s.label|replace('Closing in ', 'In ') }}</span>
-            <span class="opp-row-main"><span class="opp-row-title">{{ o.title }}</span><span class="opp-row-sub">{{ o.organization }}</span></span>
+            <span class="opp-row-when{{ ' urgent' if s.urgent }}">{{ s.label }}</span>
+            <span class="opp-row-main"><span class="opp-row-title">{{ o.title }}</span><span class="opp-row-sub">{% if money and money.amount %}{{ money.amount }} · {{ money.class_label }} · {% endif %}{{ o.organization }}</span></span>
             <span class="opp-row-end">{% if st.get('applied_at') %}<span class="opp-applied-tag"><i class="ri-check-line" aria-hidden="true"></i>Applied</span>{% else %}{{ ui.short_date(o.deadline) }}{% endif %}</span>
           </a></li>
           {% endfor %}
@@ -126,15 +142,25 @@
       </section>
       {% endif %}
 
+      {% if feed.featured %}
+      <section class="opp-section" aria-labelledby="sec-featured">
+        <div class="opp-section-head"><h2 id="sec-featured">Featured</h2></div>
+        <div class="opp-grid">
+          {% for o in feed.featured[:3] %}{% with st = state.get(o.id, {}), from_section = 'featured' %}{% include 'components/opportunity_card.html' %}{% endwith %}{% endfor %}
+        </div>
+      </section>
+      {% endif %}
+
       {# Only worth a separate section when the full list is long enough to bury matches. #}
-      {% if feed.for_you and feed.profile.discipline and feed.results|length > 6 %}
+      {% set for_you = feed.for_you|reject('in', feed.featured[:3] + feed.closing_soon)|list %}
+      {% if for_you and feed.profile.discipline and feed.results|length > 6 %}
       <section class="opp-section" aria-labelledby="sec-foryou">
         <div class="opp-section-head">
           <h2 id="sec-foryou">For {{ ui.discipline_labels.get(feed.profile.discipline, 'your course') }} students</h2>
           <p>Matches your course{% if feed.profile.level %} and {{ ui.level_labels.get(feed.profile.level) }}{% endif %}, plus programmes open to any course.</p>
         </div>
         <div class="opp-grid">
-          {% for o in feed.for_you[:3] %}{% with st = state.get(o.id, {}), from_section = 'for_you' %}{% include 'components/opportunity_card.html' %}{% endwith %}{% endfor %}
+          {% for o in for_you[:3] %}{% with st = state.get(o.id, {}), from_section = 'for_you' %}{% include 'components/opportunity_card.html' %}{% endwith %}{% endfor %}
         </div>
       </section>
       {% endif %}
@@ -154,10 +180,10 @@
     <section class="opp-section" aria-labelledby="sec-upcoming">
       <div class="opp-section-head"><h2 id="sec-upcoming">Opening soon</h2><p>Not accepting applications yet. Save one to keep it in My opportunities.</p></div>
       <ul class="opp-rows">
-        {% for o in feed.upcoming %}
+        {% for o in feed.upcoming %}{% set money = ui.funding(o) %}
         <li><a class="opp-row" href="{{ url_for('opportunities.discover_detail', slug=o.slug) }}">
           <span class="opp-row-when upcoming">{{ ui.status(o).label }}</span>
-          <span class="opp-row-main"><span class="opp-row-title">{{ o.title }}</span><span class="opp-row-sub">{{ o.organization }}</span></span>
+          <span class="opp-row-main"><span class="opp-row-title">{{ o.title }}</span><span class="opp-row-sub">{% if money and money.amount %}{{ money.amount }} · {{ money.class_label }} · {% endif %}{{ o.organization }}</span></span>
         </a></li>
         {% endfor %}
       </ul>

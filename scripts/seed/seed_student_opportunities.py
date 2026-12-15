@@ -13,7 +13,10 @@ Trust rules (the same ones the admin UI enforces; see services/student_opportuni
   unverified draft that students never see.
 - An entry is published ONLY if it asks to be ("publish": true) AND passes every publish
   check (verified, source, application route, deadline or rolling, not closed). A closed
-  programme is never published, whatever the manifest says.
+  programme is never published as open. One marked "keep_when_closed" is published straight
+  into the Closed programmes page, for reference.
+- An entry that looks like a listing already in the database under another slug (same
+  application link, or same title apart from the year) is skipped, never added twice.
 - Upserts by slug (defaults to "<organization> <title>"), so re-running is safe. Rows an
   admin has since edited in the dashboard are skipped unless --overwrite is passed.
 
@@ -26,16 +29,21 @@ Manifest entry (only title + organization are required):
       "disciplines": ["all"], "levels": ["200", "300"], "tags": ["AI", "data"],
       "location_scope": "nigeria", "location": "...", "delivery_format": "online",
       "opens_at": "2026-11-01", "deadline": "2026-12-15", "is_rolling": false, "deadline_note": "...",
+      "deadline_time": "18:00",   (the organiser's closing time, converted to WAT)
+      "funding_type": "grant", "funding_amount_min": 5000, "funding_amount_max": 10000,
+      "funding_currency": "USD", "funding_note": "...",   (amounts: what ONE applicant can get)
+      "keep_when_closed": false,
       "application_url": "https://...", "official_website": "https://...", "source_url": "https://...",
       "application_mode": "EXTERNAL_WEBVIEW",
       "verified_on": "2026-11-16", "verification_notes": "...", "publish": true, "featured": false
     }
 
-Default is a DRY RUN; pass --apply to write.
+Default is a DRY RUN; pass --apply to write. --new-only adds missing listings and leaves
+every existing row exactly as it is.
 
 Usage:
     python -m scripts.seed.seed_student_opportunities
-    python -m scripts.seed.seed_student_opportunities --apply [--overwrite] [--manifest path.json]
+    python -m scripts.seed.seed_student_opportunities --apply [--new-only | --overwrite] [--manifest path.json]
 """
 import json
 import os
@@ -71,13 +79,17 @@ def load_manifest(path):
     return data.get('opportunities', data) if isinstance(data, dict) else data
 
 
-def run(entries, apply=False, overwrite=False):
+def run(entries, apply=False, overwrite=False, new_only=False):
     report = {'created': 0, 'updated': 0, 'skipped': 0, 'invalid': 0, 'published': 0, 'drafts': 0}
     for i, entry in enumerate(entries, 1):
         label = f"#{i} {entry.get('organization', '?')}: {entry.get('title', '?')}"
         slug = entry.get('slug') or svc.slugify(f"{entry.get('organization', '')} {entry.get('title', '')}")
         opp = StudentOpportunity.query.filter_by(slug=slug).first()
         is_new = opp is None
+        if not is_new and new_only:
+            print(f'  SKIP {label}: already listed (--new-only)')
+            report['skipped'] += 1
+            continue
         if not is_new and not overwrite and SEED_MARKER not in (opp.verification_notes or ''):
             print(f'  SKIP {label}: exists and was edited in the dashboard (use --overwrite)')
             report['skipped'] += 1
@@ -93,6 +105,12 @@ def run(entries, apply=False, overwrite=False):
             print(f'  INVALID {label}: ' + ' '.join(errors))
             report['invalid'] += 1
             db.session.rollback()
+            continue
+
+        duplicate = svc.find_duplicate(opp) if is_new else None
+        if duplicate:
+            print(f'  SKIP {label}: looks like the existing listing "{duplicate.title}" ({duplicate.slug})')
+            report['skipped'] += 1
             continue
 
         verified_on = entry.get('verified_on')
@@ -133,13 +151,14 @@ def run(entries, apply=False, overwrite=False):
 def main(argv):
     apply = '--apply' in argv
     overwrite = '--overwrite' in argv
+    new_only = '--new-only' in argv
     path = DEFAULT_MANIFEST
     if '--manifest' in argv:
         path = argv[argv.index('--manifest') + 1]
     entries = load_manifest(path)
     print(f"{'APPLYING' if apply else 'DRY RUN'}: {len(entries)} entries from {os.path.abspath(path)}")
     with app.app_context():
-        report = run(entries, apply=apply, overwrite=overwrite)
+        report = run(entries, apply=apply, overwrite=overwrite, new_only=new_only)
     print(report)
     if not apply:
         print('Nothing written. Re-run with --apply.')

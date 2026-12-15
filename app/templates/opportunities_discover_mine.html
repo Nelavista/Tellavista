@@ -88,7 +88,7 @@
       {% elif not (tab == 'saved' and gigs.saved) %}
       <div class="opp-empty">
         {% if tab == 'saved' %}<h2>Nothing saved yet</h2><p>Tap <i class="ri-bookmark-line" aria-label="the bookmark"></i> on any programme or gig to keep it here.</p>
-        {% elif tab == 'closing' %}<h2>Nothing you saved closes this week</h2><p>Saved programmes with a deadline in the next 7 days show up here.</p>
+        {% elif tab == 'closing' %}<h2>Nothing you saved is closing soon</h2><p>Saved programmes with a deadline in the next 14 days show up here.</p>
         {% else %}<h2>No suggestions yet</h2><p>Add your department and level to your profile and we'll suggest programmes that fit.</p>{% endif %}
         <a href="{{ url_for('opportunities.discover') }}" class="opp-text-btn">Browse open programmes</a>
       </div>

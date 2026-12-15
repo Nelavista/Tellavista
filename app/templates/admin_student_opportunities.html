@@ -52,7 +52,7 @@
           <div class="muted">{{ o.organization }} · {{ labels.get(o.category, o.category) }}</div>
           <div style="display:flex;gap:4px;flex-wrap:wrap;margin-top:4px;">
             {% if o.is_published %}<span class="badge green">Published</span>{% else %}<span class="badge">Unpublished</span>{% endif %}
-            {% if o.verification_status == 'verified' %}<span class="badge green"><i class="ri-shield-check-line"></i>Verified</span>{% elif o.verification_status == 'rejected' %}<span class="badge red">Rejected</span>{% else %}<span class="badge orange">Unverified</span>{% endif %}
+            {% if o.verification_status == 'verified' %}<span class="badge green"><i class="ri-shield-check-line"></i>Verified</span>{% elif o.verification_status == 'rejected' %}<span class="badge red">Rejected</span>{% else %}<span class="badge orange">Needs verification</span>{% endif %}
             {% if o.featured %}<span class="badge blue">Featured</span>{% endif %}
             {% if r.recheck %}<span class="badge orange">Re-check due</span>{% endif %}
             {% if r.reports %}<span class="badge red">{{ r.reports }} report{{ 's' if r.reports != 1 }}</span>{% endif %}

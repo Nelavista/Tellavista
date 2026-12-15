@@ -2,15 +2,16 @@
    ui (helpers from routes/opportunities_discover_routes.py::_ui). Optional: from_section.
    The whole card is one link (the title's ::after covers it); Save sits above that layer.
    Everything a student needs to decide whether to open it: what it is, who runs it,
-   who can apply, and when it closes. No per-card "Verified"/"Featured" badges: every
+   what it pays and on what terms, who can apply, and when it closes. No per-card "Verified"/"Featured" badges: every
    listed programme is verified (the page says so once), and featured only affects order. #}
 {% set status = ui.status(o) %}
+{% set money = ui.funding(o) %}
 {% set detail_url = url_for('opportunities.discover_detail', slug=o.slug) ~ ('?from=' ~ from_section if from_section else '') %}
 <article class="opp-card{{ ' is-closed' if status.key == 'closed' }}" data-opp-id="{{ o.id }}">
   <div class="opp-card-top">
     <span class="opp-mono" aria-hidden="true">{{ ui.initials(o.organization) }}</span>
     <div class="opp-card-head">
-      <p class="opp-card-kicker">{{ ui.category_singular.get(o.category, 'Opportunity') }}{% if ui.is_new(o) and status.key in ('open', 'closing_soon') %}<span class="opp-new">New</span>{% endif %}</p>
+      <p class="opp-card-kicker">{{ ui.category_singular.get(o.category, 'Opportunity') }} · {{ {'global': 'Global', 'local': 'Local'}.get(o.location_scope) or ui.location_labels.get(o.location_scope, '') }}{% if ui.is_new(o) and status.key in ('open', 'closing_soon') %}<span class="opp-new">New</span>{% endif %}</p>
       <h3 class="opp-card-title"><a class="opp-card-link" href="{{ detail_url }}">{{ o.title }}</a></h3>
       <p class="opp-card-org">{{ o.organization }}</p>
     </div>
@@ -20,13 +21,20 @@
     </button>
   </div>
 
+  {% if money %}
+  <div class="opp-money">
+    <span class="opp-money-amount{{ ' none' if not money.amount }}">{{ money.amount or 'Amount not published' }}</span>
+    <span class="opp-money-terms">{{ money.type }} · <span class="opp-terms {{ money.class }}">{{ money.class_label }}</span></span>
+  </div>
+  {% endif %}
+
   <p class="opp-card-eligible"><span class="opp-k">Who</span>{{ o.eligible_summary or 'University students' }}{% if o.disciplines %}{% if 'all' in o.disciplines %} · Any course{% else %} · {% for d in o.disciplines[:3] %}{{ ui.discipline_labels.get(d, d) }}{{ ', ' if not loop.last }}{% endfor %}{% if o.disciplines|length > 3 %} +{{ o.disciplines|length - 3 }}{% endif %}{% endif %}{% endif %}</p>
 
   {% if o.summary %}<p class="opp-card-desc">{{ o.summary }}</p>{% endif %}
 
   <div class="opp-card-foot">
     {% if status.key == 'closing_soon' %}
-      <span class="opp-when soon">{{ status.label }}<span class="opp-when-date"> · {{ ui.short_date(o.deadline) }}</span></span>
+      <span class="opp-when soon{{ ' urgent' if status.urgent }}">{{ status.label }}<span class="opp-when-date"> · {{ ui.short_date(o.deadline) }}</span></span>
     {% elif status.key == 'upcoming' %}
       <span class="opp-when upcoming">{{ status.label }}</span>
     {% elif status.key == 'closed' %}

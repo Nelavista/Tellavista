@@ -36,6 +36,7 @@ def _ui():
     return {
         'status': svc.compute_status,
         'deadline': svc.format_deadline,
+        'funding': svc.funding_for,
         'category_labels': svc.CATEGORY_LABELS,
         'category_singular': svc.CATEGORY_SINGULAR,
         'category_icons': svc.CATEGORY_ICONS,
@@ -61,7 +62,7 @@ def _get_visible(opportunity_id, user):
 def discover():
     user = _current_user()
     feed = svc.build_feed(user, request.args)
-    shown = feed['results'] + feed['closing_soon'] + feed['featured'] + feed['new'] + feed['for_you'] + feed['upcoming']
+    shown = feed['results'] + feed['closing_soon'] + feed['featured'] + feed['new'] + feed['for_you'] + feed['upcoming'] + feed['not_open']
     state = svc.user_state(user, {o.id for o in shown})
 
     def filter_url(**overrides):
@@ -77,6 +78,7 @@ def discover():
         chip_categories=[(k, svc.CATEGORY_LABELS[k], svc.CATEGORY_ICONS[k]) for k in svc.FILTER_CHIP_CATEGORIES],
         all_categories=svc.CATEGORIES, disciplines=svc.DISCIPLINES, levels=svc.LEVELS,
         location_scopes=svc.LOCATION_SCOPES, deadline_filters=svc.DEADLINE_FILTERS,
+        funding_filters=svc.FUNDING_FILTERS,
     )
 
 

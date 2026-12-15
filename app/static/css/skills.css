@@ -833,12 +833,23 @@ body.light-mode .opp-mono { background: #eef2f8; }
 .opp-save-btn:hover { background: var(--bg-elevated); color: var(--sk-text); }
 .opp-save-btn:active { transform: scale(0.92); }
 .opp-save-btn.saved, .sk-btn.opp-save.saved { color: var(--opp-link); }
+.opp-money { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.opp-money-amount { font-size: 1.12rem; font-weight: 700; line-height: 1.3; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.opp-money-amount.none { font-size: 0.95rem; font-weight: 600; color: var(--sk-text-dim); }
+.opp-money-terms { font-size: 0.84rem; color: var(--sk-text-dim); line-height: 1.4; }
+.opp-terms { font-weight: 600; }
+.opp-terms.non_dilutive { color: var(--opp-open); }
+.opp-terms.dilutive, .opp-terms.debt { color: var(--opp-soon); }
+.opp-money-note { font-size: 0.84rem; color: var(--sk-text-dim); line-height: 1.5; margin-top: 4px; }
+.opp-apply-card > .opp-money { padding-bottom: 14px; margin-bottom: 14px; border-bottom: 1px solid var(--opp-line); }
+.opp-apply-hint a { color: var(--opp-link); }
 .opp-card-eligible { margin: 0; font-size: 0.88rem; line-height: 1.45; color: var(--sk-text); overflow-wrap: anywhere; }
 .opp-k { color: var(--sk-text-dim); font-weight: 600; margin-right: 6px; }
 .opp-card-desc { color: var(--sk-text-dim); font-size: 0.88rem; line-height: 1.5; margin: 0; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .opp-card-foot { margin-top: auto; padding-top: 10px; border-top: 1px solid var(--opp-line); display: flex; align-items: center; gap: 6px 12px; flex-wrap: wrap; font-size: 0.84rem; min-height: 32px; }
 .opp-when { font-weight: 600; color: var(--sk-text); }
 .opp-when.soon { color: var(--opp-soon); }
+.opp-when.urgent { color: var(--opp-closed); }
 .opp-when.closed { color: var(--opp-closed); }
 .opp-when.upcoming { color: var(--opp-upcoming); }
 .opp-when.muted, .opp-when-date { color: var(--sk-text-dim); font-weight: 500; }
@@ -877,6 +888,7 @@ body.light-mode .opp-mono { background: #eef2f8; }
 .opp-row:active { background: color-mix(in srgb, var(--sk-card) 92%, var(--opp-ring)); }
 .opp-row:focus-visible { outline-offset: -2px; }
 .opp-row-when { font-size: 0.82rem; font-weight: 700; color: var(--opp-soon); font-variant-numeric: tabular-nums; }
+.opp-row-when.urgent { color: var(--opp-closed); }
 .opp-row-when.upcoming { color: var(--opp-upcoming); }
 .opp-row-when.closed { color: var(--sk-text-dim); font-weight: 600; }
 .opp-row-when.done { color: var(--opp-open); }

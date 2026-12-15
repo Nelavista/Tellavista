@@ -26,6 +26,7 @@ def _form_context(opp, errors=None):
     return dict(
         opp=opp, errors=errors or [], categories=svc.CATEGORIES, disciplines=svc.DISCIPLINES, levels=svc.LEVELS,
         location_scopes=svc.LOCATION_SCOPES, formats=svc.DELIVERY_FORMATS, modes=svc.APPLICATION_MODES,
+        funding_types=svc.FUNDING_TYPES, funding_classes=svc.FUNDING_CLASSES, currencies=svc.CURRENCIES,
         mode_labels=svc.APPLICATION_MODE_LABELS, status=svc.compute_status(opp) if opp.title else None,
         publish_problems=svc.publish_problems(opp) if opp.id else [], needs_recheck=svc.needs_recheck(opp) if opp.id else False,
         stats=(svc.analytics_for([opp.id]).get(opp.id, {}) if opp.id else {}),
@@ -99,8 +100,12 @@ def admin_student_opportunity_new():
         if errors:
             return render_template('admin_student_opportunity_edit.html', **_form_context(opp, errors)), 400
         opp.created_by_id = _admin().id
+        duplicate = svc.find_duplicate(opp)
         db.session.add(opp)
         db.session.commit()
+        if duplicate:
+            flash(f'Possible duplicate of "{duplicate.title}" ({duplicate.organization}). '
+                  'If it is the same programme, delete this draft and update that listing instead.')
         flash('Saved as a draft. Verify it against the official source, then publish.')
         return redirect(url_for('admin_skills.admin_student_opportunity_edit', opportunity_id=opp.id))
     return render_template('admin_student_opportunity_edit.html', **_form_context(opp))

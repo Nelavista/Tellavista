@@ -20,7 +20,7 @@
   <p class="subtitle">{{ opp.organization }} ·
     {% if status %}<span class="badge {{ {'open': 'green', 'soon': 'orange', 'closed': 'red', 'upcoming': 'blue'}[status.tone] }}">{{ status.label }}</span>{% endif %}
     {% if opp.is_published %}<span class="badge green">Published</span>{% else %}<span class="badge">Unpublished</span>{% endif %}
-    {% if opp.verification_status == 'verified' %}<span class="badge green">Verified {{ opp.verified_at.strftime('%Y-%m-%d') if opp.verified_at }}{% if opp.verified_by %} by {{ opp.verified_by.username }}{% endif %}</span>{% else %}<span class="badge orange">{{ opp.verification_status|title }}</span>{% endif %}
+    {% if opp.verification_status == 'verified' %}<span class="badge green">Verified {{ opp.verified_at.strftime('%Y-%m-%d') if opp.verified_at }}{% if opp.verified_by %} by {{ opp.verified_by.username }}{% endif %}</span>{% else %}<span class="badge orange">{{ 'Needs verification' if opp.verification_status == 'unverified' else opp.verification_status|title }}</span>{% endif %}
     {% if needs_recheck and opp.is_verified %}<span class="badge orange">Re-check due (last {{ opp.last_checked_at.strftime('%Y-%m-%d') if opp.last_checked_at else 'never' }})</span>{% endif %}
     · <a href="{{ url_for('opportunities.discover_detail', slug=opp.slug) }}" target="_blank">Preview student page</a>
   </p>
@@ -60,6 +60,21 @@
       </div>
 
       <div class="panel">
+        <h2>Funding</h2>
+        <div class="grid2">
+          <div class="field"><label>Funding type</label>
+            <select name="funding_type"><option value="">No money offered / not stated</option>
+              {% for cls, info in funding_classes.items() %}<optgroup label="{{ info.label }}">{% for k, label, c in funding_types if c == cls %}<option value="{{ k }}"{{ ' selected' if opp.funding_type == k }}>{{ label }}</option>{% endfor %}</optgroup>{% endfor %}
+            </select><div class="hint">This decides whether students see "No equity, no repayment", "Takes equity" or "Must be repaid".</div></div>
+          <div class="field"><label>Currency</label>
+            <select name="funding_currency"><option value="">Not set</option>{% for k, symbol in currencies %}<option value="{{ k }}"{{ ' selected' if opp.funding_currency == k }}>{{ k }} ({{ symbol }})</option>{% endfor %}</select></div>
+          <div class="field"><label>Minimum amount</label><input type="text" inputmode="numeric" name="funding_amount_min" value="{{ opp.funding_amount_min or '' }}" placeholder="e.g. 5000"><div class="hint">Leave empty to show "Up to ...".</div></div>
+          <div class="field"><label>Maximum amount</label><input type="text" inputmode="numeric" name="funding_amount_max" value="{{ opp.funding_amount_max or '' }}" placeholder="e.g. 50000000"><div class="hint">What one applicant or team can receive, not the whole pool. Leave both empty if it isn't published.</div></div>
+        </div>
+        <div class="field"><label>Funding note</label><input type="text" name="funding_note" value="{{ opp.funding_note or '' }}" maxlength="200" placeholder="e.g. ₦55 million pool shared by 5 ventures"></div>
+      </div>
+
+      <div class="panel">
         <h2>Who it's for</h2>
         <div class="field"><span class="lbl">Disciplines</span>
           <div class="checks">{% for k, label in disciplines %}<label><input type="checkbox" name="disciplines" value="{{ k }}"{{ ' checked' if k in opp.disciplines }}>{{ label }}</label>{% endfor %}</div>
@@ -81,9 +96,11 @@
         <h2>Dates</h2>
         <div class="grid2">
           <div class="field"><label>Opening date</label><input type="date" name="opens_at" value="{{ opp.opens_at.isoformat() if opp.opens_at else '' }}"><div class="hint">Leave empty if it's already open.</div></div>
-          <div class="field"><label>Deadline</label><input type="date" name="deadline" value="{{ opp.deadline.isoformat() if opp.deadline else '' }}"><div class="hint">The last day to apply. It stays open through that day (WAT).</div></div>
+          <div class="field"><label>Deadline</label><input type="date" name="deadline" value="{{ opp.deadline.isoformat() if opp.deadline else '' }}"><div class="hint">The last day to apply. It stays open through that day (WAT), or until the closing time.</div></div>
         </div>
         <label class="toggle"><input type="checkbox" name="is_rolling" value="1"{{ ' checked' if opp.is_rolling }}> No closing date published (the official page gives none, or applications are rolling)</label>
+        <label class="toggle"><input type="checkbox" name="keep_when_closed" value="1"{{ ' checked' if opp.keep_when_closed }}> Keep as a closed record (lets a closed programme be published under Closed programmes, for reference)</label>
+        <div class="field"><label>Closing time (WAT)</label><input type="time" name="deadline_time" value="{{ opp.deadline_time or '' }}"><div class="hint">Optional. Convert the organiser's time to WAT (UTC+1).</div></div>
         <div class="field"><label>Deadline note</label><input type="text" name="deadline_note" value="{{ opp.deadline_note or '' }}" maxlength="200" placeholder="e.g. 11:59 pm WAT"></div>
       </div>
 

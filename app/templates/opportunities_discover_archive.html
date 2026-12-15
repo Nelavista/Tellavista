@@ -25,10 +25,10 @@
 
     {% if closed %}
     <ul class="opp-rows">
-      {% for o in closed %}
+      {% for o in closed %}{% set money = ui.funding(o) %}
       <li><a class="opp-row" href="{{ url_for('opportunities.discover_detail', slug=o.slug) }}">
         <span class="opp-row-when closed">{% if o.deadline %}{{ o.deadline.strftime('%b') }} {{ o.deadline.year }}{% else %}Closed{% endif %}</span>
-        <span class="opp-row-main"><span class="opp-row-title">{{ o.title }}</span><span class="opp-row-sub">{{ o.organization }} · {{ ui.category_singular.get(o.category, 'Opportunity') }}</span></span>
+        <span class="opp-row-main"><span class="opp-row-title">{{ o.title }}</span><span class="opp-row-sub">{% if money and money.amount %}{{ money.amount }} · {% endif %}{{ o.organization }} · {{ ui.category_singular.get(o.category, 'Opportunity') }}</span></span>
         {% if state.get(o.id, {}).get('applied_at') %}<span class="opp-row-end"><span class="opp-applied-tag"><i class="ri-check-line" aria-hidden="true"></i>You applied</span></span>{% endif %}
       </a></li>
       {% endfor %}

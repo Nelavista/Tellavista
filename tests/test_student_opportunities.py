@@ -41,10 +41,12 @@ def _add(app, **kw):
 
 @pytest.mark.parametrize('deadline_offset,key,label', [
     (30, 'open', 'Open'),
-    (7, 'closing_soon', 'Closing in 7 days'),
-    (3, 'closing_soon', 'Closing in 3 days'),
-    (1, 'closing_soon', 'Closes tomorrow'),
-    (0, 'closing_soon', 'Closes today'),
+    (15, 'open', 'Open'),
+    (14, 'closing_soon', '14 days left'),
+    (7, 'closing_soon', '7 days left'),
+    (3, 'closing_soon', '3 days left'),
+    (1, 'closing_soon', '1 day left'),
+    (0, 'closing_soon', 'Closing today'),
     (-1, 'closed', 'Closed'),
 ])
 def test_compute_status_from_deadline(deadline_offset, key, label):

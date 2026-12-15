@@ -37,12 +37,21 @@
       </div>
     </header>
 
+    {% set money = ui.funding(opp) %}
     <div class="opp-detail-layout">
       <aside class="opp-apply-card" aria-label="Apply">
+        {% if money %}
+        <div class="opp-money">
+          <span class="opp-apply-label">What you can get</span>
+          <span class="opp-money-amount{{ ' none' if not money.amount }}">{{ money.amount or 'Amount not published' }}</span>
+          <span class="opp-money-terms">{{ money.type }} · <span class="opp-terms {{ money.class }}">{{ money.class_label }}</span></span>
+          {% if money.note %}<span class="opp-money-note">{{ money.note }}</span>{% endif %}
+        </div>
+        {% endif %}
         <div class="opp-apply-deadline">
           <span class="opp-apply-label">{{ 'Opens' if status.key == 'upcoming' else 'Deadline' }}</span>
           <span class="opp-apply-date">{% if status.key == 'upcoming' %}{{ opp.opens_at.strftime('%B') }} {{ opp.opens_at.day }}, {{ opp.opens_at.year }}{% else %}{{ ui.deadline(opp) }}{% endif %}</span>
-          {% if status.key != 'open' %}<span class="opp-when {{ status.tone }}">{{ status.label }}</span>
+          {% if status.key != 'open' %}<span class="opp-when {{ status.tone }}{{ ' urgent' if status.urgent }}">{{ status.label }}</span>
           {% elif status.days_left is not none %}<span class="opp-when">{{ status.days_left }} days left</span>{% endif %}
         </div>
 
@@ -62,6 +71,7 @@
           <p class="opp-apply-hint">Save it and it stays in My opportunities until it opens.</p>
         {% else %}
           <button class="sk-btn full opp-apply-btn" disabled>Applications closed</button>
+          <p class="opp-apply-hint">This round has closed. Save it to keep it in My opportunities, and check the <a href="{{ opp.source_url or opp.official_website }}" target="_blank" rel="noopener noreferrer">official page</a> for a new round.</p>
         {% endif %}
 
         <div class="opp-apply-row">
@@ -92,6 +102,8 @@
           {% if opp.levels %}<div><dt>Levels</dt><dd>{% for lv in opp.levels %}{{ ui.level_labels.get(lv, lv) }}{{ ', ' if not loop.last }}{% endfor %}</dd></div>{% endif %}
           {% set where = opp.location or ui.location_labels.get(opp.location_scope, '') %}
           {% if where or opp.delivery_format %}<div><dt>Where</dt><dd>{{ where }}{% if opp.delivery_format %}{{ ' · ' if where }}{{ {'online': 'Online', 'in_person': 'In person', 'hybrid': 'Hybrid'}[opp.delivery_format] }}{% endif %}</dd></div>{% endif %}
+          {% if money %}<div><dt>Equity taken</dt><dd>{{ 'Yes' if money.equity_required else 'No' }}</dd></div>
+          <div><dt>Repayment</dt><dd>{{ 'Yes, it must be repaid' if money.repayment_required else 'None' }}</dd></div>{% endif %}
           {% if opp.deadline_note %}<div><dt>Deadline note</dt><dd>{{ opp.deadline_note }}</dd></div>{% endif %}
         </dl>
 

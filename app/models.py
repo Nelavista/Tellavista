@@ -3012,7 +3012,20 @@ class StudentOpportunity(db.Model):
     deadline = db.Column(db.Date, nullable=True)
     is_rolling = db.Column(db.Boolean, nullable=False, default=False)
     deadline_note = db.Column(db.String(200), nullable=True)  # e.g. "11:59 pm WAT"
+    deadline_time = db.Column(db.String(5), nullable=True)    # "HH:MM" in WAT; empty = open through the whole day
     manually_closed = db.Column(db.Boolean, nullable=False, default=False)
+    # A major programme listed for reference after it closed (it may run again). Lets a closed
+    # listing be published, straight into the closed programmes page. It never shows as open.
+    keep_when_closed = db.Column(db.Boolean, nullable=False, default=False, server_default=db.false())
+
+    # Money. The type decides whether it is non-dilutive, dilutive or debt (FUNDING_TYPES in
+    # services/student_opportunity_service.py), so a listing can't contradict itself.
+    # Amounts are whole units of funding_currency: what ONE applicant can receive, not the pool.
+    funding_type = db.Column(db.String(30), nullable=True)
+    funding_amount_min = db.Column(db.BigInteger, nullable=True)
+    funding_amount_max = db.Column(db.BigInteger, nullable=True)
+    funding_currency = db.Column(db.String(3), nullable=True)
+    funding_note = db.Column(db.String(200), nullable=True)   # e.g. "N55m pool shared by 5 ventures"
 
     application_mode = db.Column(db.String(30), nullable=False, default='EXTERNAL_WEBVIEW')
     application_url = db.Column(db.String(500), nullable=True)

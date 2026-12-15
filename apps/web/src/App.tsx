@@ -63,6 +63,16 @@ const PracticalTask = React.lazy(() =>
 const Opportunities = React.lazy(() =>
   import('./routes/Opportunities').then((m) => ({ default: m.Opportunities })),
 );
+const Discover = React.lazy(() => import('./routes/Discover').then((m) => ({ default: m.Discover })));
+const DiscoverMine = React.lazy(() =>
+  import('./routes/Discover').then((m) => ({ default: m.DiscoverMine })),
+);
+const DiscoverArchive = React.lazy(() =>
+  import('./routes/Discover').then((m) => ({ default: m.DiscoverArchive })),
+);
+const DiscoverDetail = React.lazy(() =>
+  import('./routes/DiscoverDetail').then((m) => ({ default: m.DiscoverDetail })),
+);
 const OpportunityDetail = React.lazy(() =>
   import('./routes/OpportunityDetail').then((m) => ({ default: m.OpportunityDetail })),
 );
@@ -434,6 +444,38 @@ function RouteTable(): JSX.Element {
           element={
             <Protected>
               <Opportunities />
+            </Protected>
+          }
+        />
+        <Route
+          path="/opportunities/discover"
+          element={
+            <Protected>
+              <Discover />
+            </Protected>
+          }
+        />
+        <Route
+          path="/opportunities/discover/mine"
+          element={
+            <Protected>
+              <DiscoverMine />
+            </Protected>
+          }
+        />
+        <Route
+          path="/opportunities/discover/archive"
+          element={
+            <Protected>
+              <DiscoverArchive />
+            </Protected>
+          }
+        />
+        <Route
+          path="/opportunities/discover/:slug"
+          element={
+            <Protected>
+              <DiscoverDetail />
             </Protected>
           }
         />

@@ -5,6 +5,7 @@ import {
   BookOpen,
   Briefcase,
   ClipboardCheck,
+  Compass,
   FileText,
   GraduationCap,
   LayoutDashboard,
@@ -62,6 +63,9 @@ const GROUPS: Array<{ label: string; items: NavItem[] }> = [
   {
     label: 'Work',
     items: [
+      // Discover leads the Opportunities space: verified third-party programmes
+      // every student can act on today, before managed work that needs proof.
+      { to: '/opportunities/discover', label: 'Discover', icon: Compass },
       { to: '/opportunities', label: 'Opportunities', icon: Briefcase },
       { to: '/opportunities/matches', label: 'Matches', icon: Target },
       { to: '/eligibility', label: 'Eligibility', icon: ShieldCheck },
@@ -123,6 +127,9 @@ const TITLES: Array<[string, string]> = [
   ['/verification/practical', 'Practical task'],
   ['/verification', 'Verification'],
   ['/transcript', 'Transcript'],
+  ['/opportunities/discover/mine', 'Saved & applied'],
+  ['/opportunities/discover/archive', 'Closed opportunities'],
+  ['/opportunities/discover', 'Discover'],
   ['/opportunities/applications', 'My applications'],
   ['/opportunities/matches', 'Matches'],
   ['/eligibility', 'Eligibility'],

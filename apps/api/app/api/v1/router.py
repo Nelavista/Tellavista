@@ -10,6 +10,7 @@ from fastapi import APIRouter
 from app.api.v1 import health
 from app.api.v1.domains.academia import routes as academia_routes
 from app.api.v1.domains.comms import routes as comms_routes
+from app.api.v1.domains.discover import routes as discover_routes
 from app.api.v1.domains.identity import onboarding_routes, profile_routes
 from app.api.v1.domains.identity import routes as identity_routes
 from app.api.v1.domains.money import routes as money_routes
@@ -42,6 +43,12 @@ api_v1_router.include_router(verification_routes.router)
 # Phase 4/7 — opportunities, matching and the Talent profile.
 api_v1_router.include_router(opportunity_routes.router)
 api_v1_router.include_router(talent_routes.router)
+
+# Discover: verified third-party student opportunities (scholarships, fellowships,
+# competitions...). /discover is behind FLAG_EXTERNAL_OPPORTUNITIES (default on);
+# /ops/discover is the permission-gated, audited moderation console.
+api_v1_router.include_router(discover_routes.router)
+api_v1_router.include_router(discover_routes.ops_router)
 
 # Phase 5 — delivery and quality control.
 api_v1_router.include_router(work_routes.router)

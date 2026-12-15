@@ -16,7 +16,7 @@ from app.models.academia import Course, Department, Faculty, Material, Universit
 from app.models.admin import ROLE_STUDENT, Role
 from app.models.identity import User
 from app.models.platform import PlatformSettings
-from app.seed import all_language, curriculum, futa
+from app.seed import all_language, curriculum, futa, student_opportunities
 from app.seed.roles import seed_roles
 from app.services.platform.settings import get_platform_settings
 
@@ -119,6 +119,11 @@ def run() -> dict[str, int]:
         created["futa_faculties"] = futa_seeded["faculties"]
         created["futa_departments"] = futa_seeded["departments"]
         created["futa_courses"] = futa_seeded["courses"]
+        # Discover: the reviewed, real listings (not fake data), so a local
+        # database shows the same verified programmes production does.
+        discover_seeded = student_opportunities.run(db)
+        created["discover_created"] = discover_seeded["created"]
+        created["discover_published"] = discover_seeded["published"]
 
         for i in range(1, 3):
             email = f"student{i}@{FAKE_DOMAIN}"

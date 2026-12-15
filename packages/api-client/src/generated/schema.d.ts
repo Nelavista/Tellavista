@@ -1653,6 +1653,272 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/discover": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List Discover
+         * @description The live feed: published, verified, not archived, not closed (and already
+         *     open). Featured first, then the nearest deadline.
+         */
+        get: operations["list_discover_v1_discover_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/discover/mine": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * My Discover
+         * @description What the student saved and said they applied to, newest first. Closed items
+         *     stay (it is their history); unpublished ones do not.
+         */
+        get: operations["my_discover_v1_discover_mine_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/discover/archive": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Discover Archive
+         * @description Closed listings that are still published, most recent deadline first.
+         */
+        get: operations["discover_archive_v1_discover_archive_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/discover/{slug}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Discover Detail */
+        get: operations["discover_detail_v1_discover__slug__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/discover/{slug}/save": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Save Discover
+         * @description Idempotent: saving twice keeps one bookmark.
+         */
+        post: operations["save_discover_v1_discover__slug__save_post"];
+        /**
+         * Unsave Discover
+         * @description Idempotent: removing a bookmark that is not there is not an error.
+         */
+        delete: operations["unsave_discover_v1_discover__slug__save_delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/discover/{slug}/applied": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Mark Discover Applied
+         * @description The student's own note that they applied on the organiser's site. It is never
+         *     presented as confirmed by the organisation. Idempotent.
+         */
+        post: operations["mark_discover_applied_v1_discover__slug__applied_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/discover/{slug}/report": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Report Discover
+         * @description Flag a listing (expired, broken link, wrong details, scam) for ops to check.
+         */
+        post: operations["report_discover_v1_discover__slug__report_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/ops/discover/taxonomy": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Discover Taxonomy */
+        get: operations["discover_taxonomy_v1_ops_discover_taxonomy_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/ops/discover/reports": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List Discover Reports
+         * @description Open reports by default; `state=resolved` for the history, `all` for both.
+         */
+        get: operations["list_discover_reports_v1_ops_discover_reports_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/ops/discover/reports/{report_id}/resolve": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Resolve Discover Report */
+        post: operations["resolve_discover_report_v1_ops_discover_reports__report_id__resolve_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/ops/discover": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List Ops Discover
+         * @description Everything, unpublished and archived included: this is the screen ops works on.
+         */
+        get: operations["list_ops_discover_v1_ops_discover_get"];
+        put?: never;
+        /**
+         * Create Ops Discover
+         * @description A new listing is always an unverified, unpublished draft.
+         */
+        post: operations["create_ops_discover_v1_ops_discover_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/ops/discover/{opportunity_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Ops Discover */
+        get: operations["get_ops_discover_v1_ops_discover__opportunity_id__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /**
+         * Update Ops Discover
+         * @description Only the fields sent change. A live listing that no longer passes the publish
+         *     checks after the edit is unpublished, never left live.
+         */
+        patch: operations["update_ops_discover_v1_ops_discover__opportunity_id__patch"];
+        trace?: never;
+    };
+    "/v1/ops/discover/{opportunity_id}/action": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Act On Ops Discover
+         * @description verify | mark_checked | unverify | reject | publish | unpublish | close |
+         *     reopen | feature | unfeature | archive | unarchive. A refused verify or publish
+         *     is a 409 whose `details.errors` lists what to fix.
+         */
+        post: operations["act_on_ops_discover_v1_ops_discover__opportunity_id__action_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/work/assignments": {
         parameters: {
             query?: never;
@@ -4434,6 +4700,149 @@ export interface components {
             /** Status */
             status: string;
         };
+        /** DiscoverAppliedOut */
+        DiscoverAppliedOut: {
+            /** Applied */
+            applied: boolean;
+        };
+        /** DiscoverCardOut */
+        DiscoverCardOut: {
+            /** Id */
+            id: number;
+            /** Slug */
+            slug: string;
+            /** Title */
+            title: string;
+            /** Organization */
+            organization: string;
+            /** Summary */
+            summary?: string | null;
+            /** Category */
+            category: string;
+            /** Location Scope */
+            location_scope: string;
+            /** Location */
+            location?: string | null;
+            /** Delivery Format */
+            delivery_format?: string | null;
+            /** Deadline */
+            deadline?: string | null;
+            /** Is Rolling */
+            is_rolling: boolean;
+            /** Deadline Note */
+            deadline_note?: string | null;
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "open" | "closing_soon" | "closed";
+            /** Verification Status */
+            verification_status: string;
+            /** Is Partner */
+            is_partner: boolean;
+            /** Featured */
+            featured: boolean;
+            /** Saved */
+            saved: boolean;
+            /** Applied */
+            applied: boolean;
+        };
+        /** DiscoverDetailOut */
+        DiscoverDetailOut: {
+            /** Id */
+            id: number;
+            /** Slug */
+            slug: string;
+            /** Title */
+            title: string;
+            /** Organization */
+            organization: string;
+            /** Summary */
+            summary?: string | null;
+            /** Category */
+            category: string;
+            /** Location Scope */
+            location_scope: string;
+            /** Location */
+            location?: string | null;
+            /** Delivery Format */
+            delivery_format?: string | null;
+            /** Deadline */
+            deadline?: string | null;
+            /** Is Rolling */
+            is_rolling: boolean;
+            /** Deadline Note */
+            deadline_note?: string | null;
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "open" | "closing_soon" | "closed";
+            /** Verification Status */
+            verification_status: string;
+            /** Is Partner */
+            is_partner: boolean;
+            /** Featured */
+            featured: boolean;
+            /** Saved */
+            saved: boolean;
+            /** Applied */
+            applied: boolean;
+            /** Description */
+            description?: string | null;
+            /** Eligibility */
+            eligibility?: string | null;
+            /** Benefits */
+            benefits?: string | null;
+            /** Requirements */
+            requirements?: string | null;
+            /** Application Steps */
+            application_steps?: string | null;
+            /** Eligible Summary */
+            eligible_summary?: string | null;
+            /** Application Url */
+            application_url?: string | null;
+            /** Official Website */
+            official_website?: string | null;
+            /** Source Url */
+            source_url?: string | null;
+            /** Partner Note */
+            partner_note?: string | null;
+            /** Tags */
+            tags: string[];
+            /** Levels */
+            levels: string[];
+            /** Disciplines */
+            disciplines: string[];
+            /** Verified At */
+            verified_at?: string | null;
+            /** Last Checked At */
+            last_checked_at?: string | null;
+        };
+        /** DiscoverListOut */
+        DiscoverListOut: {
+            /** Opportunities */
+            opportunities: components["schemas"]["DiscoverCardOut"][];
+            /** Categories */
+            categories: string[];
+        };
+        /** DiscoverMineOut */
+        DiscoverMineOut: {
+            /** Saved */
+            saved: components["schemas"]["DiscoverCardOut"][];
+            /** Applied */
+            applied: components["schemas"]["DiscoverCardOut"][];
+        };
+        /** DiscoverReportOut */
+        DiscoverReportOut: {
+            /** Id */
+            id: number;
+        };
+        /** DiscoverSavedOut */
+        DiscoverSavedOut: {
+            /** Saved */
+            saved: boolean;
+        };
         /** EarningLineOut */
         EarningLineOut: {
             /** Id */
@@ -5612,6 +6021,323 @@ export interface components {
             /** Status */
             status: string;
         };
+        /** OpsDiscoverActionIn */
+        OpsDiscoverActionIn: {
+            /**
+             * Action
+             * @enum {string}
+             */
+            action: "verify" | "mark_checked" | "unverify" | "reject" | "publish" | "unpublish" | "close" | "reopen" | "feature" | "unfeature" | "archive" | "unarchive";
+        };
+        /** OpsDiscoverActionOut */
+        OpsDiscoverActionOut: {
+            opportunity: components["schemas"]["OpsDiscoverOut"];
+            /** Message */
+            message: string;
+        };
+        /** OpsDiscoverIn */
+        OpsDiscoverIn: {
+            /** Title */
+            title: string;
+            /** Organization */
+            organization: string;
+            /** Slug */
+            slug?: string | null;
+            /** Summary */
+            summary?: string | null;
+            /** Description */
+            description?: string | null;
+            /** Eligibility */
+            eligibility?: string | null;
+            /** Benefits */
+            benefits?: string | null;
+            /** Requirements */
+            requirements?: string | null;
+            /** Application Steps */
+            application_steps?: string | null;
+            /** Eligible Summary */
+            eligible_summary?: string | null;
+            /**
+             * Category
+             * @default other
+             */
+            category: string;
+            /** Categories */
+            categories?: string[];
+            /** Disciplines */
+            disciplines?: string[];
+            /** Levels */
+            levels?: string[];
+            /** Tags */
+            tags?: string[];
+            /**
+             * Location Scope
+             * @default nigeria
+             */
+            location_scope: string;
+            /** Location */
+            location?: string | null;
+            /** Delivery Format */
+            delivery_format?: string | null;
+            /** Opens At */
+            opens_at?: string | null;
+            /** Deadline */
+            deadline?: string | null;
+            /**
+             * Is Rolling
+             * @default false
+             */
+            is_rolling: boolean;
+            /** Deadline Note */
+            deadline_note?: string | null;
+            /** Application Url */
+            application_url?: string | null;
+            /** Official Website */
+            official_website?: string | null;
+            /** Source Url */
+            source_url?: string | null;
+            /**
+             * Is Partner
+             * @default false
+             */
+            is_partner: boolean;
+            /** Partner Note */
+            partner_note?: string | null;
+            /** Verification Notes */
+            verification_notes?: string | null;
+            /**
+             * Featured
+             * @default false
+             */
+            featured: boolean;
+        };
+        /** OpsDiscoverListOut */
+        OpsDiscoverListOut: {
+            /** Opportunities */
+            opportunities: components["schemas"]["OpsDiscoverOut"][];
+            /** Open Report Count */
+            open_report_count: number;
+        };
+        /**
+         * OpsDiscoverOut
+         * @description Everything ops edits, plus the state and counts the console needs.
+         */
+        OpsDiscoverOut: {
+            /** Id */
+            id: number;
+            /** Slug */
+            slug: string;
+            /** Title */
+            title: string;
+            /** Organization */
+            organization: string;
+            /** Summary */
+            summary?: string | null;
+            /** Description */
+            description?: string | null;
+            /** Eligibility */
+            eligibility?: string | null;
+            /** Benefits */
+            benefits?: string | null;
+            /** Requirements */
+            requirements?: string | null;
+            /** Application Steps */
+            application_steps?: string | null;
+            /** Eligible Summary */
+            eligible_summary?: string | null;
+            /** Category */
+            category: string;
+            /** Categories */
+            categories: string[];
+            /** Disciplines */
+            disciplines: string[];
+            /** Levels */
+            levels: string[];
+            /** Tags */
+            tags: string[];
+            /** Location Scope */
+            location_scope: string;
+            /** Location */
+            location?: string | null;
+            /** Delivery Format */
+            delivery_format?: string | null;
+            /** Opens At */
+            opens_at?: string | null;
+            /** Deadline */
+            deadline?: string | null;
+            /** Is Rolling */
+            is_rolling: boolean;
+            /** Deadline Note */
+            deadline_note?: string | null;
+            /** Manually Closed */
+            manually_closed: boolean;
+            /** Application Url */
+            application_url?: string | null;
+            /** Official Website */
+            official_website?: string | null;
+            /** Source Url */
+            source_url?: string | null;
+            /** Is Partner */
+            is_partner: boolean;
+            /** Partner Note */
+            partner_note?: string | null;
+            /** Verification Status */
+            verification_status: string;
+            /** Verified At */
+            verified_at?: string | null;
+            /** Verified By */
+            verified_by?: number | null;
+            /** Last Checked At */
+            last_checked_at?: string | null;
+            /** Verification Notes */
+            verification_notes?: string | null;
+            /** Is Published */
+            is_published: boolean;
+            /** Featured */
+            featured: boolean;
+            /** Is Archived */
+            is_archived: boolean;
+            /** Published At */
+            published_at?: string | null;
+            /** Created At */
+            created_at?: string | null;
+            /** Updated At */
+            updated_at?: string | null;
+            /** Status */
+            status: string;
+            /** Needs Recheck */
+            needs_recheck: boolean;
+            /** Publish Problems */
+            publish_problems: string[];
+            /**
+             * Save Count
+             * @default 0
+             */
+            save_count: number;
+            /**
+             * Applied Count
+             * @default 0
+             */
+            applied_count: number;
+            /**
+             * Open Report Count
+             * @default 0
+             */
+            open_report_count: number;
+        };
+        /** OpsDiscoverPatchIn */
+        OpsDiscoverPatchIn: {
+            /** Title */
+            title?: string | null;
+            /** Organization */
+            organization?: string | null;
+            /** Slug */
+            slug?: string | null;
+            /** Summary */
+            summary?: string | null;
+            /** Description */
+            description?: string | null;
+            /** Eligibility */
+            eligibility?: string | null;
+            /** Benefits */
+            benefits?: string | null;
+            /** Requirements */
+            requirements?: string | null;
+            /** Application Steps */
+            application_steps?: string | null;
+            /** Eligible Summary */
+            eligible_summary?: string | null;
+            /** Category */
+            category?: string | null;
+            /** Categories */
+            categories?: string[] | null;
+            /** Disciplines */
+            disciplines?: string[] | null;
+            /** Levels */
+            levels?: string[] | null;
+            /** Tags */
+            tags?: string[] | null;
+            /** Location Scope */
+            location_scope?: string | null;
+            /** Location */
+            location?: string | null;
+            /** Delivery Format */
+            delivery_format?: string | null;
+            /** Opens At */
+            opens_at?: string | null;
+            /** Deadline */
+            deadline?: string | null;
+            /** Is Rolling */
+            is_rolling?: boolean | null;
+            /** Deadline Note */
+            deadline_note?: string | null;
+            /** Application Url */
+            application_url?: string | null;
+            /** Official Website */
+            official_website?: string | null;
+            /** Source Url */
+            source_url?: string | null;
+            /** Is Partner */
+            is_partner?: boolean | null;
+            /** Partner Note */
+            partner_note?: string | null;
+            /** Verification Notes */
+            verification_notes?: string | null;
+            /** Featured */
+            featured?: boolean | null;
+        };
+        /** OpsDiscoverReportListOut */
+        OpsDiscoverReportListOut: {
+            /** Reports */
+            reports: components["schemas"]["OpsDiscoverReportOut"][];
+        };
+        /** OpsDiscoverReportOut */
+        OpsDiscoverReportOut: {
+            /** Id */
+            id: number;
+            /** Opportunity Id */
+            opportunity_id: number;
+            /** Opportunity Slug */
+            opportunity_slug: string;
+            /** Opportunity Title */
+            opportunity_title: string;
+            /** User Id */
+            user_id?: number | null;
+            /** Reason */
+            reason: string;
+            /** Details */
+            details?: string | null;
+            /** Resolved */
+            resolved: boolean;
+            /** Resolved At */
+            resolved_at?: string | null;
+            /** Resolved By */
+            resolved_by?: number | null;
+            /** Resolution Note */
+            resolution_note?: string | null;
+            /** Created At */
+            created_at?: string | null;
+        };
+        /**
+         * OpsDiscoverTaxonomyOut
+         * @description The allowed keys, so the admin form never hard-codes a list that drifts.
+         */
+        OpsDiscoverTaxonomyOut: {
+            /** Categories */
+            categories: string[];
+            /** Disciplines */
+            disciplines: string[];
+            /** Levels */
+            levels: string[];
+            /** Location Scopes */
+            location_scopes: string[];
+            /** Delivery Formats */
+            delivery_formats: string[];
+            /** Report Reasons */
+            report_reasons: string[];
+            /** Actions */
+            actions: string[];
+        };
         /** OverrideIn */
         OverrideIn: {
             /** To Status */
@@ -6434,6 +7160,16 @@ export interface components {
                 [key: string]: unknown;
             }[];
         };
+        /** ReportIn */
+        ReportIn: {
+            /**
+             * Reason
+             * @enum {string}
+             */
+            reason: "expired" | "broken_link" | "wrong_info" | "scam" | "other";
+            /** Details */
+            details?: string | null;
+        };
         /** RequirementIn */
         RequirementIn: {
             /** Kind */
@@ -6476,6 +7212,11 @@ export interface components {
         ResetRequestIn: {
             /** Email */
             email: string;
+        };
+        /** ResolveReportIn */
+        ResolveReportIn: {
+            /** Note */
+            note?: string | null;
         };
         /** RespondIn */
         RespondIn: {
@@ -10982,6 +11723,555 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["TalentProfileOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_discover_v1_discover_get: {
+        parameters: {
+            query?: {
+                category?: string | null;
+                q?: string | null;
+                status?: ("open" | "closing_soon") | null;
+                verified?: boolean | null;
+                saved?: boolean | null;
+            };
+            header?: {
+                authorization?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DiscoverListOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    my_discover_v1_discover_mine_get: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DiscoverMineOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    discover_archive_v1_discover_archive_get: {
+        parameters: {
+            query?: {
+                category?: string | null;
+                q?: string | null;
+            };
+            header?: {
+                authorization?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DiscoverListOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    discover_detail_v1_discover__slug__get: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+            };
+            path: {
+                slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DiscoverDetailOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    save_discover_v1_discover__slug__save_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+            };
+            path: {
+                slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DiscoverSavedOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    unsave_discover_v1_discover__slug__save_delete: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+            };
+            path: {
+                slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DiscoverSavedOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    mark_discover_applied_v1_discover__slug__applied_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+            };
+            path: {
+                slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DiscoverAppliedOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    report_discover_v1_discover__slug__report_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+            };
+            path: {
+                slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReportIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DiscoverReportOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    discover_taxonomy_v1_ops_discover_taxonomy_get: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OpsDiscoverTaxonomyOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_discover_reports_v1_ops_discover_reports_get: {
+        parameters: {
+            query?: {
+                state?: "open" | "resolved" | "all";
+                limit?: number;
+            };
+            header?: {
+                authorization?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OpsDiscoverReportListOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    resolve_discover_report_v1_ops_discover_reports__report_id__resolve_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+            };
+            path: {
+                report_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ResolveReportIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OpsDiscoverReportOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_ops_discover_v1_ops_discover_get: {
+        parameters: {
+            query?: {
+                q?: string | null;
+                state?: ("draft" | "published" | "archived" | "needs_recheck" | "reported") | null;
+            };
+            header?: {
+                authorization?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OpsDiscoverListOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    create_ops_discover_v1_ops_discover_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["OpsDiscoverIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OpsDiscoverOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_ops_discover_v1_ops_discover__opportunity_id__get: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+            };
+            path: {
+                opportunity_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OpsDiscoverOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    update_ops_discover_v1_ops_discover__opportunity_id__patch: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+            };
+            path: {
+                opportunity_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["OpsDiscoverPatchIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OpsDiscoverOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    act_on_ops_discover_v1_ops_discover__opportunity_id__action_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+            };
+            path: {
+                opportunity_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["OpsDiscoverActionIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OpsDiscoverActionOut"];
                 };
             };
             /** @description Validation Error */

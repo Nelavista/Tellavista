@@ -537,9 +537,9 @@ const MINE_TABS: ReadonlyArray<{ value: MineTab; label: string }> = [
   { value: 'archive', label: 'Closed programmes' },
 ];
 
-export function DiscoverMineScreen(): JSX.Element {
+export function DiscoverMineScreen({ initialTab = 'saved' }: { initialTab?: MineTab }): JSX.Element {
   const nav = useNav();
-  const [tab, setTab] = React.useState<MineTab>('saved');
+  const [tab, setTab] = React.useState<MineTab>(initialTab);
   const mine = useApi<DiscoverMineOut>('/discover/mine');
   const archive = useApi<DiscoverListOut>(tab === 'archive' ? '/discover/archive' : null);
   const active = tab === 'archive' ? archive : mine;

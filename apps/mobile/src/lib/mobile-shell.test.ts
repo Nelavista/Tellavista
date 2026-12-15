@@ -74,6 +74,14 @@ describe('deep links (web paths)', () => {
     });
   });
 
+  it('opens the Discover archive as a tab, not as an opportunity slug', () => {
+    expect(parseDeepLink('https://nelavista.com/opportunities/discover/archive')).toEqual({
+      name: 'discover-mine',
+      tab: 'archive',
+    });
+    expect(parseDeepLink('https://nelavista.com/opportunities/discover/mine')).toEqual({ name: 'discover-mine' });
+  });
+
   it('opens Academia, Skills and Work detail screens', () => {
     expect(parseDeepLink('https://nelavista.com/academia/courses/CSC101')).toEqual({ name: 'course', code: 'CSC101' });
     expect(parseDeepLink('https://nelavista.com/academia/topics/12')).toEqual({ name: 'topic', id: 12 });

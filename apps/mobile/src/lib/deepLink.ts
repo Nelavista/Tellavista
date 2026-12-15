@@ -50,7 +50,7 @@ export type Route =
   | { name: 'applications' }
   | { name: 'discover'; category?: string }
   | { name: 'discover-detail'; slug: string }
-  | { name: 'discover-mine' }
+  | { name: 'discover-mine'; tab?: 'archive' }
   | { name: 'gigs' }
   | { name: 'gig'; slug: string }
   | { name: 'gigs-mine' }
@@ -194,6 +194,9 @@ export function parseDeepLink(url: string): Route | null {
     if (second === 'applications') return { name: 'applications' };
     if (second === 'discover') {
       if (third === 'mine') return { name: 'discover-mine' };
+      // The web's own page for closed programmes; it is a tab of Mine in the app.
+      // Match it before treating the segment as an opportunity slug.
+      if (third === 'archive') return { name: 'discover-mine', tab: 'archive' };
       if (third) return { name: 'discover-detail', slug: third };
       const category = query.get('category');
       return category ? { name: 'discover', category } : { name: 'discover' };

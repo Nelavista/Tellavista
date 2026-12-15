@@ -123,7 +123,7 @@ export function RouteView({
     case 'discover-detail':
       return <DiscoverDetailScreen slug={route.slug} />;
     case 'discover-mine':
-      return <DiscoverMineScreen />;
+      return <DiscoverMineScreen initialTab={route.tab} />;
     case 'gigs':
       return <GigsScreen />;
     case 'gig':

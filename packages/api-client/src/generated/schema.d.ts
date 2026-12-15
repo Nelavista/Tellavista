@@ -3098,6 +3098,67 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/talent-requests": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Submit Talent Request
+         * @description Store an employer's request and email the team. No account needed.
+         */
+        post: operations["submit_talent_request_v1_talent_requests_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/ops/talent-requests": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List Talent Requests
+         * @description Newest first. `counts` covers every request, not just this page.
+         */
+        get: operations["list_talent_requests_v1_ops_talent_requests_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/ops/talent-requests/{request_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Talent Request */
+        get: operations["get_talent_request_v1_ops_talent_requests__request_id__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /**
+         * Update Talent Request
+         * @description Move the status and/or replace the internal notes. Each change is audited.
+         */
+        patch: operations["update_talent_request_v1_ops_talent_requests__request_id__patch"];
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -7017,6 +7078,125 @@ export interface components {
             reviews_count: number;
             /** Average Score */
             average_score?: number | null;
+        };
+        /** TalentRequestCountsOut */
+        TalentRequestCountsOut: {
+            /**
+             * New
+             * @default 0
+             */
+            new: number;
+            /**
+             * Contacted
+             * @default 0
+             */
+            contacted: number;
+            /**
+             * Qualified
+             * @default 0
+             */
+            qualified: number;
+            /**
+             * Closed
+             * @default 0
+             */
+            closed: number;
+        };
+        /** TalentRequestDetailOut */
+        TalentRequestDetailOut: {
+            request: components["schemas"]["TalentRequestOut"];
+            /** Allowed Statuses */
+            allowed_statuses: string[];
+            /** History */
+            history: components["schemas"]["AuditLogOut"][];
+        };
+        /** TalentRequestIn */
+        TalentRequestIn: {
+            /** Company */
+            company: string;
+            /** Contact Name */
+            contact_name: string;
+            /** Email */
+            email: string;
+            /** Phone */
+            phone?: string | null;
+            /** Role */
+            role: string;
+            /** Skills */
+            skills?: string | null;
+            /** Headcount */
+            headcount?: ("1" | "2-5" | "6-15" | "16+") | null;
+            /** Timeline */
+            timeline?: ("asap" | "2_weeks" | "1_month" | "1_3_months" | "exploring") | null;
+            /** Budget */
+            budget?: ("lt_300" | "300_600" | "600_1200" | "1200_2500" | "gt_2500" | "discuss") | null;
+            /** Details */
+            details: string;
+            /** Website */
+            website?: string | null;
+        };
+        /** TalentRequestListOut */
+        TalentRequestListOut: {
+            /** Requests */
+            requests: components["schemas"]["TalentRequestOut"][];
+            counts: components["schemas"]["TalentRequestCountsOut"];
+        };
+        /** TalentRequestOut */
+        TalentRequestOut: {
+            /** Id */
+            id: number;
+            /** Company */
+            company: string;
+            /** Contact Name */
+            contact_name: string;
+            /** Email */
+            email: string;
+            /** Phone */
+            phone?: string | null;
+            /** Role */
+            role: string;
+            /** Skills */
+            skills?: string | null;
+            /** Headcount */
+            headcount?: string | null;
+            /** Timeline */
+            timeline?: string | null;
+            /** Budget */
+            budget?: string | null;
+            /** Details */
+            details: string;
+            /** Status */
+            status: string;
+            /** Notes */
+            notes?: string | null;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /**
+             * Updated At
+             * Format: date-time
+             */
+            updated_at: string;
+        };
+        /** TalentRequestPatchIn */
+        TalentRequestPatchIn: {
+            /** Status */
+            status?: ("new" | "contacted" | "qualified" | "closed") | null;
+            /** Notes */
+            notes?: string | null;
+        };
+        /** TalentRequestReceivedOut */
+        TalentRequestReceivedOut: {
+            /** Id */
+            id: number;
+            /**
+             * Status
+             * @default received
+             * @constant
+             */
+            status: "received";
         };
         /** TalentSkillEvidenceOut */
         TalentSkillEvidenceOut: {
@@ -13864,6 +14044,143 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["NewsletterSubscriberOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    submit_talent_request_v1_talent_requests_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TalentRequestIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TalentRequestReceivedOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_talent_requests_v1_ops_talent_requests_get: {
+        parameters: {
+            query?: {
+                status?: ("new" | "contacted" | "qualified" | "closed") | null;
+                limit?: number;
+            };
+            header?: {
+                authorization?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TalentRequestListOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_talent_request_v1_ops_talent_requests__request_id__get: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+            };
+            path: {
+                request_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TalentRequestDetailOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    update_talent_request_v1_ops_talent_requests__request_id__patch: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+            };
+            path: {
+                request_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TalentRequestPatchIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TalentRequestDetailOut"];
                 };
             };
             /** @description Validation Error */

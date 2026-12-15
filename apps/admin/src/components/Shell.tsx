@@ -5,6 +5,7 @@ import {
   ClipboardCheck,
   FileText,
   FolderKanban,
+  Inbox,
   LayoutDashboard,
   ListChecks,
   LogOut,
@@ -48,6 +49,7 @@ const GROUPS: Array<{ label: string; items: NavItem[] }> = [
     label: 'Delivery',
     items: [
       { path: '/opportunities', label: 'Opportunities', icon: Briefcase },
+      { path: '/talent-requests', label: 'Talent requests', icon: Inbox },
       { path: '/work', label: 'Projects & cohorts', icon: FolderKanban },
       { path: '/review', label: 'Review queue', icon: ClipboardCheck },
       { path: '/money', label: 'Money', icon: Wallet },
@@ -90,6 +92,7 @@ const TITLES: Array<[string, string]> = [
   ['/audit', 'Audit trail'],
   ['/users', 'Users'],
   ['/waitlist', 'Waitlist'],
+  ['/talent-requests', 'Talent requests'],
   ['/talent', 'Talent directory'],
   ['/opportunities', 'Opportunities'],
   ['/work', 'Projects & cohorts'],

@@ -70,6 +70,9 @@ class Settings(BaseSettings):
     # Links in email must be absolute: a relative `/auth/verify` is meaningless
     # in an inbox (F9). Each environment points at its own web origin.
     WEB_BASE_URL: str = "http://localhost:5173"
+    # Where each new employer talent request (/hire) is announced. The request is
+    # saved first; this inbox gets a copy with the employer's address to reply to.
+    TALENT_REQUEST_NOTIFY_EMAIL: str = "hello@nelavista.com"
 
     # --- Integrations (optional; unset = feature cleanly disabled) ---
     OPENROUTER_API_KEY: str = ""

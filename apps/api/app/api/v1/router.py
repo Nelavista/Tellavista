@@ -20,6 +20,7 @@ from app.api.v1.domains.skills import content_routes as skills_content_routes
 from app.api.v1.domains.skills import language_routes as skills_language_routes
 from app.api.v1.domains.skills import routes as skills_routes
 from app.api.v1.domains.talent import routes as talent_routes
+from app.api.v1.domains.talent_requests import routes as talent_request_routes
 from app.api.v1.domains.verification import routes as verification_routes
 from app.api.v1.domains.work import routes as work_routes
 
@@ -64,3 +65,8 @@ api_v1_router.include_router(ops_routes.router)
 # signed-in /me/newsletter choice and the /ops announcements + newsletter
 # administration behind comms.read/write.
 api_v1_router.include_router(comms_routes.public_router)
+
+# Employer talent requests: the public /hire intake (POST /talent-requests,
+# unauthenticated, rate-limited) and the /ops/talent-requests queue behind
+# talent_requests.read/write.
+api_v1_router.include_router(talent_request_routes.router)

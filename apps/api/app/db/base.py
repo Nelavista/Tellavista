@@ -39,6 +39,7 @@ from app.models import (  # noqa: E402,F401  (noqa: isort)
     quality,
     skills,
     talent,
+    talent_requests,
     verification,
     work,
 )

@@ -1,0 +1,37 @@
+# What `eas build` uploads. With this file present EAS ignores .gitignore, so this
+# is an allow-list: everything is excluded, then only what the mobile build needs
+# (the pnpm workspace and the mobile app's code) is let back in. Keeps V1, the
+# Python API, docs, local data and private notes off Expo's servers.
+/*
+
+!/package.json
+!/pnpm-lock.yaml
+!/pnpm-workspace.yaml
+!/tsconfig.base.json
+
+!/packages/
+!/apps/
+/apps/*
+!/apps/mobile/
+
+# pnpm --frozen-lockfile needs every workspace package's manifest, not its code.
+!/apps/web/
+/apps/web/*
+!/apps/web/package.json
+!/apps/admin/
+/apps/admin/*
+!/apps/admin/package.json
+
+# Never upload these, wherever they are.
+node_modules/
+.expo/
+dist/
+*.log
+.env
+.env.*
+!.env.example
+*.p8
+*.p12
+*.keystore
+*.jks
+*.mobileprovision

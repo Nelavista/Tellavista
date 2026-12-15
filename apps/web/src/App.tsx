@@ -104,6 +104,9 @@ const About = React.lazy(() => import('./routes/About').then((m) => ({ default: 
 const Impact = React.lazy(() => import('./routes/Impact').then((m) => ({ default: m.Impact })));
 const Contact = React.lazy(() => import('./routes/Contact').then((m) => ({ default: m.Contact })));
 const Faq = React.lazy(() => import('./routes/Faq').then((m) => ({ default: m.Faq })));
+const HireHome = React.lazy(() => import('./routes/Hire').then((m) => ({ default: m.HireHome })));
+const HireRequest = React.lazy(() => import('./routes/Hire').then((m) => ({ default: m.HireRequest })));
+const HireReceived = React.lazy(() => import('./routes/Hire').then((m) => ({ default: m.HireReceived })));
 const NewsletterUnsubscribe = React.lazy(() =>
   import('./routes/NewsletterUnsubscribe').then((m) => ({ default: m.NewsletterUnsubscribe })),
 );
@@ -240,6 +243,30 @@ function RouteTable(): JSX.Element {
           element={
             <Public>
               <Faq />
+            </Public>
+          }
+        />
+        <Route
+          path="/hire"
+          element={
+            <Public>
+              <HireHome />
+            </Public>
+          }
+        />
+        <Route
+          path="/hire/request"
+          element={
+            <Public>
+              <HireRequest />
+            </Public>
+          }
+        />
+        <Route
+          path="/hire/received"
+          element={
+            <Public>
+              <HireReceived />
             </Public>
           }
         />

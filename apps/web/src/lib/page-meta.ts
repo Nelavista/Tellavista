@@ -58,6 +58,21 @@ const PAGES: Record<string, PageMeta> = {
     description:
       'Straight answers about eligibility, verification, paid work, privacy and what Nelavista does not do.',
   },
+  '/hire': {
+    title: 'Hire talent',
+    description:
+      'Hire skilled African talent through Nelavista: assessed skills, reviewed work and a short list matched to your brief by people.',
+  },
+  '/hire/request': {
+    title: 'Request talent',
+    description:
+      'Tell Nelavista who you need to hire. No account needed: the request goes straight to our team and a person replies.',
+  },
+  '/hire/received': {
+    title: 'Request received',
+    description: 'Your talent request is with the Nelavista team.',
+    noindex: true,
+  },
   '/legal/privacy': {
     title: 'Privacy',
     description: 'How Nelavista collects, uses and protects personal data.',

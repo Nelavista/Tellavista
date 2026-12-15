@@ -18,6 +18,7 @@ const NAV = [
   { to: '/pricing', label: 'Pricing' },
   { to: '/about', label: 'About' },
   { to: '/impact', label: 'Impact' },
+  { to: '/hire', label: 'Hire talent' },
   { to: '/faq', label: 'FAQ' },
 ];
 
@@ -133,6 +134,12 @@ export function PublicLayout({ children }: { children: React.ReactNode }): JSX.E
               <Link to="/signup">Create account</Link>
               <Link to="/login">Sign in</Link>
               <Link to="/faq">FAQ</Link>
+            </div>
+            <div className="nv-footer-col">
+              <h2>Employers</h2>
+              <Link to="/hire">Hire talent</Link>
+              <Link to="/hire/request">Request talent</Link>
+              <Link to="/pricing">Pricing</Link>
             </div>
             <div className="nv-footer-col">
               <h2>Legal</h2>

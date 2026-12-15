@@ -40,11 +40,15 @@ from app.worker.errors import PermanentJobError
 logger = logging.getLogger(__name__)
 
 
-def _send_smtp(settings: Any, *, to: str, subject: str, body: str) -> None:
+def _send_smtp(
+    settings: Any, *, to: str, subject: str, body: str, reply_to: str = ""
+) -> None:
     message = EmailMessage()
     message["From"] = settings.MAIL_FROM
     message["To"] = to
     message["Subject"] = subject
+    if reply_to:
+        message["Reply-To"] = reply_to
     message.set_content(body)
 
     if settings.MAIL_PORT == 465:
@@ -121,6 +125,10 @@ def send_email(payload: dict[str, Any]) -> None:
         raise PermanentJobError("send_email requires a 'to' address")
     subject = str(payload.get("subject", ""))
     body = str(payload.get("body", ""))
+    # Optional. Set when replying should reach someone other than the sender, e.g.
+    # the employer behind a talent request. Sendhiiv's API is sent without it, so
+    # payloads that use it also name the address in the body.
+    reply_to = str(payload.get("reply_to") or "")
 
     if settings.EMAIL_REDIRECT_TO and settings.APP_ENV != "prod":
         # Keep the real recipient visible in the subject so a preview inbox is
@@ -138,7 +146,7 @@ def send_email(payload: dict[str, Any]) -> None:
         _send_sendhiiv(settings, to=to, subject=subject, body=body)
         return
 
-    _send_smtp(settings, to=to, subject=subject, body=body)
+    _send_smtp(settings, to=to, subject=subject, body=body, reply_to=reply_to)
 
 
 def _device_tokens(user_id: Any) -> list[str]:

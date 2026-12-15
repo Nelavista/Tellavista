@@ -280,3 +280,14 @@ export type OpsDiscoverActionOut = Schemas['OpsDiscoverActionOut'];
 export type OpsDiscoverReportOut = Schemas['OpsDiscoverReportOut'];
 export type OpsDiscoverReportListOut = Schemas['OpsDiscoverReportListOut'];
 export type OpsDiscoverTaxonomyOut = Schemas['OpsDiscoverTaxonomyOut'];
+
+// --- employer talent requests (/hire) ----------------------------------------
+// The public answer is only { id, status: "received" }; the ops queue reads the
+// full request, its status counts and its audit history.
+export type TalentRequestIn = Schemas['TalentRequestIn'];
+export type TalentRequestReceivedOut = Schemas['TalentRequestReceivedOut'];
+export type TalentRequestOut = Schemas['TalentRequestOut'];
+export type TalentRequestCountsOut = Schemas['TalentRequestCountsOut'];
+export type TalentRequestListOut = Schemas['TalentRequestListOut'];
+export type TalentRequestDetailOut = Schemas['TalentRequestDetailOut'];
+export type TalentRequestPatchIn = Schemas['TalentRequestPatchIn'];

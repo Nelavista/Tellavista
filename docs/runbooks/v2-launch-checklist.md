@@ -51,7 +51,22 @@ missing V1 features.
 
 ---
 
-## 2. Create the PROD services and data stores on Render
+## 2. Create the PROD database (Supabase) and services (Render)
+
+**Database: a new project in the same Supabase account as V1** (decided
+2026-12-15). One login and one bill; V1's own project is left untouched so it
+stays the rollback for 30 days.
+
+1. Supabase → **New project** `nelavista-v2`, in the region closest to the Render
+   region below. Save the database password in a password manager.
+2. Use the **Pro** plan (or higher) for daily backups; the free plan has none and
+   pauses idle projects. The free plan also allows only 2 active projects.
+3. **Connect → Session pooler** → copy the URI (port **5432**). Use this one, not
+   the direct host (IPv6 only; Render cannot reach it) and not the transaction
+   pooler on 6543 (the API takes a Postgres advisory lock while migrating, which
+   needs a session).
+
+**Services on Render:**
 
 Use the **same region** for everything. Choose paid instances: Render's free web
 services spin down and free Postgres expires. No `render.yaml` is used; create
@@ -59,14 +74,13 @@ everything in the dashboard.
 
 | Service              | Render type                | Branch   | Build command                                                                                 | Start command                                                                                                    |
 | -------------------- | -------------------------- | -------- | --------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
-| `nelavista-db`     | Postgres                   | —       | —                                                                                            | —                                                                                                               |
 | `nelavista-redis`  | Key Value                  | —       | —                                                                                            | —                                                                                                               |
 | `nelavista-api`    | Web Service (Python)       | `main` | `pip install uv && uv sync --frozen --no-dev --all-packages`                                | `uv run --no-sync --package nelavista-api uvicorn app.main:app --host 0.0.0.0 --port $PORT --app-dir apps/api` |
 | `nelavista-worker` | Background Worker (Python) | `main` | same as API                                                                                   | `cd apps/api && uv run --no-sync --package nelavista-api python -m app.worker`                                 |
 | `nelavista-web`    | Static Site                | `main` | `corepack enable && pnpm install --frozen-lockfile && pnpm --filter @nelavista/web build`   | — (publish `apps/web/dist`)                                                                                   |
 | `nelavista-admin`  | Static Site                | `main` | `corepack enable && pnpm install --frozen-lockfile && pnpm --filter @nelavista/admin build` | — (publish `apps/admin/dist`)                                                                                 |
 
-That is four application services plus Postgres and Redis.
+That is four application services plus Redis on Render, and Postgres on Supabase.
 
 Migrations run automatically when the API and worker boot (`AUTO_MIGRATE`, on by
 default). Concurrent boots take a Postgres advisory lock, so only one process runs
@@ -94,7 +108,7 @@ APP_ENV=prod
 API_VERSION=v1
 PYTHON_VERSION=3.11
 SECRET_KEY=<the value from the command above>
-DATABASE_URL=<Render Postgres INTERNAL URL>
+DATABASE_URL=<Supabase nelavista-v2 SESSION POOLER URI, port 5432>
 REDIS_URL=<Render Key Value INTERNAL URL>
 CORS_ORIGINS=https://nelavista.com,https://www.nelavista.com,https://admin.nelavista.com
 WEB_BASE_URL=https://nelavista.com
@@ -179,11 +193,11 @@ to V1 until step 7.
 
 ## 3. Prepare the PROD database
 
-Use the **external** database URL for this terminal only. Never commit it.
+Use the same Supabase session-pooler URI for this terminal only. Never commit it.
 
 ```powershell
 $env:APP_ENV = "prod"
-$env:DATABASE_URL = "<PROD Postgres EXTERNAL URL>"
+$env:DATABASE_URL = "<Supabase nelavista-v2 SESSION POOLER URI>"
 $env:SECRET_KEY = "<any non-empty value for the CLI>"
 $env:PRODGUARD_ALLOW = "1"
 
@@ -402,7 +416,8 @@ Only these records. Do not add `dev`, `api-dev` or `admin-dev`.
 
 ## After launch (first week)
 
-- [ ] Render Postgres backups are on; do one restore drill using
+- [ ] Supabase daily backups are on for `nelavista-v2` (Pro plan); do one restore
+  drill (Supabase → Database → Backups) and note the steps in
   `docs/runbooks/restore-from-backup.md`.
 - [ ] Add `nelavista.com` to Google Search Console and submit `/sitemap.xml`.
 - [ ] Check the API and worker logs once a day for 5xx or failed jobs.

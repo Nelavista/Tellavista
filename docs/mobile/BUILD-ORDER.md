@@ -13,9 +13,9 @@ No V2 API is online yet, so for this first test the phone talks to the API runni
 on your PC. The phone and the PC must be on the same Wi-Fi.
 
 - [ ] **You:** create a free Expo account at https://expo.dev/signup.
-- [ ] **You:** in a terminal in `apps/mobile`, run `npx eas-cli login`, then `npx eas-cli init`.
-      Copy the project id it prints and give it to Dev.
-- [ ] **Dev:** put the project id in `EAS_PROJECT_ID` (EAS environment and CI).
+- [x] Expo project created (id `871acde1-476f-402b-91f8-0ebace48f516`, in `app.config.js`).
+- [ ] **You:** in your own PowerShell window (it asks for your password), in `apps/mobile`:
+      `npx eas-cli login`.
 - [ ] **You:** build the test app in the cloud (about 15–20 min, free):
       `npx eas-cli build --profile development --platform android`.
       Open the link it prints on your Android phone and install the APK.
@@ -44,7 +44,7 @@ on your PC. The phone and the PC must be on the same Wi-Fi.
 
 The store app must talk to a real server, not your PC.
 
-- [ ] **You:** decide the database (see "Database" below).
+- [ ] **You:** create the `nelavista-v2` project in the Supabase account (see "Database" below).
 - [ ] **You + Dev:** deploy the V2 API, worker and web from `release/mobile-1.0`
       (merged into `develop`) following `docs/runbooks/v2-launch-checklist.md`.
 - [ ] **Dev:** run the four new migrations on the real Postgres (they only add tables
@@ -89,18 +89,10 @@ The store app must talk to a real server, not your PC.
 
 ---
 
-## Database
+## Database (decided 2026-12-15)
 
-V2 cannot use V1's live tables directly: V2's schema is different, and V1 keeps
-running for 30 days after cutover as the rollback. So V2 needs **its own database**,
-with V1's data copied in once (`tools/export_v1` → admin Import, which can be re-run safely).
-
-It does **not** need a new provider account. Choose one:
-
-| Option | What it means |
-|---|---|
-| **A. New database in the same Supabase account as V1** | No new account. V2 gets its own Supabase project; same login, same billing. |
-| **B. Render Postgres (current plan)** | Sits next to the V2 API on Render, so it is fastest and has backups there, but it is a second provider. |
-
-Not recommended: putting V2's tables inside V1's own database. A V2 migration could
-break the live V1 site, and the rollback would be lost.
+V2 gets its **own project in the same Supabase account as V1**. It cannot share
+V1's tables: V2's design is different, and V1 keeps running untouched for 30 days
+after the switch as the rollback. V1's data is copied in once
+(`tools/export_v1` → admin Import; safe to run again on switch day). Setup is in
+`docs/runbooks/v2-launch-checklist.md`, section 2.

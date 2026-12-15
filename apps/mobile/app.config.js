@@ -14,9 +14,9 @@ const suffix = isProd ? '' : isDev ? '.dev' : '.preview';
 const name = isProd ? 'Nelavista' : isDev ? 'Nelavista Dev' : 'Nelavista (Preview)';
 
 // Base URLs are per-environment and never hardcoded in app code.
-// The EAS project id comes from `eas init` (owed before the first store build).
-// Until then the zero placeholder keeps local builds and `expo config` working.
-const projectId = process.env.EAS_PROJECT_ID || '00000000-0000-0000-0000-000000000000';
+// The Expo (EAS) project, from `eas init`. Not a secret. EAS_PROJECT_ID can
+// override it, e.g. for a fork under another Expo account.
+const projectId = process.env.EAS_PROJECT_ID || '871acde1-476f-402b-91f8-0ebace48f516';
 
 // Universal / App Links are served by the web host, so the dev build verifies
 // against the dev web host (the same one `webBaseUrl` points at).

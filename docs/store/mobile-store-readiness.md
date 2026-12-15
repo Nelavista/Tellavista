@@ -257,7 +257,7 @@ review cycle.
 - [ ] Review account seeded, password stored in the consoles, 2FA off for it
 - [ ] Age rating 16+ (guardian consent below 18), no child category; API limits match the listing
 - [ ] No real student data in any screenshot or review note
-- [ ] `eas init` done: real EAS project id in `EAS_PROJECT_ID`, not the zero placeholder
+- [x] EAS project id set in `app.config.js` (`871acde1-…`)
 - [ ] Universal/App Links verify: `apple-app-site-association` and `assetlinks.json`
       served from `https://nelavista.com/.well-known/` (and the dev host for dev builds)
 - [ ] Re-consent gate tested: raise `terms_version` on staging, sign in, accept, continue

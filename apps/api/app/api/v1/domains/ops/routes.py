@@ -12,10 +12,12 @@ the one-way rule (`V1 → V2`, never the reverse) structural.
 from __future__ import annotations
 
 from fastapi import APIRouter, Depends, Query
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, model_validator
 from sqlalchemy import or_, select
 from sqlalchemy.orm import Session
 
+from app.api.v1.domains.campus.schemas import CampusMapConfigListOut, CampusMapConfigOut
+from app.api.v1.domains.identity.schemas import MessageOut
 from app.api.v1.domains.ops.schemas import (
     AuditLogListOut,
     CampusAdminItemOut,
@@ -38,10 +40,19 @@ from app.db.session import get_db
 from app.models.academia import University
 from app.models.admin import AuditLog
 from app.models.identity import User
-from app.models.ops import IMPORT_APPLY, IMPORT_DRY_RUN, CampusInfo, ImportRun, UniversityWaitlist
+from app.models.ops import (
+    IMPORT_APPLY,
+    IMPORT_DRY_RUN,
+    CampusInfo,
+    CampusMap,
+    ImportRun,
+    UniversityWaitlist,
+)
 from app.models.verification import PracticalSubmission
 from app.models.work import PROJECT_ACTIVE, Project
+from app.services import audit
 from app.services.academia import campus as campus_service
+from app.services.academia import campus_maps
 from app.services.imports import v1 as importer
 from app.services.work import quality as quality_service
 
@@ -75,8 +86,43 @@ class CampusIn(BaseModel):
     kind: str = Field(default="info", max_length=30)
     title: str = Field(min_length=2, max_length=160)
     body: str = ""
-    latitude_micro: int | None = None
-    longitude_micro: int | None = None
+    latitude_micro: int | None = Field(default=None, ge=-90_000_000, le=90_000_000)
+    longitude_micro: int | None = Field(default=None, ge=-180_000_000, le=180_000_000)
+    # Campus-map category key; optional, map points without one are categorised
+    # from their kind and title.
+    category: str | None = Field(default=None, max_length=30)
+
+
+class CampusPatchIn(BaseModel):
+    """Only the fields sent are changed; send null coordinates to remove a point's pin."""
+
+    kind: str | None = Field(default=None, max_length=30)
+    title: str | None = Field(default=None, min_length=2, max_length=160)
+    body: str | None = None
+    latitude_micro: int | None = Field(default=None, ge=-90_000_000, le=90_000_000)
+    longitude_micro: int | None = Field(default=None, ge=-180_000_000, le=180_000_000)
+    category: str | None = Field(default=None, max_length=30)
+    is_published: bool | None = None
+
+
+class CampusBoundsIn(BaseModel):
+    south: float = Field(ge=-90, le=90)
+    west: float = Field(ge=-180, le=180)
+    north: float = Field(ge=-90, le=90)
+    east: float = Field(ge=-180, le=180)
+
+    @model_validator(mode="after")
+    def _ordered(self) -> CampusBoundsIn:
+        if self.south >= self.north or self.west >= self.east:
+            raise ValueError("bounds must have south < north and west < east")
+        return self
+
+
+class CampusMapIn(BaseModel):
+    center_lat: float = Field(ge=-90, le=90)
+    center_lng: float = Field(ge=-180, le=180)
+    zoom: int = Field(default=campus_maps.DEFAULT_ZOOM, ge=1, le=19)
+    bounds: CampusBoundsIn | None = None
 
 
 @router.post("/imports", status_code=201, response_model=ImportResultOut)
@@ -408,6 +454,7 @@ def list_campus_info(
                 body=row.body,
                 latitude=(row.latitude_micro / 1_000_000 if row.latitude_micro is not None else None),
                 longitude=(row.longitude_micro / 1_000_000 if row.longitude_micro is not None else None),
+                category=_item_category(row),
                 is_published=row.is_published,
                 created_at=row.created_at,
             )
@@ -416,10 +463,46 @@ def list_campus_info(
     )
 
 
+def _item_category(row: CampusInfo) -> str | None:
+    return campus_maps.row_category(row) if row.kind in campus_service.MAP_KINDS else None
+
+
+def _check_category(category: str | None) -> str | None:
+    value = (category or "").strip().lower() or None
+    if value is not None and value not in campus_maps.CATEGORY_INDEX:
+        raise ApiError(400, "invalid_campus_category", "Unknown campus map category.")
+    return value
+
+
+def _check_coordinates(latitude_micro: int | None, longitude_micro: int | None) -> None:
+    if (latitude_micro is None) != (longitude_micro is None):
+        raise ApiError(400, "invalid_campus_coordinates", "Give both coordinates, or neither.")
+
+
+def _actor_role(actor: User) -> str | None:
+    return actor.role.code if actor.role else None
+
+
+def _campus_item_out(row: CampusInfo, university: University) -> CampusAdminItemOut:
+    return CampusAdminItemOut(
+        id=row.id,
+        university_id=university.id,
+        university_name=university.name,
+        kind=row.kind,
+        title=row.title,
+        body=row.body,
+        latitude=(row.latitude_micro / 1_000_000 if row.latitude_micro is not None else None),
+        longitude=(row.longitude_micro / 1_000_000 if row.longitude_micro is not None else None),
+        category=_item_category(row),
+        is_published=row.is_published,
+        created_at=row.created_at,
+    )
+
+
 @router.post("/campus", status_code=201, response_model=CampusCreatedOut)
 def create_campus_info(
     payload: CampusIn,
-    _actor: User = Depends(require_permission("project.write")),
+    actor: User = Depends(require_permission("project.write")),
     db: Session = Depends(get_db),
 ) -> dict:
     university = db.get(University, payload.university_id)
@@ -427,6 +510,8 @@ def create_campus_info(
         raise ApiError(404, "university_not_found", "That university does not exist.")
     if payload.kind not in campus_service.MAP_KINDS | {"info"}:
         raise ApiError(400, "invalid_campus_kind", "Unknown campus item kind.")
+    _check_coordinates(payload.latitude_micro, payload.longitude_micro)
+    category = _check_category(payload.category)
     row = CampusInfo(
         university_id=university.id,
         kind=payload.kind,
@@ -434,10 +519,165 @@ def create_campus_info(
         body=payload.body,
         latitude_micro=payload.latitude_micro,
         longitude_micro=payload.longitude_micro,
+        category=category,
     )
     db.add(row)
+    db.flush()
+    audit.record(
+        db,
+        action="campus.item_created",
+        actor_user_id=actor.id,
+        actor_role_code=_actor_role(actor),
+        target_type="campus_info",
+        target_id=row.id,
+        context={"university_id": university.id, "kind": row.kind, "category": category},
+    )
     db.commit()
     return CampusCreatedOut(id=row.id, kind=row.kind, title=row.title)
+
+
+@router.patch("/campus/{item_id}", response_model=CampusAdminItemOut)
+def update_campus_info(
+    item_id: int,
+    payload: CampusPatchIn,
+    actor: User = Depends(require_permission("project.write")),
+    db: Session = Depends(get_db),
+) -> CampusAdminItemOut:
+    row = db.get(CampusInfo, item_id)
+    if row is None:
+        raise ApiError(404, "campus_item_not_found", "That campus item does not exist.")
+    changes = payload.model_dump(exclude_unset=True)
+    if "kind" in changes:
+        if changes["kind"] not in campus_service.MAP_KINDS | {"info"}:
+            raise ApiError(400, "invalid_campus_kind", "Unknown campus item kind.")
+        row.kind = changes["kind"]
+    if changes.get("title") is not None:
+        row.title = changes["title"].strip()
+    if "body" in changes:
+        row.body = changes["body"] or ""
+    if "category" in changes:
+        row.category = _check_category(changes["category"])
+    if "latitude_micro" in changes or "longitude_micro" in changes:
+        lat = changes.get("latitude_micro", row.latitude_micro)
+        lng = changes.get("longitude_micro", row.longitude_micro)
+        _check_coordinates(lat, lng)
+        row.latitude_micro, row.longitude_micro = lat, lng
+    if changes.get("is_published") is not None:
+        row.is_published = changes["is_published"]
+    audit.record(
+        db,
+        action="campus.item_updated",
+        actor_user_id=actor.id,
+        actor_role_code=_actor_role(actor),
+        target_type="campus_info",
+        target_id=row.id,
+        context={"fields": sorted(changes)},
+    )
+    db.commit()
+    university = db.get(University, row.university_id)
+    return _campus_item_out(row, university)
+
+
+@router.delete("/campus/{item_id}", response_model=MessageOut)
+def delete_campus_info(
+    item_id: int,
+    actor: User = Depends(require_permission("project.write")),
+    db: Session = Depends(get_db),
+) -> MessageOut:
+    row = db.get(CampusInfo, item_id)
+    if row is None:
+        raise ApiError(404, "campus_item_not_found", "That campus item does not exist.")
+    audit.record(
+        db,
+        action="campus.item_deleted",
+        actor_user_id=actor.id,
+        actor_role_code=_actor_role(actor),
+        target_type="campus_info",
+        target_id=row.id,
+        context={"university_id": row.university_id, "title": row.title},
+    )
+    db.delete(row)
+    db.commit()
+    return MessageOut(message="Campus item deleted.")
+
+
+@router.get("/campus/maps", response_model=CampusMapConfigListOut)
+def list_campus_maps(
+    _actor: User = Depends(require_permission("project.write")),
+    db: Session = Depends(get_db),
+) -> CampusMapConfigListOut:
+    rows = db.execute(
+        select(CampusMap, University)
+        .join(University, University.id == CampusMap.university_id)
+        .order_by(University.name)
+    ).all()
+    return CampusMapConfigListOut(
+        maps=[campus_maps.config_out(config, university) for config, university in rows]
+    )
+
+
+@router.put("/campus/maps/{university_id}", response_model=CampusMapConfigOut)
+def save_campus_map(
+    university_id: int,
+    payload: CampusMapIn,
+    actor: User = Depends(require_permission("project.write")),
+    db: Session = Depends(get_db),
+) -> dict:
+    """Create or replace one university's map view (centre, zoom, optional bounds)."""
+    university = db.get(University, university_id)
+    if university is None:
+        raise ApiError(404, "university_not_found", "That university does not exist.")
+    config = db.scalar(select(CampusMap).where(CampusMap.university_id == university.id))
+    created = config is None
+    if config is None:
+        config = CampusMap(university_id=university.id)
+        db.add(config)
+    to_micro = campus_maps.to_micro
+    config.center_lat_micro = to_micro(payload.center_lat)
+    config.center_lng_micro = to_micro(payload.center_lng)
+    config.zoom = payload.zoom
+    bounds = payload.bounds
+    config.south_micro = to_micro(bounds.south) if bounds else None
+    config.west_micro = to_micro(bounds.west) if bounds else None
+    config.north_micro = to_micro(bounds.north) if bounds else None
+    config.east_micro = to_micro(bounds.east) if bounds else None
+    config.updated_by = actor.id
+    db.flush()
+    audit.record(
+        db,
+        action="campus.map_created" if created else "campus.map_updated",
+        actor_user_id=actor.id,
+        actor_role_code=_actor_role(actor),
+        target_type="university",
+        target_id=university.id,
+        context=payload.model_dump(),
+    )
+    db.commit()
+    db.refresh(config)
+    return campus_maps.config_out(config, university)
+
+
+@router.delete("/campus/maps/{university_id}", response_model=MessageOut)
+def delete_campus_map(
+    university_id: int,
+    actor: User = Depends(require_permission("project.write")),
+    db: Session = Depends(get_db),
+) -> MessageOut:
+    """Remove a map view. The university's points stay; its map then fits them."""
+    config = db.scalar(select(CampusMap).where(CampusMap.university_id == university_id))
+    if config is None:
+        raise ApiError(404, "campus_map_not_found", "That university has no map settings.")
+    audit.record(
+        db,
+        action="campus.map_deleted",
+        actor_user_id=actor.id,
+        actor_role_code=_actor_role(actor),
+        target_type="university",
+        target_id=university_id,
+    )
+    db.delete(config)
+    db.commit()
+    return MessageOut(message="Map settings removed.")
 
 
 __all__ = ["router"]

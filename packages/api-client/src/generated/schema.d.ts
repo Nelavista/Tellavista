@@ -2591,6 +2591,60 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/campus/universities": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Campus Universities */
+        get: operations["list_campus_universities_v1_campus_universities_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/campus/universities/{university_id}/map": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Campus Map */
+        get: operations["get_campus_map_v1_campus_universities__university_id__map_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/campus/categories": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List Campus Categories
+         * @description The category taxonomy in display order, with labels and marker colours.
+         */
+        get: operations["list_campus_categories_v1_campus_categories_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/platform/config": {
         parameters: {
             query?: never;
@@ -2852,6 +2906,65 @@ export interface paths {
         /** Create Campus Info */
         post: operations["create_campus_info_v1_ops_campus_post"];
         delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/ops/campus/{item_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Delete Campus Info */
+        delete: operations["delete_campus_info_v1_ops_campus__item_id__delete"];
+        options?: never;
+        head?: never;
+        /** Update Campus Info */
+        patch: operations["update_campus_info_v1_ops_campus__item_id__patch"];
+        trace?: never;
+    };
+    "/v1/ops/campus/maps": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Campus Maps */
+        get: operations["list_campus_maps_v1_ops_campus_maps_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/ops/campus/maps/{university_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Save Campus Map
+         * @description Create or replace one university's map view (centre, zoom, optional bounds).
+         */
+        put: operations["save_campus_map_v1_ops_campus_maps__university_id__put"];
+        post?: never;
+        /**
+         * Delete Campus Map
+         * @description Remove a map view. The university's points stay; its map then fits them.
+         */
+        delete: operations["delete_campus_map_v1_ops_campus_maps__university_id__delete"];
         options?: never;
         head?: never;
         patch?: never;
@@ -3709,6 +3822,8 @@ export interface components {
             latitude?: number | null;
             /** Longitude */
             longitude?: number | null;
+            /** Category */
+            category?: string | null;
             /** Is Published */
             is_published: boolean;
             /**
@@ -3721,6 +3836,31 @@ export interface components {
         CampusAdminListOut: {
             /** Items */
             items: components["schemas"]["CampusAdminItemOut"][];
+        };
+        /** CampusBoundsIn */
+        CampusBoundsIn: {
+            /** South */
+            south: number;
+            /** West */
+            west: number;
+            /** North */
+            north: number;
+            /** East */
+            east: number;
+        };
+        /** CampusCategoryListOut */
+        CampusCategoryListOut: {
+            /** Categories */
+            categories: components["schemas"]["CampusCategoryOut"][];
+        };
+        /** CampusCategoryOut */
+        CampusCategoryOut: {
+            /** Key */
+            key: string;
+            /** Label */
+            label: string;
+            /** Color */
+            color: string;
         };
         /** CampusCreatedOut */
         CampusCreatedOut: {
@@ -3751,6 +3891,8 @@ export interface components {
             latitude_micro?: number | null;
             /** Longitude Micro */
             longitude_micro?: number | null;
+            /** Category */
+            category?: string | null;
         };
         /**
          * CampusItemOut
@@ -3770,6 +3912,94 @@ export interface components {
             /** Longitude */
             longitude?: number | null;
         };
+        /** CampusMapBoundsOut */
+        CampusMapBoundsOut: {
+            /** South */
+            south: number;
+            /** West */
+            west: number;
+            /** North */
+            north: number;
+            /** East */
+            east: number;
+        };
+        /** CampusMapConfigListOut */
+        CampusMapConfigListOut: {
+            /** Maps */
+            maps: components["schemas"]["CampusMapConfigOut"][];
+        };
+        /** CampusMapConfigOut */
+        CampusMapConfigOut: {
+            /** University Id */
+            university_id: number;
+            /** University Name */
+            university_name: string;
+            /** Center Lat */
+            center_lat: number;
+            /** Center Lng */
+            center_lng: number;
+            /** Zoom */
+            zoom: number;
+            bounds?: components["schemas"]["CampusMapBoundsOut"] | null;
+            /** Updated At */
+            updated_at?: string | null;
+        };
+        /** CampusMapIn */
+        CampusMapIn: {
+            /** Center Lat */
+            center_lat: number;
+            /** Center Lng */
+            center_lng: number;
+            /**
+             * Zoom
+             * @default 16
+             */
+            zoom: number;
+            bounds?: components["schemas"]["CampusBoundsIn"] | null;
+        };
+        /** CampusMapLocationOut */
+        CampusMapLocationOut: {
+            /** Id */
+            id: number;
+            /** Title */
+            title: string;
+            /** Category */
+            category: string;
+            /** Body */
+            body?: string | null;
+            /** Latitude */
+            latitude?: number | null;
+            /** Longitude */
+            longitude?: number | null;
+        };
+        /** CampusMapOut */
+        CampusMapOut: {
+            university: components["schemas"]["CampusMapUniversityOut"];
+            map?: components["schemas"]["CampusMapViewOut"] | null;
+            /** Categories */
+            categories: string[];
+            /** Locations */
+            locations: components["schemas"]["CampusMapLocationOut"][];
+        };
+        /** CampusMapUniversityOut */
+        CampusMapUniversityOut: {
+            /** Id */
+            id: number;
+            /** Name */
+            name: string;
+        };
+        /** CampusMapViewOut */
+        CampusMapViewOut: {
+            /** Center Lat */
+            center_lat: number;
+            /** Center Lng */
+            center_lng: number;
+            /** Zoom */
+            zoom: number;
+            bounds?: components["schemas"]["CampusMapBoundsOut"] | null;
+            /** Tile Attribution */
+            tile_attribution: string;
+        };
         /** CampusOut */
         CampusOut: {
             university?: components["schemas"]["CampusUniversityOut"] | null;
@@ -3777,6 +4007,33 @@ export interface components {
             info: components["schemas"]["CampusItemOut"][];
             /** Map */
             map: components["schemas"]["CampusItemOut"][];
+        };
+        /**
+         * CampusPatchIn
+         * @description Only the fields sent are changed; send null coordinates to remove a point's pin.
+         */
+        CampusPatchIn: {
+            /** Kind */
+            kind?: string | null;
+            /** Title */
+            title?: string | null;
+            /** Body */
+            body?: string | null;
+            /** Latitude Micro */
+            latitude_micro?: number | null;
+            /** Longitude Micro */
+            longitude_micro?: number | null;
+            /** Category */
+            category?: string | null;
+            /** Is Published */
+            is_published?: boolean | null;
+        };
+        /** CampusUniversityListOut */
+        CampusUniversityListOut: {
+            /** Universities */
+            universities: components["schemas"]["CampusUniversitySummaryOut"][];
+            /** Default University Id */
+            default_university_id?: number | null;
         };
         /** CampusUniversityOut */
         CampusUniversityOut: {
@@ -3786,6 +4043,19 @@ export interface components {
             name: string;
             /** Slug */
             slug: string;
+        };
+        /** CampusUniversitySummaryOut */
+        CampusUniversitySummaryOut: {
+            /** Id */
+            id: number;
+            /** Name */
+            name: string;
+            /** Short Name */
+            short_name?: string | null;
+            /** Has Map */
+            has_map: boolean;
+            /** Location Count */
+            location_count: number;
         };
         /** CancelIn */
         CancelIn: {
@@ -12873,6 +13143,103 @@ export interface operations {
             };
         };
     };
+    list_campus_universities_v1_campus_universities_get: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CampusUniversityListOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_campus_map_v1_campus_universities__university_id__map_get: {
+        parameters: {
+            query?: {
+                category?: string | null;
+            };
+            header?: {
+                authorization?: string | null;
+            };
+            path: {
+                university_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CampusMapOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_campus_categories_v1_campus_categories_get: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CampusCategoryListOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     config_v1_platform_config_get: {
         parameters: {
             query?: never;
@@ -13365,6 +13732,177 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["CampusCreatedOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    delete_campus_info_v1_ops_campus__item_id__delete: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+            };
+            path: {
+                item_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MessageOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    update_campus_info_v1_ops_campus__item_id__patch: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+            };
+            path: {
+                item_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CampusPatchIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CampusAdminItemOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_campus_maps_v1_ops_campus_maps_get: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CampusMapConfigListOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    save_campus_map_v1_ops_campus_maps__university_id__put: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+            };
+            path: {
+                university_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CampusMapIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CampusMapConfigOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    delete_campus_map_v1_ops_campus_maps__university_id__delete: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+            };
+            path: {
+                university_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MessageOut"];
                 };
             };
             /** @description Validation Error */

@@ -134,6 +134,8 @@ class CampusAdminItemOut(BaseModel):
     body: str
     latitude: float | None = None
     longitude: float | None = None
+    # Campus-map category of a map point (as students see it); null for info rows.
+    category: str | None = None
     is_published: bool
     created_at: datetime
 

@@ -42,6 +42,19 @@ export type CampusCreatedOut = Schemas['CampusCreatedOut'];
 export type CampusAdminItemOut = Schemas['CampusAdminItemOut'];
 export type CampusAdminListOut = Schemas['CampusAdminListOut'];
 
+// --- Campus maps (`/v1/campus/*`, `/v1/ops/campus/maps`) -------------------
+export type CampusUniversityListOut = Schemas['CampusUniversityListOut'];
+export type CampusUniversitySummaryOut = Schemas['CampusUniversitySummaryOut'];
+export type CampusMapOut = Schemas['CampusMapOut'];
+export type CampusMapUniversityOut = Schemas['CampusMapUniversityOut'];
+export type CampusMapViewOut = Schemas['CampusMapViewOut'];
+export type CampusMapBoundsOut = Schemas['CampusMapBoundsOut'];
+export type CampusMapLocationOut = Schemas['CampusMapLocationOut'];
+export type CampusCategoryListOut = Schemas['CampusCategoryListOut'];
+export type CampusCategoryOut = Schemas['CampusCategoryOut'];
+export type CampusMapConfigOut = Schemas['CampusMapConfigOut'];
+export type CampusMapConfigListOut = Schemas['CampusMapConfigListOut'];
+
 // --- Skills journey (`/v1/skills/*`) ---------------------------------------
 export type SkillOut = Schemas['SkillOut'];
 export type SkillsOut = Schemas['SkillsOut'];

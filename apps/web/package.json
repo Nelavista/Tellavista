@@ -19,6 +19,7 @@
     "@nelavista/design-tokens": "workspace:*",
     "@nelavista/ui": "workspace:*",
     "@phosphor-icons/react": "^2.1.10",
+    "leaflet": "^1.9.4",
     "lucide-react": "^1.61.0",
     "motion": "^14.6.0",
     "posthog-js": "^1.454.2",
@@ -27,10 +28,11 @@
     "react-router-dom": "^6.28.0"
   },
   "devDependencies": {
+    "@types/leaflet": "^1.9.12",
     "@types/react": "^18.3.12",
     "@types/react-dom": "^18.3.1",
-    "@vitest/expect": "^2.1.9",
     "@vitejs/plugin-react": "^4.3.4",
+    "@vitest/expect": "^2.1.9",
     "jsdom": "^25.0.1",
     "typescript": "^5.6.3",
     "vite": "^5.4.11",

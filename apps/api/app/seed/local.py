@@ -16,7 +16,7 @@ from app.models.academia import Course, Department, Faculty, Material, Universit
 from app.models.admin import ROLE_STUDENT, Role
 from app.models.identity import User
 from app.models.platform import PlatformSettings
-from app.seed import all_language, curriculum, futa
+from app.seed import all_language, campus_map, curriculum, futa
 from app.seed.roles import seed_roles
 from app.services.platform.settings import get_platform_settings
 
@@ -119,6 +119,9 @@ def run() -> dict[str, int]:
         created["futa_faculties"] = futa_seeded["faculties"]
         created["futa_departments"] = futa_seeded["departments"]
         created["futa_courses"] = futa_seeded["courses"]
+        campus_seeded = campus_map.seed(db)
+        created["campus_maps"] = campus_seeded["maps"]
+        created["campus_locations"] = campus_seeded["locations"]
 
         for i in range(1, 3):
             email = f"student{i}@{FAKE_DOMAIN}"

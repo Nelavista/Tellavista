@@ -120,6 +120,22 @@ describe('public routes', () => {
     await expectNoA11yViolations(container);
   });
 
+  it('announces the mobile app as coming soon on both stores, without store links', async () => {
+    const { container } = render('/');
+    await waitFor(() => {
+      expect(container.querySelector('#mobile-app')).not.toBeNull();
+    }, 20000);
+    const band = container.querySelector('#mobile-app') as HTMLElement;
+    expect(band.textContent).toContain('Nelavista is coming to your phone.');
+    expect(band.textContent).toContain('App Store');
+    expect(band.textContent).toContain('Google Play');
+    expect(container.textContent).toContain('Get the app');
+    // The listings are not live: no link may point at a store page yet.
+    const hrefs = Array.from(container.querySelectorAll('a')).map((a) => a.getAttribute('href') ?? '');
+    expect(hrefs.some((href) => href.includes('apps.apple.com') || href.includes('play.google.com'))).toBe(false);
+    await expectNoA11yViolations(band);
+  });
+
   it('renders the FAQ page', async () => {
     const { container } = render('/faq');
     await waitFor(() => {

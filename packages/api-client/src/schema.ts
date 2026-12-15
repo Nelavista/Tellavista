@@ -265,3 +265,18 @@ export type NewsletterSubscriberOut = Schemas['NewsletterSubscriberOut'];
 export type NewsletterSubscriberListOut = Schemas['NewsletterSubscriberListOut'];
 export type NewsletterSubscribeOut = Schemas['NewsletterSubscribeOut'];
 export type NewsletterStatusOut = Schemas['NewsletterStatusOut'];
+// Discover: verified third-party student opportunities (scholarships, fellowships,
+// competitions...). The student shapes are a fixed contract the mobile app uses.
+export type DiscoverCardOut = Schemas['DiscoverCardOut'];
+export type DiscoverDetailOut = Schemas['DiscoverDetailOut'];
+export type DiscoverListOut = Schemas['DiscoverListOut'];
+export type DiscoverMineOut = Schemas['DiscoverMineOut'];
+export type DiscoverSavedOut = Schemas['DiscoverSavedOut'];
+export type DiscoverAppliedOut = Schemas['DiscoverAppliedOut'];
+export type DiscoverReportOut = Schemas['DiscoverReportOut'];
+export type OpsDiscoverOut = Schemas['OpsDiscoverOut'];
+export type OpsDiscoverListOut = Schemas['OpsDiscoverListOut'];
+export type OpsDiscoverActionOut = Schemas['OpsDiscoverActionOut'];
+export type OpsDiscoverReportOut = Schemas['OpsDiscoverReportOut'];
+export type OpsDiscoverReportListOut = Schemas['OpsDiscoverReportListOut'];
+export type OpsDiscoverTaxonomyOut = Schemas['OpsDiscoverTaxonomyOut'];

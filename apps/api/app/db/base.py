@@ -29,6 +29,7 @@ from app.models import (  # noqa: E402,F401  (noqa: isort)
     academia,
     admin,
     comms,
+    discover,
     engagement,
     identity,
     jobs,

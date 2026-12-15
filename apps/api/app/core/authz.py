@@ -50,6 +50,10 @@ PERMISSION_BY_ROLE: dict[str, frozenset[str]] = {
             # is an ops job, not a code deploy.
             "comms.read",
             "comms.write",
+            # Discover listings: verifying, publishing and archiving third-party
+            # programmes, and working the student reports queue.
+            "discover.read",
+            "discover.write",
         }
     ),
     ROLE_SUPER_ADMIN: frozenset({"*"}),

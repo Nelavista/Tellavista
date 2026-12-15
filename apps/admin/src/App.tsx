@@ -11,6 +11,7 @@ import { Announcements } from './routes/Announcements';
 import { Audit } from './routes/Audit';
 import { Campus } from './routes/Campus';
 import { Content } from './routes/Content';
+import { Discover } from './routes/Discover';
 import { Imports } from './routes/Imports';
 import { Login } from './routes/Login';
 import { Money } from './routes/Money';
@@ -36,6 +37,7 @@ function Screen({ route }: { route: string }): JSX.Element {
   if (route.startsWith('/work')) return <Projects />;
   if (route.startsWith('/review')) return <Review />;
   if (route.startsWith('/announcements')) return <Announcements />;
+  if (route.startsWith('/discover')) return <Discover />;
   if (route.startsWith('/money')) return <Money />;
   if (route.startsWith('/content')) return <Content />;
   if (route.startsWith('/site')) return <PublicSite />;

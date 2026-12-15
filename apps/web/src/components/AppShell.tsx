@@ -7,6 +7,7 @@ import {
   ClipboardCheck,
   FileText,
   GraduationCap,
+  HandCoins,
   LayoutDashboard,
   LogOut,
   MapPin,
@@ -64,6 +65,8 @@ const GROUPS: Array<{ label: string; items: NavItem[] }> = [
     items: [
       { to: '/opportunities', label: 'Opportunities', icon: Briefcase },
       { to: '/opportunities/matches', label: 'Matches', icon: Target },
+      // Gigs sit after the opportunities entries (and after Discover once it lands).
+      { to: '/opportunities/gigs', label: 'Gigs', icon: HandCoins },
       { to: '/eligibility', label: 'Eligibility', icon: ShieldCheck },
       { to: '/work', label: 'My work', icon: ClipboardCheck },
       { to: '/earnings', label: 'Earnings', icon: Wallet },
@@ -125,6 +128,7 @@ const TITLES: Array<[string, string]> = [
   ['/transcript', 'Transcript'],
   ['/opportunities/applications', 'My applications'],
   ['/opportunities/matches', 'Matches'],
+  ['/opportunities/gigs', 'Gigs'],
   ['/eligibility', 'Eligibility'],
   ['/opportunities', 'Opportunities'],
   ['/work', 'My work'],

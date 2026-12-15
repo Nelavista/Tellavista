@@ -86,6 +86,9 @@ class Settings(BaseSettings):
     GOOGLE_CLIENT_ID: str = ""
     GOOGLE_CLIENT_SECRET: str = ""
     POSTHOG_API_KEY: str = ""
+    # Gigs: let the worker poll enabled external gig providers on their own
+    # schedule. Off by default; ops can still press "Sync now" for one provider.
+    GIG_SYNC_ENABLED: bool = False
 
     @field_validator("CORS_ORIGINS")
     @classmethod

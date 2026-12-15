@@ -10,6 +10,22 @@
  * re-exported from ./schema so app code never imports the generated path.
  */
 export type {
+  GigAdapterOut,
+  GigAppliedOut,
+  GigCardOut,
+  GigDetailOut,
+  GigListOut,
+  GigMineOut,
+  GigProviderListOut,
+  GigProviderOut,
+  GigProviderRefOut,
+  GigSavedOut,
+  GigStatsOut,
+  GigSyncRunListOut,
+  GigSyncRunOut,
+  OpsGigActionOut,
+  OpsGigListOut,
+  OpsGigOut,
   AnnouncementListOut,
   AnnouncementOut,
   ApiPaths,

@@ -17,6 +17,7 @@ from app.models.admin import ROLE_STUDENT, Role
 from app.models.identity import User
 from app.models.platform import PlatformSettings
 from app.seed import all_language, curriculum, futa
+from app.seed.gig_providers import seed_gig_providers
 from app.seed.roles import seed_roles
 from app.services.platform.settings import get_platform_settings
 
@@ -119,6 +120,8 @@ def run() -> dict[str, int]:
         created["futa_faculties"] = futa_seeded["faculties"]
         created["futa_departments"] = futa_seeded["departments"]
         created["futa_courses"] = futa_seeded["courses"]
+        # Gig providers: Nelavista (manual), Naijalancers (partner), Jobicy (off).
+        created["gig_providers"] = len(seed_gig_providers(db))
 
         for i in range(1, 3):
             email = f"student{i}@{FAKE_DOMAIN}"

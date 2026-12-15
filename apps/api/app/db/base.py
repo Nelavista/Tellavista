@@ -30,6 +30,7 @@ from app.models import (  # noqa: E402,F401  (noqa: isort)
     admin,
     comms,
     engagement,
+    gigs,
     identity,
     jobs,
     ledger,

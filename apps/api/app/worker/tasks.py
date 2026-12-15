@@ -326,9 +326,25 @@ def reconcile_daily(payload: dict[str, Any]) -> None:
         )
 
 
+def gig_sync(payload: dict[str, Any]) -> None:
+    """Sync every external gig provider that is due (scheduled by GIG_SYNC_ENABLED).
+
+    Provider failures are recorded on the provider and its run and never raised:
+    retrying the whole job would hammer a provider that is already down. The
+    provider's own backoff decides when it is tried again.
+    """
+    from app.db.session import SessionLocal
+    from app.services.gigs import sync
+
+    with SessionLocal() as db:
+        runs = sync.sync_due_providers(db, triggered_by="schedule")
+        logger.info("gig sync slot=%s runs=%s", payload.get("slot"), len(runs))
+
+
 HANDLERS: dict[str, Callable[[dict[str, Any]], None]] = {
     "send_email": send_email,
     "send_push": send_push,
     "reconcile_daily": reconcile_daily,
+    "gig_sync": gig_sync,
     "noop": noop,
 }

@@ -50,6 +50,10 @@ PERMISSION_BY_ROLE: dict[str, frozenset[str]] = {
             # is an ops job, not a code deploy.
             "comms.read",
             "comms.write",
+            # Gigs listed from providers and partners: ops curates, verifies and
+            # syncs them. Publishing a provider's listing is not a code deploy.
+            "gigs.read",
+            "gigs.write",
         }
     ),
     ROLE_SUPER_ADMIN: frozenset({"*"}),

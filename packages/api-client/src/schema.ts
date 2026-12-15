@@ -265,3 +265,23 @@ export type NewsletterSubscriberOut = Schemas['NewsletterSubscriberOut'];
 export type NewsletterSubscriberListOut = Schemas['NewsletterSubscriberListOut'];
 export type NewsletterSubscribeOut = Schemas['NewsletterSubscribeOut'];
 export type NewsletterStatusOut = Schemas['NewsletterStatusOut'];
+
+// --- gigs --------------------------------------------------------------------
+// Paid gigs a provider or partner offers and pays for (not managed Work). The
+// student shapes are a fixed contract shared with the mobile app.
+export type GigProviderRefOut = Schemas['GigProviderRefOut'];
+export type GigCardOut = Schemas['GigCardOut'];
+export type GigDetailOut = Schemas['GigDetailOut'];
+export type GigListOut = Schemas['GigListOut'];
+export type GigSavedOut = Schemas['GigSavedOut'];
+export type GigAppliedOut = Schemas['GigAppliedOut'];
+export type GigMineOut = Schemas['GigMineOut'];
+export type OpsGigOut = Schemas['OpsGigOut'];
+export type OpsGigListOut = Schemas['OpsGigListOut'];
+export type OpsGigActionOut = Schemas['OpsGigActionOut'];
+export type GigStatsOut = Schemas['GigStatsOut'];
+export type GigAdapterOut = Schemas['GigAdapterOut'];
+export type GigProviderOut = Schemas['GigProviderOut'];
+export type GigProviderListOut = Schemas['GigProviderListOut'];
+export type GigSyncRunOut = Schemas['GigSyncRunOut'];
+export type GigSyncRunListOut = Schemas['GigSyncRunListOut'];

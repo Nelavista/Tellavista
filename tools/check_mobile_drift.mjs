@@ -26,6 +26,7 @@ const WEB_ONLY = new Map([
   ['/newsletter/unsubscribe', 'link in a newsletter email; opens the web page'],
   ['/platform/impact', 'public marketing page'],
   ['/talent/share/{token}', 'the public share page a company opens in a browser'],
+  ['/talent-requests', 'employer "hire talent" form on the public site, for companies, not students'],
   ['/me/languages', 'language profile editing ships after 1.0 (ADR-0012 amendment)'],
 ]);
 

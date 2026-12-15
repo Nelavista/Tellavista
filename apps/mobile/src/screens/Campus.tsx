@@ -198,6 +198,12 @@ export function CampusMapScreen({ universityId }: { universityId?: number }): JS
 
   // Categories stay stable while a filtered request loads.
   const [categories, setCategories] = React.useState<string[]>([]);
+  // Display names for category keys, shared with web and admin. A failed read
+  // falls back to the humanized key.
+  const taxonomy = useApi<{ categories: { key: string; label: string }[] }>('/campus/categories');
+  const labelFor = (key: string): string =>
+    (taxonomy.remote.status === 'ready' ? taxonomy.remote.data.categories.find((c) => c.key === key)?.label : null) ??
+    humanize(key);
   React.useEffect(() => {
     if (map.remote.status === 'ready' && category === null) setCategories(map.remote.data.categories);
   }, [map.remote, category]);
@@ -265,7 +271,7 @@ export function CampusMapScreen({ universityId }: { universityId?: number }): JS
         <>
           {categories.length > 0 ? (
             <Chips
-              options={categories.map((value) => ({ value, label: humanize(value) }))}
+              options={categories.map((value) => ({ value, label: labelFor(value) }))}
               value={category}
               onChange={setCategory}
               allLabel="All places"
@@ -284,7 +290,7 @@ export function CampusMapScreen({ universityId }: { universityId?: number }): JS
             map.remote.data.locations.map((location) => (
               <PointCard
                 key={location.id}
-                point={{ ...location, label: humanize(location.category) }}
+                point={{ ...location, label: labelFor(location.category) }}
                 onError={setError}
               />
             ))

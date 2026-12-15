@@ -1,7 +1,7 @@
 """multi-university campus maps
 
 Revision ID: 20261215_1300
-Revises: 20261126_1400
+Revises: 20261215_1200
 Create Date: 2026-12-15
 
 Ports V1's multi-university campus map. Expand-only:
@@ -21,7 +21,7 @@ import sqlalchemy as sa
 from alembic import op
 
 revision: str = "20261215_1300"
-down_revision: str | None = "20261126_1400"
+down_revision: str | None = "20261215_1200"
 branch_labels: str | Sequence[str] | None = None
 depends_on: str | Sequence[str] | None = None
 

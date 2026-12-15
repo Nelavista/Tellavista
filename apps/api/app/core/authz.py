@@ -58,6 +58,10 @@ PERMISSION_BY_ROLE: dict[str, frozenset[str]] = {
             # details, so separate from `talent.read` (reviewers, companies).
             "talent_requests.read",
             "talent_requests.write",
+            # Gigs listed from providers and partners: ops curates, verifies and
+            # syncs them. Publishing a provider's listing is not a code deploy.
+            "gigs.read",
+            "gigs.write",
         }
     ),
     ROLE_SUPER_ADMIN: frozenset({"*"}),

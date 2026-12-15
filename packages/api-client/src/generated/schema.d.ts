@@ -3538,6 +3538,360 @@ export interface paths {
         patch: operations["update_talent_request_v1_ops_talent_requests__request_id__patch"];
         trace?: never;
     };
+    "/v1/gigs": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List Gigs
+         * @description Listed gigs: published, not archived, not closed, not duplicates; featured
+         *     first, then newest. Paid by the provider or the organisation behind it.
+         */
+        get: operations["list_gigs_v1_gigs_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/gigs/mine": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * My Gigs
+         * @description Saved and self-reported applied gigs, newest first. Closed gigs stay (it is
+         *     your history); a gig ops removed from the listing does not.
+         */
+        get: operations["my_gigs_v1_gigs_mine_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/gigs/{slug}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Gig Detail */
+        get: operations["gig_detail_v1_gigs__slug__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/gigs/{slug}/save": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Save Gig
+         * @description Idempotent: saving twice keeps one save.
+         */
+        post: operations["save_gig_v1_gigs__slug__save_post"];
+        /**
+         * Unsave Gig
+         * @description Idempotent: removing a save that is not there is not an error.
+         */
+        delete: operations["unsave_gig_v1_gigs__slug__save_delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/gigs/{slug}/applied": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Mark Applied
+         * @description Record that you applied on the provider's page (self-reported). Idempotent;
+         *     each call records an apply-out event.
+         */
+        post: operations["mark_applied_v1_gigs__slug__applied_post"];
+        /**
+         * Unmark Applied
+         * @description Undo a mistaken "I applied". Idempotent.
+         */
+        delete: operations["unmark_applied_v1_gigs__slug__applied_delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/ops/gigs": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Ops List Gigs
+         * @description Every gig, including drafts, archived ones and hidden duplicates.
+         */
+        get: operations["ops_list_gigs_v1_ops_gigs_get"];
+        put?: never;
+        /**
+         * Ops Create Gig
+         * @description Add a gig by hand (Nelavista or a partner such as Naijalancers). It starts as a
+         *     draft; publishing is a separate step with its own checks.
+         */
+        post: operations["ops_create_gig_v1_ops_gigs_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/ops/gigs/{gig_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Ops Get Gig */
+        get: operations["ops_get_gig_v1_ops_gigs__gig_id__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /**
+         * Ops Update Gig
+         * @description Edit a gig. On a synced gig every changed field is locked, so the next sync
+         *     does not undo the edit (`unlock_fields` releases them).
+         */
+        patch: operations["ops_update_gig_v1_ops_gigs__gig_id__patch"];
+        trace?: never;
+    };
+    "/v1/ops/gigs/{gig_id}/publish": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Ops Publish Gig */
+        post: operations["ops_publish_gig_v1_ops_gigs__gig_id__publish_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/ops/gigs/{gig_id}/unpublish": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Ops Unpublish Gig */
+        post: operations["ops_unpublish_gig_v1_ops_gigs__gig_id__unpublish_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/ops/gigs/{gig_id}/verify": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Ops Verify Gig
+         * @description Ops checked the official listing and it is accepting applications.
+         */
+        post: operations["ops_verify_gig_v1_ops_gigs__gig_id__verify_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/ops/gigs/{gig_id}/status": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Ops Override Status */
+        post: operations["ops_override_status_v1_ops_gigs__gig_id__status_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/ops/gigs/{gig_id}/archive": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Ops Archive Gig */
+        post: operations["ops_archive_gig_v1_ops_gigs__gig_id__archive_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/ops/gigs/{gig_id}/unarchive": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Ops Unarchive Gig */
+        post: operations["ops_unarchive_gig_v1_ops_gigs__gig_id__unarchive_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/ops/gigs/{gig_id}/not-duplicate": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Ops Not Duplicate */
+        post: operations["ops_not_duplicate_v1_ops_gigs__gig_id__not_duplicate_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/ops/gig-providers": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Ops List Providers */
+        get: operations["ops_list_providers_v1_ops_gig_providers_get"];
+        put?: never;
+        /** Ops Create Provider */
+        post: operations["ops_create_provider_v1_ops_gig_providers_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/ops/gig-providers/{provider_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /**
+         * Ops Update Provider
+         * @description Edit a provider. Enabling a synced provider requires the terms basis, the
+         *     terms URL, the attribution and an explicit confirmation.
+         */
+        patch: operations["ops_update_provider_v1_ops_gig_providers__provider_id__patch"];
+        trace?: never;
+    };
+    "/v1/ops/gig-providers/{provider_id}/sync": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Ops Sync Provider
+         * @description Sync one provider now, ignoring its schedule (not its terms or enablement).
+         *     The run is recorded either way; a provider failure is a failed run, not a 500.
+         */
+        post: operations["ops_sync_provider_v1_ops_gig_providers__provider_id__sync_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/ops/gig-sync-runs": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Ops List Sync Runs */
+        get: operations["ops_list_sync_runs_v1_ops_gig_sync_runs_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -3679,6 +4033,11 @@ export interface components {
             status: string;
             /** Note */
             note?: string | null;
+        };
+        /** ArchiveIn */
+        ArchiveIn: {
+            /** Reason */
+            reason?: string | null;
         };
         /** AskAnswerOut */
         AskAnswerOut: {
@@ -5338,6 +5697,598 @@ export interface components {
             status: string;
             closes_via: components["schemas"]["ClosesViaOut"];
         };
+        /** GigAdapterOut */
+        GigAdapterOut: {
+            /** Key */
+            key: string;
+            /** Label */
+            label: string;
+            /** Description */
+            description: string;
+            /** Min Interval Minutes */
+            min_interval_minutes: number;
+            /** Syncable */
+            syncable: boolean;
+        };
+        /** GigAppliedOut */
+        GigAppliedOut: {
+            /** Applied */
+            applied: boolean;
+        };
+        /** GigCardOut */
+        GigCardOut: {
+            /** Id */
+            id: number;
+            /** Slug */
+            slug: string;
+            /** Title */
+            title: string;
+            /** Organization */
+            organization: string;
+            /** Organization Logo Url */
+            organization_logo_url?: string | null;
+            /** Summary */
+            summary?: string | null;
+            /** Category */
+            category: string;
+            /** Skills */
+            skills: string[];
+            /**
+             * Pay Min
+             * @description Lowest stated pay in WHOLE currency units (e.g. naira, dollars) as the provider states it -- not minor units. Null when not stated. Display only: Nelavista does not pay gigs.
+             */
+            pay_min?: number | null;
+            /**
+             * Pay Max
+             * @description Highest stated pay in WHOLE currency units. Null when not stated.
+             */
+            pay_max?: number | null;
+            /**
+             * Currency
+             * @description ISO 4217 code such as NGN or USD.
+             */
+            currency?: string | null;
+            /**
+             * Pay Type
+             * @description fixed | hourly | daily | weekly | monthly | yearly | per_task | not_stated
+             */
+            pay_type: string;
+            /**
+             * Pay Text
+             * @description The provider's own pay wording, if any.
+             */
+            pay_text?: string | null;
+            /**
+             * Work Type
+             * @description project | freelance | contract | part_time | full_time | internship
+             */
+            work_type?: string | null;
+            /**
+             * Location Type
+             * @description remote | onsite | hybrid
+             */
+            location_type: string;
+            /** Location */
+            location?: string | null;
+            /** Deadline */
+            deadline?: string | null;
+            /** Posted At */
+            posted_at?: string | null;
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "open" | "closed";
+            /** Featured */
+            featured: boolean;
+            /** Saved */
+            saved: boolean;
+            /** Applied */
+            applied: boolean;
+            provider: components["schemas"]["GigProviderRefOut"];
+            /**
+             * Availability
+             * @description open | closing_soon | unknown | closed | expired. 'unknown' means nobody has confirmed the listing is still open recently: check the provider's page before applying.
+             */
+            availability: string;
+            /** Availability Label */
+            availability_label: string;
+            /**
+             * Pay Label
+             * @description Ready-to-show pay, e.g. '₦100,000–₦150,000' or 'Pay not stated'.
+             */
+            pay_label: string;
+        };
+        /** GigDetailOut */
+        GigDetailOut: {
+            /** Id */
+            id: number;
+            /** Slug */
+            slug: string;
+            /** Title */
+            title: string;
+            /** Organization */
+            organization: string;
+            /** Organization Logo Url */
+            organization_logo_url?: string | null;
+            /** Summary */
+            summary?: string | null;
+            /** Category */
+            category: string;
+            /** Skills */
+            skills: string[];
+            /**
+             * Pay Min
+             * @description Lowest stated pay in WHOLE currency units (e.g. naira, dollars) as the provider states it -- not minor units. Null when not stated. Display only: Nelavista does not pay gigs.
+             */
+            pay_min?: number | null;
+            /**
+             * Pay Max
+             * @description Highest stated pay in WHOLE currency units. Null when not stated.
+             */
+            pay_max?: number | null;
+            /**
+             * Currency
+             * @description ISO 4217 code such as NGN or USD.
+             */
+            currency?: string | null;
+            /**
+             * Pay Type
+             * @description fixed | hourly | daily | weekly | monthly | yearly | per_task | not_stated
+             */
+            pay_type: string;
+            /**
+             * Pay Text
+             * @description The provider's own pay wording, if any.
+             */
+            pay_text?: string | null;
+            /**
+             * Work Type
+             * @description project | freelance | contract | part_time | full_time | internship
+             */
+            work_type?: string | null;
+            /**
+             * Location Type
+             * @description remote | onsite | hybrid
+             */
+            location_type: string;
+            /** Location */
+            location?: string | null;
+            /** Deadline */
+            deadline?: string | null;
+            /** Posted At */
+            posted_at?: string | null;
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "open" | "closed";
+            /** Featured */
+            featured: boolean;
+            /** Saved */
+            saved: boolean;
+            /** Applied */
+            applied: boolean;
+            provider: components["schemas"]["GigProviderRefOut"];
+            /**
+             * Availability
+             * @description open | closing_soon | unknown | closed | expired. 'unknown' means nobody has confirmed the listing is still open recently: check the provider's page before applying.
+             */
+            availability: string;
+            /** Availability Label */
+            availability_label: string;
+            /**
+             * Pay Label
+             * @description Ready-to-show pay, e.g. '₦100,000–₦150,000' or 'Pay not stated'.
+             */
+            pay_label: string;
+            /** Description */
+            description?: string | null;
+            /** Requirements */
+            requirements?: string | null;
+            /** Eligibility */
+            eligibility?: string | null;
+            /** Application Url */
+            application_url?: string | null;
+            /** Source Url */
+            source_url?: string | null;
+            /** Last Verified At */
+            last_verified_at?: string | null;
+        };
+        /** GigListOut */
+        GigListOut: {
+            /** Gigs */
+            gigs: components["schemas"]["GigCardOut"][];
+            /**
+             * Categories
+             * @description Category keys that have at least one listed gig.
+             */
+            categories: string[];
+            /**
+             * Category Labels
+             * @description Key -> display label.
+             */
+            category_labels?: {
+                [key: string]: string;
+            };
+        };
+        /** GigMineOut */
+        GigMineOut: {
+            /** Saved */
+            saved: components["schemas"]["GigCardOut"][];
+            /** Applied */
+            applied: components["schemas"]["GigCardOut"][];
+        };
+        /** GigPatchIn */
+        GigPatchIn: {
+            /** Title */
+            title?: string | null;
+            /** Organization */
+            organization?: string | null;
+            /** Organization Logo Url */
+            organization_logo_url?: string | null;
+            /** Summary */
+            summary?: string | null;
+            /** Description */
+            description?: string | null;
+            /** Requirements */
+            requirements?: string | null;
+            /** Eligibility */
+            eligibility?: string | null;
+            /** Category */
+            category?: string | null;
+            /** Skills */
+            skills?: string[] | null;
+            /** Pay Min */
+            pay_min?: number | null;
+            /** Pay Max */
+            pay_max?: number | null;
+            /** Currency */
+            currency?: string | null;
+            /** Pay Type */
+            pay_type?: string | null;
+            /** Pay Text */
+            pay_text?: string | null;
+            /** Work Type */
+            work_type?: string | null;
+            /** Location Type */
+            location_type?: string | null;
+            /** Location */
+            location?: string | null;
+            /** Deadline */
+            deadline?: string | null;
+            /** Application Url */
+            application_url?: string | null;
+            /** Source Url */
+            source_url?: string | null;
+            /** External Reference */
+            external_reference?: string | null;
+            /** Featured */
+            featured?: boolean | null;
+            /**
+             * Unlock Fields
+             * @description Let the next sync overwrite ops edits again.
+             * @default false
+             */
+            unlock_fields: boolean;
+        };
+        /** GigProviderIn */
+        GigProviderIn: {
+            /** Slug */
+            slug: string;
+            /** Name */
+            name: string;
+            /**
+             * Kind
+             * @default api
+             */
+            kind: string;
+            /**
+             * Adapter
+             * @default manual
+             */
+            adapter: string;
+            /** Api Base Url */
+            api_base_url?: string | null;
+            /**
+             * Auth Method
+             * @default none
+             */
+            auth_method: string;
+            /** Auth Param */
+            auth_param?: string | null;
+            /** Credentials Env */
+            credentials_env?: string | null;
+            /** Config */
+            config?: {
+                [key: string]: unknown;
+            } | null;
+            /** Website Url */
+            website_url?: string | null;
+            /** Terms Url */
+            terms_url?: string | null;
+            /** Redistribution Basis */
+            redistribution_basis?: string | null;
+            /**
+             * Redistribution Confirmed
+             * @default false
+             */
+            redistribution_confirmed: boolean;
+            /** Attribution Text */
+            attribution_text?: string | null;
+            /**
+             * Enabled
+             * @default false
+             */
+            enabled: boolean;
+            /**
+             * Auto Publish
+             * @default false
+             */
+            auto_publish: boolean;
+            /**
+             * Sync Frequency Minutes
+             * @default 360
+             */
+            sync_frequency_minutes: number;
+            /**
+             * Stale After Hours
+             * @default 72
+             */
+            stale_after_hours: number;
+        };
+        /** GigProviderListOut */
+        GigProviderListOut: {
+            /** Providers */
+            providers: components["schemas"]["GigProviderOut"][];
+            /** Adapters */
+            adapters: components["schemas"]["GigAdapterOut"][];
+        };
+        /** GigProviderOut */
+        GigProviderOut: {
+            /** Id */
+            id: number;
+            /** Slug */
+            slug: string;
+            /** Name */
+            name: string;
+            /** Kind */
+            kind: string;
+            /** Adapter */
+            adapter: string;
+            /** Api Base Url */
+            api_base_url?: string | null;
+            /** Auth Method */
+            auth_method: string;
+            /** Auth Param */
+            auth_param?: string | null;
+            /** Credentials Env */
+            credentials_env?: string | null;
+            /** Credentials Present */
+            credentials_present: boolean;
+            /** Config */
+            config?: {
+                [key: string]: unknown;
+            } | null;
+            /** Website Url */
+            website_url?: string | null;
+            /** Terms Url */
+            terms_url?: string | null;
+            /** Redistribution Basis */
+            redistribution_basis?: string | null;
+            /** Redistribution Confirmed */
+            redistribution_confirmed: boolean;
+            /** Attribution Text */
+            attribution_text?: string | null;
+            /** Enabled */
+            enabled: boolean;
+            /** Auto Publish */
+            auto_publish: boolean;
+            /** Sync Frequency Minutes */
+            sync_frequency_minutes: number;
+            /** Stale After Hours */
+            stale_after_hours: number;
+            /** Last Sync At */
+            last_sync_at?: string | null;
+            /** Last Success At */
+            last_success_at?: string | null;
+            /** Last Status */
+            last_status?: string | null;
+            /** Last Error */
+            last_error?: string | null;
+            /** Consecutive Failures */
+            consecutive_failures: number;
+            /** Syncable */
+            syncable: boolean;
+            /** Problems */
+            problems: string[];
+            /** Gig Count */
+            gig_count: number;
+        };
+        /** GigProviderPatchIn */
+        GigProviderPatchIn: {
+            /** Name */
+            name?: string | null;
+            /** Kind */
+            kind?: string | null;
+            /** Adapter */
+            adapter?: string | null;
+            /** Api Base Url */
+            api_base_url?: string | null;
+            /** Auth Method */
+            auth_method?: string | null;
+            /** Auth Param */
+            auth_param?: string | null;
+            /** Credentials Env */
+            credentials_env?: string | null;
+            /** Config */
+            config?: {
+                [key: string]: unknown;
+            } | null;
+            /** Website Url */
+            website_url?: string | null;
+            /** Terms Url */
+            terms_url?: string | null;
+            /** Redistribution Basis */
+            redistribution_basis?: string | null;
+            /** Redistribution Confirmed */
+            redistribution_confirmed?: boolean | null;
+            /** Attribution Text */
+            attribution_text?: string | null;
+            /** Enabled */
+            enabled?: boolean | null;
+            /** Auto Publish */
+            auto_publish?: boolean | null;
+            /** Sync Frequency Minutes */
+            sync_frequency_minutes?: number | null;
+            /** Stale After Hours */
+            stale_after_hours?: number | null;
+        };
+        /**
+         * GigProviderRefOut
+         * @description Who lists the gig. The provider (or the organisation behind it) pays, not Nelavista.
+         */
+        GigProviderRefOut: {
+            /** Slug */
+            slug: string;
+            /** Name */
+            name: string;
+            /** Attribution Text */
+            attribution_text?: string | null;
+        };
+        /** GigSavedOut */
+        GigSavedOut: {
+            /** Saved */
+            saved: boolean;
+        };
+        /** GigStatsOut */
+        GigStatsOut: {
+            /**
+             * Views
+             * @default 0
+             */
+            views: number;
+            /**
+             * Apply Clicks
+             * @default 0
+             */
+            apply_clicks: number;
+            /**
+             * Saved
+             * @default 0
+             */
+            saved: number;
+            /**
+             * Applied
+             * @default 0
+             */
+            applied: number;
+        };
+        /** GigSyncRunListOut */
+        GigSyncRunListOut: {
+            /** Runs */
+            runs: components["schemas"]["GigSyncRunOut"][];
+        };
+        /** GigSyncRunOut */
+        GigSyncRunOut: {
+            /** Id */
+            id: number;
+            /** Provider Id */
+            provider_id: number;
+            /** Started At */
+            started_at?: string | null;
+            /** Finished At */
+            finished_at?: string | null;
+            /** Status */
+            status: string;
+            /** Triggered By */
+            triggered_by?: string | null;
+            /** Fetched */
+            fetched: number;
+            /** Created */
+            created: number;
+            /** Updated */
+            updated: number;
+            /** Closed */
+            closed: number;
+            /** Skipped */
+            skipped: number;
+            /** Duplicates */
+            duplicates: number;
+            /** Errors */
+            errors: number;
+            /** Error */
+            error?: string | null;
+            /** Notes */
+            notes?: string | null;
+        };
+        /** GigWriteIn */
+        GigWriteIn: {
+            /**
+             * Provider Id
+             * @description A manual or partner provider. Defaults to Nelavista.
+             */
+            provider_id?: number | null;
+            /** Title */
+            title: string;
+            /** Organization */
+            organization: string;
+            /** Organization Logo Url */
+            organization_logo_url?: string | null;
+            /** Summary */
+            summary?: string | null;
+            /** Description */
+            description?: string | null;
+            /** Requirements */
+            requirements?: string | null;
+            /** Eligibility */
+            eligibility?: string | null;
+            /**
+             * Category
+             * @default other
+             */
+            category: string;
+            /** Skills */
+            skills?: string[];
+            /** Pay Min */
+            pay_min?: number | null;
+            /** Pay Max */
+            pay_max?: number | null;
+            /**
+             * Currency
+             * @default NGN
+             */
+            currency: string | null;
+            /**
+             * Pay Type
+             * @default not_stated
+             */
+            pay_type: string;
+            /** Pay Text */
+            pay_text?: string | null;
+            /** Work Type */
+            work_type?: string | null;
+            /**
+             * Location Type
+             * @default remote
+             */
+            location_type: string;
+            /** Location */
+            location?: string | null;
+            /** Deadline */
+            deadline?: string | null;
+            /** Application Url */
+            application_url?: string | null;
+            /** Source Url */
+            source_url?: string | null;
+            /** External Reference */
+            external_reference?: string | null;
+            /**
+             * Featured
+             * @default false
+             */
+            featured: boolean;
+        };
         /** GoogleIn */
         GoogleIn: {
             /** Id Token */
@@ -6669,6 +7620,117 @@ export interface components {
             /** Actions */
             actions: string[];
         };
+        /** OpsGigActionOut */
+        OpsGigActionOut: {
+            gig: components["schemas"]["OpsGigOut"];
+            /** Message */
+            message: string;
+        };
+        /** OpsGigListOut */
+        OpsGigListOut: {
+            /** Gigs */
+            gigs: components["schemas"]["OpsGigOut"][];
+            /** Total */
+            total: number;
+        };
+        /** OpsGigOut */
+        OpsGigOut: {
+            /** Id */
+            id: number;
+            /** Slug */
+            slug: string;
+            /** Provider Id */
+            provider_id: number;
+            /** Provider Slug */
+            provider_slug: string;
+            /** Provider Name */
+            provider_name: string;
+            /** Source Gig Id */
+            source_gig_id?: string | null;
+            /** Origin */
+            origin: string;
+            /** Title */
+            title: string;
+            /** Organization */
+            organization: string;
+            /** Organization Logo Url */
+            organization_logo_url?: string | null;
+            /** Summary */
+            summary?: string | null;
+            /** Description */
+            description?: string | null;
+            /** Requirements */
+            requirements?: string | null;
+            /** Eligibility */
+            eligibility?: string | null;
+            /** Category */
+            category: string;
+            /** Skills */
+            skills: string[];
+            /** Pay Min */
+            pay_min?: number | null;
+            /** Pay Max */
+            pay_max?: number | null;
+            /** Currency */
+            currency?: string | null;
+            /** Pay Type */
+            pay_type: string;
+            /** Pay Text */
+            pay_text?: string | null;
+            /** Pay Label */
+            pay_label: string;
+            /** Work Type */
+            work_type?: string | null;
+            /** Location Type */
+            location_type: string;
+            /** Location */
+            location?: string | null;
+            /** Application Url */
+            application_url?: string | null;
+            /** Source Url */
+            source_url?: string | null;
+            /** External Reference */
+            external_reference?: string | null;
+            /** Posted At */
+            posted_at?: string | null;
+            /** Deadline */
+            deadline?: string | null;
+            /** Source Status */
+            source_status: string;
+            /** Status Override */
+            status_override?: string | null;
+            /** Availability */
+            availability: string;
+            /** Availability Label */
+            availability_label: string;
+            /** Last Verified At */
+            last_verified_at?: string | null;
+            /** Last Synced At */
+            last_synced_at?: string | null;
+            /** Closed At */
+            closed_at?: string | null;
+            /** Duplicate Of Id */
+            duplicate_of_id?: number | null;
+            /** Locked Fields */
+            locked_fields: string[];
+            /** Is Published */
+            is_published: boolean;
+            /** Featured */
+            featured: boolean;
+            /** Is Archived */
+            is_archived: boolean;
+            /** Removed Reason */
+            removed_reason?: string | null;
+            /** Published At */
+            published_at?: string | null;
+            /** Created At */
+            created_at?: string | null;
+            /** Updated At */
+            updated_at?: string | null;
+            /** Publish Problems */
+            publish_problems: string[];
+            stats: components["schemas"]["GigStatsOut"];
+        };
         /** OverrideIn */
         OverrideIn: {
             /** To Status */
@@ -7813,6 +8875,14 @@ export interface components {
             rules?: {
                 [key: string]: unknown;
             } | null;
+        };
+        /** StatusOverrideIn */
+        StatusOverrideIn: {
+            /**
+             * Status
+             * @description Null clears the override so the source decides again.
+             */
+            status?: ("OPEN" | "CLOSED" | "UNKNOWN") | null;
         };
         /** StepIn */
         StepIn: {
@@ -16009,6 +17079,791 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["TalentRequestDetailOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_gigs_v1_gigs_get: {
+        parameters: {
+            query?: {
+                category?: string | null;
+                q?: string | null;
+                location_type?: ("remote" | "onsite" | "hybrid") | null;
+                /** @description Only gigs that state their pay. */
+                paid?: boolean;
+                /** @description Only gigs you saved. */
+                saved?: boolean;
+            };
+            header?: {
+                authorization?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GigListOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    my_gigs_v1_gigs_mine_get: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GigMineOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    gig_detail_v1_gigs__slug__get: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+            };
+            path: {
+                slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GigDetailOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    save_gig_v1_gigs__slug__save_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+            };
+            path: {
+                slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GigSavedOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    unsave_gig_v1_gigs__slug__save_delete: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+            };
+            path: {
+                slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GigSavedOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    mark_applied_v1_gigs__slug__applied_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+            };
+            path: {
+                slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GigAppliedOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    unmark_applied_v1_gigs__slug__applied_delete: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+            };
+            path: {
+                slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GigAppliedOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    ops_list_gigs_v1_ops_gigs_get: {
+        parameters: {
+            query?: {
+                state?: "all" | "published" | "draft" | "archived" | "duplicates";
+                provider_id?: number | null;
+                q?: string | null;
+                limit?: number;
+            };
+            header?: {
+                authorization?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OpsGigListOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    ops_create_gig_v1_ops_gigs_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["GigWriteIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OpsGigOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    ops_get_gig_v1_ops_gigs__gig_id__get: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+            };
+            path: {
+                gig_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OpsGigOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    ops_update_gig_v1_ops_gigs__gig_id__patch: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+            };
+            path: {
+                gig_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["GigPatchIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OpsGigOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    ops_publish_gig_v1_ops_gigs__gig_id__publish_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+            };
+            path: {
+                gig_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OpsGigActionOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    ops_unpublish_gig_v1_ops_gigs__gig_id__unpublish_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+            };
+            path: {
+                gig_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OpsGigActionOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    ops_verify_gig_v1_ops_gigs__gig_id__verify_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+            };
+            path: {
+                gig_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OpsGigActionOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    ops_override_status_v1_ops_gigs__gig_id__status_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+            };
+            path: {
+                gig_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["StatusOverrideIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OpsGigActionOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    ops_archive_gig_v1_ops_gigs__gig_id__archive_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+            };
+            path: {
+                gig_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["ArchiveIn"] | null;
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OpsGigActionOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    ops_unarchive_gig_v1_ops_gigs__gig_id__unarchive_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+            };
+            path: {
+                gig_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OpsGigActionOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    ops_not_duplicate_v1_ops_gigs__gig_id__not_duplicate_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+            };
+            path: {
+                gig_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OpsGigActionOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    ops_list_providers_v1_ops_gig_providers_get: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GigProviderListOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    ops_create_provider_v1_ops_gig_providers_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["GigProviderIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GigProviderOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    ops_update_provider_v1_ops_gig_providers__provider_id__patch: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+            };
+            path: {
+                provider_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["GigProviderPatchIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GigProviderOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    ops_sync_provider_v1_ops_gig_providers__provider_id__sync_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+            };
+            path: {
+                provider_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GigSyncRunOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    ops_list_sync_runs_v1_ops_gig_sync_runs_get: {
+        parameters: {
+            query?: {
+                provider_id?: number | null;
+                limit?: number;
+            };
+            header?: {
+                authorization?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GigSyncRunListOut"];
                 };
             };
             /** @description Validation Error */

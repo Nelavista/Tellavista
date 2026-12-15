@@ -1,7 +1,7 @@
 """talent requests
 
 Revision ID: 20261215_1200
-Revises: 20261126_1400
+Revises: 20261215_1100
 Create Date: 2026-12-15
 
 `talent_requests` holds employer intake from the public /hire pages: who asked,
@@ -16,7 +16,7 @@ import sqlalchemy as sa
 from alembic import op
 
 revision: str = "20261215_1200"
-down_revision: str | None = "20261126_1400"
+down_revision: str | None = "20261215_1100"
 branch_labels: str | Sequence[str] | None = None
 depends_on: str | Sequence[str] | None = None
 

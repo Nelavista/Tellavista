@@ -12,6 +12,7 @@ from app.api.v1.domains.academia import routes as academia_routes
 from app.api.v1.domains.campus import routes as campus_routes
 from app.api.v1.domains.comms import routes as comms_routes
 from app.api.v1.domains.discover import routes as discover_routes
+from app.api.v1.domains.gigs import routes as gig_routes
 from app.api.v1.domains.identity import onboarding_routes, profile_routes
 from app.api.v1.domains.identity import routes as identity_routes
 from app.api.v1.domains.money import routes as money_routes
@@ -82,3 +83,7 @@ api_v1_router.include_router(comms_routes.public_router)
 # unauthenticated, rate-limited) and the /ops/talent-requests queue behind
 # talent_requests.read/write.
 api_v1_router.include_router(talent_request_routes.router)
+# Gigs: paid work a provider (not Nelavista) offers and pays for -- the student
+# feed under /gigs and the /ops/gigs + /ops/gig-providers tools behind gigs.*.
+# Separate from managed Work: nothing here touches the ledger.
+api_v1_router.include_router(gig_routes.router)

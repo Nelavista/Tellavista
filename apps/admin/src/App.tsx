@@ -12,6 +12,8 @@ import { Audit } from './routes/Audit';
 import { Campus } from './routes/Campus';
 import { Content } from './routes/Content';
 import { Discover } from './routes/Discover';
+import { GigProviders } from './routes/GigProviders';
+import { Gigs } from './routes/Gigs';
 import { Imports } from './routes/Imports';
 import { Login } from './routes/Login';
 import { Money } from './routes/Money';
@@ -39,6 +41,8 @@ function Screen({ route }: { route: string }): JSX.Element {
   }
   if (route.startsWith('/talent')) return <TalentDirectory />;
   if (route.startsWith('/opportunities')) return <Opportunities />;
+  if (route.startsWith('/gig-providers')) return <GigProviders />;
+  if (route.startsWith('/gigs')) return <Gigs />;
   if (route.startsWith('/work')) return <Projects />;
   if (route.startsWith('/review')) return <Review />;
   if (route.startsWith('/announcements')) return <Announcements />;

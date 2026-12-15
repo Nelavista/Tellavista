@@ -77,6 +77,8 @@ const OpportunityDetail = React.lazy(() =>
   import('./routes/OpportunityDetail').then((m) => ({ default: m.OpportunityDetail })),
 );
 const Matches = React.lazy(() => import('./routes/Matches').then((m) => ({ default: m.Matches })));
+const Gigs = React.lazy(() => import('./routes/Gigs').then((m) => ({ default: m.Gigs })));
+const GigDetail = React.lazy(() => import('./routes/GigDetail').then((m) => ({ default: m.GigDetail })));
 const Eligibility = React.lazy(() =>
   import('./routes/Eligibility').then((m) => ({ default: m.Eligibility })),
 );
@@ -519,6 +521,22 @@ function RouteTable(): JSX.Element {
           element={
             <Protected>
               <Matches />
+            </Protected>
+          }
+        />
+        <Route
+          path="/opportunities/gigs"
+          element={
+            <Protected>
+              <Gigs />
+            </Protected>
+          }
+        />
+        <Route
+          path="/opportunities/gigs/:slug"
+          element={
+            <Protected>
+              <GigDetail />
             </Protected>
           }
         />

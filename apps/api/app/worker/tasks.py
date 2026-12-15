@@ -77,7 +77,9 @@ def _sendhiiv_rejection(response: httpx.Response) -> tuple[str, str]:
     return code, detail
 
 
-def _send_sendhiiv(settings: Any, *, to: str, subject: str, body: str) -> None:
+def _send_sendhiiv(
+    settings: Any, *, to: str, subject: str, body: str, reply_to: str = ""
+) -> None:
     """POST one message; mark only genuinely retryable failures as transient.
 
     202 is the success code. `429` is a rate limit unless its code says the
@@ -88,6 +90,11 @@ def _send_sendhiiv(settings: Any, *, to: str, subject: str, body: str) -> None:
     payload: dict[str, Any] = {"to": to, "subject": subject, "text": body}
     if settings.SENDHIIV_FROM:
         payload["from"] = settings.SENDHIIV_FROM
+    if reply_to:
+        # Documented optional string, "Where replies go"
+        # (https://sendhiiv.com/docs/email/send/). Omitted when unused so every
+        # other message keeps the exact payload it had before.
+        payload["reply_to"] = reply_to
 
     try:
         response = httpx.post(
@@ -126,8 +133,8 @@ def send_email(payload: dict[str, Any]) -> None:
     subject = str(payload.get("subject", ""))
     body = str(payload.get("body", ""))
     # Optional. Set when replying should reach someone other than the sender, e.g.
-    # the employer behind a talent request. Sendhiiv's API is sent without it, so
-    # payloads that use it also name the address in the body.
+    # the employer behind a talent request. Both transports set it; payloads that
+    # use it also name the address in the body, in case a mail client drops it.
     reply_to = str(payload.get("reply_to") or "")
 
     if settings.EMAIL_REDIRECT_TO and settings.APP_ENV != "prod":
@@ -143,7 +150,7 @@ def send_email(payload: dict[str, Any]) -> None:
     if settings.EMAIL_PROVIDER == "sendhiiv":
         if not settings.SENDHIIV_API_KEY:
             raise PermanentJobError("EMAIL_PROVIDER=sendhiiv but SENDHIIV_API_KEY is empty")
-        _send_sendhiiv(settings, to=to, subject=subject, body=body)
+        _send_sendhiiv(settings, to=to, subject=subject, body=body, reply_to=reply_to)
         return
 
     _send_smtp(settings, to=to, subject=subject, body=body, reply_to=reply_to)

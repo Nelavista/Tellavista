@@ -76,6 +76,19 @@ def test_sendhiiv_includes_from_only_when_configured(monkeypatch) -> None:
     assert calls[0]["json"]["from"] == "Nelavista <no-reply@nelavista.com>"
 
 
+def test_sendhiiv_sends_reply_to_only_when_given(monkeypatch) -> None:
+    # A talent-request alert must be answerable straight to the employer.
+    calls = _sendhiiv(monkeypatch, status=202)
+
+    tasks.send_email(
+        {"to": "hello@nelavista.com", "subject": "S", "body": "B", "reply_to": "ada@example.com"}
+    )
+    tasks.send_email({"to": "student@example.test", "subject": "S", "body": "B"})
+
+    assert calls[0]["json"]["reply_to"] == "ada@example.com"
+    assert "reply_to" not in calls[1]["json"]
+
+
 def test_sendhiiv_4xx_is_permanent(monkeypatch) -> None:
     _sendhiiv(monkeypatch, status=400, payload={"error": "bad request"})
 

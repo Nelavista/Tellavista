@@ -9,6 +9,7 @@ from fastapi import APIRouter
 
 from app.api.v1 import health
 from app.api.v1.domains.academia import routes as academia_routes
+from app.api.v1.domains.campus import routes as campus_routes
 from app.api.v1.domains.comms import routes as comms_routes
 from app.api.v1.domains.discover import routes as discover_routes
 from app.api.v1.domains.identity import onboarding_routes, profile_routes
@@ -59,6 +60,10 @@ api_v1_router.include_router(money_routes.router)
 
 # Phase 8 — Academia connected.
 api_v1_router.include_router(academia_routes.router)
+
+# Campus maps: choose a university, then its map. A utility of both paths, so not
+# behind the Academia flag (like `/me/campus`).
+api_v1_router.include_router(campus_routes.router)
 
 # Platform policy (G1–G5): currency, payout thresholds, age rules, terms and
 # curriculum ownership. The public config endpoint is read by every client.

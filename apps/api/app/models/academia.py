@@ -37,6 +37,8 @@ class University(Base, TimestampMixin):
     id: Mapped[int] = mapped_column(Integer, primary_key=True)
     name: Mapped[str] = mapped_column(String(200), nullable=False, unique=True)
     slug: Mapped[str] = mapped_column(String(200), nullable=False, unique=True)
+    # The name students use ("LASU", "UniAbuja"); optional.
+    short_name: Mapped[str | None] = mapped_column(String(40))
     active: Mapped[bool] = mapped_column(default=True, nullable=False)
 
 

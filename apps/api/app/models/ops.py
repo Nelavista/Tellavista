@@ -5,7 +5,10 @@
 be compared against V1 later without trusting the tool's console output.
 
 `CampusInfo` is the light Campus utility reachable from both paths: university
-information and map points, not a third product.
+information and map points, not a third product. A map point carries a category
+from the campus-map taxonomy (`app.services.academia.campus_maps.CATEGORIES`).
+`CampusMap` is one university's map view (centre, zoom, optional bounds); a
+university can have points without one, and the map then fits its points.
 
 `UniversityWaitlist` is what the onboarding wizard writes when a student's
 university is not covered yet — a signal for ops, not a dead end.
@@ -72,9 +75,35 @@ class CampusInfo(Base, TimestampMixin):
     # is integer: no floating point in persisted data.
     latitude_micro: Mapped[int | None] = mapped_column(Integer)
     longitude_micro: Mapped[int | None] = mapped_column(Integer)
+    # Campus-map category key (faculty, library, hostel, ...). Null on rows written
+    # before the multi-university map: those are categorised from kind and title.
+    category: Mapped[str | None] = mapped_column(String(30))
     is_published: Mapped[bool] = mapped_column(
         Boolean, default=True, server_default="true", nullable=False
     )
+
+
+class CampusMap(Base, TimestampMixin):
+    """One university's campus map view. Micro-degrees, like `CampusInfo`.
+
+    Bounds are all four edges or none: with none, the map fits the university's
+    located points.
+    """
+
+    __tablename__ = "campus_maps"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    university_id: Mapped[int] = mapped_column(
+        ForeignKey("universities.id", ondelete="CASCADE"), nullable=False, unique=True
+    )
+    center_lat_micro: Mapped[int] = mapped_column(Integer, nullable=False)
+    center_lng_micro: Mapped[int] = mapped_column(Integer, nullable=False)
+    zoom: Mapped[int] = mapped_column(Integer, default=16, server_default="16", nullable=False)
+    south_micro: Mapped[int | None] = mapped_column(Integer)
+    west_micro: Mapped[int | None] = mapped_column(Integer)
+    north_micro: Mapped[int | None] = mapped_column(Integer)
+    east_micro: Mapped[int | None] = mapped_column(Integer)
+    updated_by: Mapped[int | None] = mapped_column(ForeignKey("users.id", ondelete="SET NULL"))
 
 
 class UniversityWaitlist(Base):

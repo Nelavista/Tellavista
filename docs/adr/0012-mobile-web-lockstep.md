@@ -48,3 +48,25 @@ The core journey screens ship **in lockstep**:
 | Password change, consent history, date of birth | missing | Port after launch |
 
 **Closing the exception.** Each row is removed from this table when its mobile screen ships. A CI check that lists API paths with a web caller but no mobile caller (allow-list = this table) stops new drift. The exception ends when the table is empty.
+
+## Amendment — 2026-12-15: the exception is closed
+
+Every row in the table above now has a native mobile screen in mobile 1.0
+(`docs/mobile/BUILD-ORDER.md`, section 2), including the required re-consent gate.
+Sign-up, password reset, email verification and onboarding are native; none opens
+the web.
+
+The CI check is `pnpm check:mobile-drift` (`tools/check_mobile_drift.mjs`, run in
+`ci-js.yml`). Its allow-list is no longer this table but a short list of paths that
+are web-only **by design**, each with a reason in the script:
+
+| Path | Why it stays web-only |
+|---|---|
+| `/newsletter/subscribe`, `/confirm`, `/unsubscribe` | Public footer form and email-link landings; signed-in mobile users use `/me/newsletter` |
+| `/platform/impact` | Public marketing page |
+| `/talent/share/{token}` | The page a company opens in a browser |
+| `/me/languages` | Language-profile editing; port after 1.0 |
+
+Adding a path to that list needs a reason a reviewer would accept; anything else
+fails CI until mobile calls it. The lockstep rule in the original decision applies
+again in full.

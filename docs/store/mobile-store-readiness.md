@@ -5,7 +5,7 @@ each item. Placeholder artwork and copy are marked; a real submission replaces
 them. Review notes and test accounts are deliberately not committed with real
 credentials.
 
-Last reviewed against policy text: 2026-10-18. **Re-check before every
+Last reviewed against policy text: 2026-10-18. Feature list and URLs updated 2026-12-15 for mobile 1.0 (see `docs/mobile/BUILD-ORDER.md`). **Re-check before every
 submission** — Apple's payment/earnings rules and Google's data-safety form both
 change, and a stale declaration is a rejection or a takedown.
 
@@ -17,12 +17,12 @@ change, and a stale declaration is a rejection or a takedown.
 | Bundle ID / package | `com.nelavista.app` |
 | DEV / preview | `com.nelavista.app.dev`, `com.nelavista.app.preview` |
 | Scheme | `nelavista://` |
-| Universal links | `https://nelavista.com` (PROD), `https://api-dev.nelavista.com` (DEV) |
+| Universal links | `https://nelavista.com` (PROD), `https://dev.nelavista.com` (DEV and preview), served from the web host |
 | Category | Education |
 | Primary language | English |
-| Support URL | `https://nelavista.com/support` |
-| Privacy policy URL | `https://nelavista.com/privacy` |
-| Terms URL | `https://nelavista.com/terms` |
+| Support URL | `https://nelavista.com/contact` |
+| Privacy policy URL | `https://nelavista.com/legal/privacy` |
+| Terms URL | `https://nelavista.com/legal/terms` |
 
 **Blocked on you:** the three URLs must be live before submission; the support
 address (`support@nelavista.com`) must be monitored.
@@ -211,8 +211,17 @@ Sign in: <review account email> / <password in App Store Connect, not in the rep
 There is no in-app purchase. Earnings shown are from work delivered to external
 clients and are paid by bank transfer; the app only reports them.
 
+Opportunities also lists verified scholarships and programmes (Discover) and paid
+gigs from partner platforms (Gigs). Applying to those opens the provider's own
+page; Nelavista takes no payment for them.
+
+Accounts can be created in the app (Sign up), and a new account chooses its first
+space (Academia, Skills, Opportunities or Campus) before the home screen opens.
+When the Terms or Privacy Notice change, the app asks the user to accept the new
+version before continuing, or to sign out.
+
 Push notifications are optional and the app works with permission denied.
-Account deletion: Settings at the bottom of the home screen -> Delete my account.
+Account deletion: Me tab -> Settings and data -> Delete my account.
 ```
 
 **Test accounts** (create per environment, never a real student):
@@ -232,7 +241,8 @@ review cycle.
 |---|---|---|
 | 2.1 App completeness | Empty states on every screen | Review account is seeded; empty states name the next action |
 | 5.1.1 Permission requests | Push asked before it is explained | Push is requested after sign-in, and only the in-app inbox depends on it |
-| 5.1.1(v) Account deletion | No in-app deletion | Settings → Delete my account |
+| 5.1.1(v) Account deletion | No in-app deletion | Me → Settings and data → Delete my account |
+| 5.1.1(v) Account creation | Sign-up only on the web | Native sign-up, onboarding and password reset ship in 1.0 |
 | 4.2 Minimum functionality | A wrapper around a website | Native offline queue, secure token storage, deep links |
 | Data safety mismatch | Declared less than collected | Table above mirrors the models; update both together |
 
@@ -247,3 +257,8 @@ review cycle.
 - [ ] Review account seeded, password stored in the consoles, 2FA off for it
 - [ ] Age rating 16+ (guardian consent below 18), no child category; API limits match the listing
 - [ ] No real student data in any screenshot or review note
+- [ ] `eas init` done: real EAS project id in `EAS_PROJECT_ID`, not the zero placeholder
+- [ ] Universal/App Links verify: `apple-app-site-association` and `assetlinks.json`
+      served from `https://nelavista.com/.well-known/` (and the dev host for dev builds)
+- [ ] Re-consent gate tested: raise `terms_version` on staging, sign in, accept, continue
+- [ ] `pnpm check:mobile-drift` passes on the release commit

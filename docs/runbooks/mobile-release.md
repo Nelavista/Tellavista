@@ -1,5 +1,11 @@
 # Runbook — Mobile release
 
+**First release (1.0):** the one-time accounts, signing, links and push setup come
+first; follow `docs/mobile/BUILD-ORDER.md` phases B–E, then use this runbook for
+every release after. The first tag is `v1.0.0` (`expo.version` is already `1.0.0`).
+EAS owns the build number (`appVersionSource: remote`); only `expo.version` is
+bumped by hand.
+
 ## Two kinds of change
 | Change | Path | Store review? |
 |---|---|---|

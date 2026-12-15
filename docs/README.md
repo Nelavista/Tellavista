@@ -36,6 +36,8 @@ any item there is neither ported nor explicitly dropped.
 - **`docs/v2-ui/IMAGE-PROMPTS.md`** - image manifest, exact filenames and art direction.
 - **`docs/design/ui-ux-framework.md`** - the project UI/UX guard. Read it before changing a screen. It is updated after Gate 2 approval where it conflicts with the approved direction.
 - **`docs/design/UI-REFERENCE.md`** - the reusable design reference for AI agents (hierarchy, composition, type, shape, motion, accessibility, anti-patterns). Read it before designing or restyling a surface.
+- **`docs/design/UI-PRINCIPLES.md`** - the surface rules mobile 1.0 follows (tone over borders, one primary action, pills, floating tab bar) and their token mapping.
+- **`docs/v2-ui/V1-DELTA-AUDIT.md`** - V1 work shipped on `main` after the parity freeze (2026-11-08) and its V2 port status.
 - **`docs/design/AUDIT-AND-PLAN.md`** - the current audit of the public site, dashboard and mobile shell, with the redesign plan and wireframes.
 
 ## Reference (only when a step sends you there)
@@ -57,11 +59,15 @@ any item there is neither ported nor explicitly dropped.
 - **`docs/build/phase-1-10-plan.md`** - per-phase delivery narrative.
 - **`docs/build/REMAINING_WORK.md`** - build tracker. It is not the UI readiness list; use `docs/v2-ui/AUDIT.md` for that.
 
-## Not part of this launch
+## Mobile app (after the web launch)
 
-The mobile app, DEV preview, load-test measurement and Cloudinary material
-migration are post-launch. Their runbooks are kept for later but are not steps in
-the launch plan.
+- **`docs/mobile/BUILD-ORDER.md`** - mobile 1.0 for Android and iOS: what is in it, where each feature came from (V1, V2), and the build order from accounts to store rollout.
+- **`docs/store/mobile-store-readiness.md`** - store listing, data safety, review notes, pre-submission checklist.
+- **`docs/runbooks/mobile-release.md`** - every release after 1.0: OTA vs store build, tags, rollout, rollback.
+
+The web launches first (ADR-0012 amendment). The mobile app, DEV preview,
+load-test measurement and Cloudinary material migration are not steps in the web
+launch plan.
 
 ## Historical, not instructions
 

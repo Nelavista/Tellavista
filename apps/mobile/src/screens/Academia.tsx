@@ -13,10 +13,14 @@ import type {
   CbtAnswerOut,
   CbtQuizOut,
   CbtResultsOut,
+  DashboardOut,
   MaterialDetailOut,
   MaterialListOut,
   MaterialSearchOut,
+  NextActionOut,
   OnboardingStateOut,
+  PracticeItemOut,
+  TopicStatOut,
 } from '@nelavista/api-client';
 import * as React from 'react';
 import { Pressable } from 'react-native';
@@ -29,41 +33,194 @@ import {
   Body,
   Button,
   Card,
+  Chips,
+  Divider,
+  Empty,
   ErrorText,
+  Eyebrow,
   Field,
   H2,
+  ListRow,
   Loading,
   Muted,
   Note,
-  Row,
   Screen,
+  Section,
+  useNav,
 } from '../ui';
 
-export function AcademiaHome({ navigate }: { navigate: (route: Route) => void }): JSX.Element {
+function actionRoute(action: NextActionOut): Route | null {
+  if (action.material_id) return { name: 'material', id: action.material_id };
+  if (action.lesson_id) return { name: 'my-learning' };
+  if (action.topic_id) return { name: 'topic', id: action.topic_id };
+  return null;
+}
+
+function accuracyLabel(value: number | null | undefined): string {
+  return value === null || value === undefined ? 'not attempted' : `${value}% correct`;
+}
+
+function recentWhen(value: string | null | undefined): string | null {
+  if (!value) return null;
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return null;
+  return date.toLocaleDateString(undefined, { day: 'numeric', month: 'short' });
+}
+
+function TopicRows({ items, empty }: { items: Array<PracticeItemOut | TopicStatOut>; empty: string }): JSX.Element {
+  if (items.length === 0) return <Muted>{empty}</Muted>;
   return (
-    <Screen title="Academia" onBack={() => navigate({ name: 'home' })}>
-      <Card>
-        <H2>Study materials</H2>
-        <Muted>Notes, textbooks and past questions for your enrolled courses. Nothing outside them is searchable.</Muted>
-        <Button label="Open materials" onPress={() => navigate({ name: 'materials' })} />
-      </Card>
-      <Card>
-        <H2>Ask Nelavista</H2>
-        <Muted>
-          Answers come only from your course material. If it is not there, the answer says so instead of guessing.
-        </Muted>
-        <Button label="Ask a question" onPress={() => navigate({ name: 'ask' })} tone="ghost" />
-      </Card>
-      <Card>
-        <H2>Practice (CBT)</H2>
-        <Muted>Practice tells you what to work on next. It is never verification, and a wrong answer costs nothing.</Muted>
-        <Button label="Start practice" onPress={() => navigate({ name: 'cbt' })} tone="ghost" />
-      </Card>
+    <Card>
+      {items.map((item, index) => (
+        <React.Fragment key={`${item.topic_id ?? 'general'}-${item.topic}`}>
+          {index > 0 ? <Divider /> : null}
+          <Body>{item.topic}</Body>
+          <Muted>{accuracyLabel(item.accuracy)}</Muted>
+        </React.Fragment>
+      ))}
+    </Card>
+  );
+}
+
+/**
+ * The Academia tab root: the dashboard's five questions (web
+ * routes/AcademiaDashboard.tsx), the student's courses, and the study tools.
+ * The API words every answer, including the empty ones, so this screen only
+ * lays them out.
+ */
+export function AcademiaHome({ navigate }: { navigate: (route: Route) => void }): JSX.Element {
+  const dashboard = useApi<DashboardOut>('/academia/dashboard');
+  const data = dashboard.remote.status === 'ready' ? dashboard.remote.data : null;
+  const questions = data?.questions;
+  const action = questions?.what_should_i_do_next.action;
+  const target = action ? actionRoute(action) : null;
+  const courses = questions?.what_am_i_studying.courses ?? [];
+
+  return (
+    <Screen eyebrow="Learn" title="Academia" onRefresh={dashboard.reload}>
+      {dashboard.remote.status === 'loading' ? <Loading /> : null}
+      {dashboard.remote.status === 'error' ? (
+        <Empty
+          title="Your dashboard did not load"
+          body={dashboard.remote.message}
+          action={<Button label="Try again" onPress={dashboard.reload} tone="ghost" />}
+        />
+      ) : null}
+
+      {questions && action ? (
+        <Card tone="inverted">
+          <Eyebrow>One thing to do next</Eyebrow>
+          <H2>{action.label}</H2>
+          <Muted>{action.reason}</Muted>
+          <Button
+            label={target ? 'Start this' : 'Practise instead'}
+            onPress={() => navigate(target ?? { name: 'cbt-adaptive' })}
+            tone="ghost"
+          />
+        </Card>
+      ) : null}
+
+      {questions ? (
+        <>
+          <Section title={`What am I studying? · ${data?.enrolment_count ?? courses.length}`}>
+            <Body>{questions.what_am_i_studying.answer}</Body>
+            {courses.length === 0 ? (
+              <Empty
+                title="No courses yet"
+                body="Your courses decide which materials, practice and CBT papers are available."
+                action={<Button label="Add your courses" onPress={() => navigate({ name: 'onboarding' })} />}
+              />
+            ) : (
+              courses.map((course) => {
+                const materials = data?.materials_by_course[String(course.course_id)] ?? 0;
+                return (
+                  <ListRow
+                    key={course.enrolment_id}
+                    title={course.code}
+                    subtitle={course.title}
+                    meta={`${course.department} · ${materials} material${materials === 1 ? '' : 's'}`}
+                    onPress={() => navigate({ name: 'course', code: course.code })}
+                  />
+                );
+              })
+            )}
+          </Section>
+
+          <Section title="What did I study recently?">
+            <Body>{questions.what_did_i_study_recently.answer}</Body>
+            {questions.what_did_i_study_recently.items.length === 0 ? (
+              <Muted>Open a lesson or a material and it appears here.</Muted>
+            ) : (
+              <Card>
+                {questions.what_did_i_study_recently.items.map((item, index) => {
+                  const when = recentWhen(item.when);
+                  return (
+                    <React.Fragment key={`${item.kind}-${item.title}`}>
+                      {index > 0 ? <Divider /> : null}
+                      <Body>{item.title}</Body>
+                      <Muted>
+                        {item.kind === 'lesson_completed' ? 'completed' : 'in progress'}
+                        {when ? ` · ${when}` : ''}
+                      </Muted>
+                    </React.Fragment>
+                  );
+                })}
+              </Card>
+            )}
+          </Section>
+
+          <Section title="What should I practise?">
+            <Body>{questions.what_should_i_practise.answer}</Body>
+            <TopicRows
+              empty="Nothing to practise yet. Your courses do not have practice questions loaded."
+              items={questions.what_should_i_practise.items}
+            />
+          </Section>
+
+          <Section title="Where am I weak?">
+            <Body>{questions.where_am_i_weak.answer}</Body>
+            <TopicRows
+              empty="No weak topics right now. This fills in as you answer practice questions."
+              items={questions.where_am_i_weak.items}
+            />
+          </Section>
+        </>
+      ) : null}
+
+      <Section title="Study tools">
+        <ListRow
+          title="Study materials"
+          meta="Notes, textbooks and past questions for your courses"
+          onPress={() => navigate({ name: 'materials' })}
+        />
+        <ListRow
+          title="Ask Nelavista"
+          meta="Answers only from your course material"
+          onPress={() => navigate({ name: 'ask' })}
+        />
+        <ListRow
+          title="Practice (CBT)"
+          meta="Ten questions from one course"
+          onPress={() => navigate({ name: 'cbt' })}
+        />
+        <ListRow
+          title="Adaptive practice"
+          meta="Questions from your weakest topics"
+          onPress={() => navigate({ name: 'cbt-adaptive' })}
+        />
+        <ListRow
+          title="CBT history"
+          meta="Every answer, the key and the explanation"
+          onPress={() => navigate({ name: 'cbt-history' })}
+        />
+        <ListRow title="Campus" meta="Your university, its people and places" onPress={() => navigate({ name: 'campus' })} />
+      </Section>
     </Screen>
   );
 }
 
 export function MaterialsScreen({ navigate }: { navigate: (route: Route) => void }): JSX.Element {
+  const nav = useNav();
   const list = useApi<MaterialListOut>('/academia/materials');
   const [query, setQuery] = React.useState('');
   const [search, setSearch] = React.useState<MaterialSearchOut | null>(null);
@@ -88,7 +245,7 @@ export function MaterialsScreen({ navigate }: { navigate: (route: Route) => void
   }
 
   return (
-    <Screen title="Study materials" onBack={() => navigate({ name: 'academia' })}>
+    <Screen title="Study materials" onBack={nav.back}>
       <Muted>
         Notes, textbooks and past questions for the courses you are enrolled in. Nothing outside them is searchable.
       </Muted>
@@ -160,9 +317,10 @@ export function MaterialScreen({
   id: number;
   navigate: (route: Route) => void;
 }): JSX.Element {
+  const nav = useNav();
   const material = useApi<MaterialDetailOut>(`/academia/materials/${id}`);
   return (
-    <Screen title="Material" onBack={() => navigate({ name: 'materials' })}>
+    <Screen title="Material" onBack={nav.back}>
       {material.remote.status === 'loading' ? <Loading /> : null}
       {material.remote.status === 'error' ? (
         <>
@@ -195,6 +353,7 @@ export function MaterialScreen({
 }
 
 export function AskScreen({ navigate }: { navigate: (route: Route) => void }): JSX.Element {
+  const nav = useNav();
   const state = useApi<OnboardingStateOut>('/onboarding/state');
   const sessions = useApi<AskSessionListOut>('/academia/ask/sessions');
   const [courseId, setCourseId] = React.useState<number | null>(null);
@@ -274,7 +433,7 @@ export function AskScreen({ navigate }: { navigate: (route: Route) => void }): J
   }
 
   return (
-    <Screen title="Ask Nelavista" onBack={() => navigate({ name: 'academia' })}>
+    <Screen title="Ask Nelavista" onBack={nav.back}>
       <Muted>
         Answers come only from material in your enrolled courses. If it is not there, the answer says so instead of
         guessing.
@@ -282,21 +441,12 @@ export function AskScreen({ navigate }: { navigate: (route: Route) => void }): J
 
       <Card>
         <H2>Course</H2>
-        <Row>
-          <Button
-            label="Any of my courses"
-            tone={courseId === null ? 'primary' : 'ghost'}
-            onPress={() => setCourseId(null)}
-          />
-          {courses.map((course) => (
-            <Button
-              key={course.course_id}
-              label={course.code}
-              tone={courseId === course.course_id ? 'primary' : 'ghost'}
-              onPress={() => setCourseId(course.course_id)}
-            />
-          ))}
-        </Row>
+        <Chips
+          allLabel="Any of my courses"
+          onChange={(value) => setCourseId(value === null ? null : Number(value))}
+          options={courses.map((course) => ({ value: String(course.course_id), label: course.code }))}
+          value={courseId === null ? null : String(courseId)}
+        />
         {courses.length === 0 ? <Muted>Finish course setup on the web first.</Muted> : null}
         <Button label="New conversation" onPress={startNew} tone="ghost" />
       </Card>
@@ -352,6 +502,7 @@ export function AskScreen({ navigate }: { navigate: (route: Route) => void }): J
 }
 
 export function CbtScreen({ navigate }: { navigate: (route: Route) => void }): JSX.Element {
+  const nav = useNav();
   const state = useApi<OnboardingStateOut>('/onboarding/state');
   const [courseId, setCourseId] = React.useState<number | null>(null);
   const [quiz, setQuiz] = React.useState<CbtQuizOut | null>(null);
@@ -416,30 +567,28 @@ export function CbtScreen({ navigate }: { navigate: (route: Route) => void }): J
   }
 
   return (
-    <Screen title="Practice (CBT)" onBack={() => navigate({ name: 'academia' })}>
+    <Screen title="Practice (CBT)" onBack={nav.back}>
       <Muted>Practice tells you what to work on next. It is never verification, and a wrong answer costs nothing.</Muted>
 
       <Card>
         <H2>Course</H2>
-        <Row>
-          {courses.map((course) => (
-            <Button
-              key={course.course_id}
-              label={course.code}
-              tone={courseId === course.course_id ? 'primary' : 'ghost'}
-              onPress={() => {
-                setCourseId(course.course_id);
-                setQuiz(null);
-                setResults(null);
-              }}
-            />
-          ))}
-        </Row>
+        <Chips
+          allLabel={null}
+          onChange={(value) => {
+            if (value === null) return;
+            setCourseId(Number(value));
+            setQuiz(null);
+            setResults(null);
+          }}
+          options={courses.map((course) => ({ value: String(course.course_id), label: course.code }))}
+          value={courseId === null ? null : String(courseId)}
+        />
         {courses.length === 0 ? <Muted>Finish course setup on the web first.</Muted> : null}
         <Button
           label={busy ? 'Starting…' : 'Start 10 questions'}
           onPress={() => void start()}
           disabled={busy || courseId === null}
+          tone={quiz && current ? 'ghost' : 'primary'}
         />
         <Button
           label="See my results"
@@ -477,7 +626,7 @@ export function CbtScreen({ navigate }: { navigate: (route: Route) => void }): J
                   <Button
                     key={key}
                     label={`${selected === key ? '● ' : '○ '}${String(option.text ?? option.label ?? key)}`}
-                    tone={selected === key ? 'primary' : 'ghost'}
+                    tone="ghost"
                     onPress={() => setSelected(key)}
                   />
                 );

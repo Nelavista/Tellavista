@@ -14,6 +14,14 @@ const suffix = isProd ? '' : isDev ? '.dev' : '.preview';
 const name = isProd ? 'Nelavista' : isDev ? 'Nelavista Dev' : 'Nelavista (Preview)';
 
 // Base URLs are per-environment and never hardcoded in app code.
+// The EAS project id comes from `eas init` (owed before the first store build).
+// Until then the zero placeholder keeps local builds and `expo config` working.
+const projectId = process.env.EAS_PROJECT_ID || '00000000-0000-0000-0000-000000000000';
+
+// Universal / App Links are served by the web host, so the dev build verifies
+// against the dev web host (the same one `webBaseUrl` points at).
+const linkHost = isProd ? 'nelavista.com' : 'dev.nelavista.com';
+
 const apiBaseUrl =
   process.env.API_BASE_URL ||
   (isProd ? 'https://api.nelavista.com' : 'https://api-dev.nelavista.com');
@@ -35,14 +43,17 @@ module.exports = {
     },
     userInterfaceStyle: 'automatic',
     runtimeVersion: { policy: 'appVersion' },
-    updates: { url: 'https://u.expo.dev/00000000-0000-0000-0000-000000000000' },
+    updates: { url: `https://u.expo.dev/${projectId}` },
     ios: {
       bundleIdentifier: `com.nelavista.app${suffix}`,
       supportsTablet: false,
       // Universal links on nelavista.com (ADR-0001); dev uses a dev host.
-      associatedDomains: isProd
-        ? ['applinks:nelavista.com']
-        : ['applinks:api-dev.nelavista.com'],
+      associatedDomains: [`applinks:${linkHost}`],
+      infoPlist: {
+        // HTTPS only, no custom cryptography: answers the export-compliance
+        // question so every TestFlight build is not held for it.
+        ITSAppUsesNonExemptEncryption: false,
+      },
     },
     android: {
       package: `com.nelavista.app${suffix}`,
@@ -51,10 +62,13 @@ module.exports = {
         {
           action: 'VIEW',
           autoVerify: true,
-          data: [{ scheme: 'https', host: isProd ? 'nelavista.com' : 'api-dev.nelavista.com' }],
+          data: [{ scheme: 'https', host: linkHost }],
           category: ['BROWSABLE', 'DEFAULT'],
         },
       ],
+      // Push on Android 13+ needs POST_NOTIFICATIONS; nothing else is asked for.
+      permissions: ['POST_NOTIFICATIONS'],
+      blockedPermissions: ['android.permission.RECORD_AUDIO', 'android.permission.SYSTEM_ALERT_WINDOW'],
       adaptiveIcon: {
         foregroundImage: './assets/adaptive-icon.png',
         backgroundColor: '#050810',
@@ -66,7 +80,7 @@ module.exports = {
       apiBaseUrl,
       webBaseUrl: isProd ? 'https://nelavista.com' : 'https://dev.nelavista.com',
       apiVersion: 'v1',
-      eas: { projectId: '00000000-0000-0000-0000-000000000000' },
+      eas: { projectId },
     },
   },
 };

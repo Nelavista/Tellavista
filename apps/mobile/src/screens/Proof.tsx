@@ -6,26 +6,33 @@ import type {
   VerificationOut,
 } from '@nelavista/api-client';
 import * as React from 'react';
-import { Pressable } from 'react-native';
 
 import { TaskControl, type TaskValue } from '../components/TaskControl';
 import type { Route } from '../lib/deepLink';
 import { ApiError, api } from '../lib/api';
 import { answerFor, controlFor } from '../lib/taskForm';
 import { useApi } from '../lib/useApi';
-import { Body, Badge, Button, Card, ErrorText, H2, Loading, Muted, Screen } from '../ui';
+import { Body, Badge, Button, Card, Empty, ErrorText, H2, ListRow, Loading, Muted, Screen, Section, useNav } from '../ui';
 
 export function Verification({
   navigate,
 }: {
   navigate: (route: Route) => void;
 }): JSX.Element {
+  const nav = useNav();
   const badges = useApi<VerificationOut>('/verification');
   const catalog = useApi<AssessmentListOut>('/verification/assessments');
   const assessments = catalog.remote.status === 'ready' ? catalog.remote.data.assessments : [];
 
   return (
-    <Screen title="Verification" onBack={() => navigate({ name: 'home' })}>
+    <Screen
+      title="Verification"
+      onBack={nav.back}
+      onRefresh={() => {
+        badges.reload();
+        catalog.reload();
+      }}
+    >
       <Muted>Proof comes from a passed assessment or a reviewed practical task. Lessons are not proof.</Muted>
 
       {badges.remote.status === 'ready'
@@ -41,6 +48,7 @@ export function Verification({
                   </Body>
                   {assessment ? (
                     <Button
+                      tone="ghost"
                       label={`Re-verify ${skill.skill}`}
                       onPress={() => navigate({ name: 'assessment', slug: assessment.slug })}
                     />
@@ -76,22 +84,36 @@ export function Verification({
       {catalog.remote.status === 'error' ? <ErrorText message={catalog.remote.message} /> : null}
       {catalog.remote.status === 'ready'
         ? catalog.remote.data.assessments.map((assessment) => (
-            <Pressable key={assessment.id} onPress={() => navigate({ name: 'assessment', slug: assessment.slug })}>
-              <Card>
-                <H2>{assessment.title}</H2>
-                <Muted>
-                  {assessment.task_count} task{assessment.task_count === 1 ? '' : 's'} · pass at{' '}
-                  {assessment.pass_threshold}% · {assessment.max_attempts} attempt(s)
-                </Muted>
-              </Card>
-            </Pressable>
+            <ListRow
+              key={assessment.id}
+              title={assessment.title}
+              meta={`${assessment.task_count} task${assessment.task_count === 1 ? '' : 's'} · pass at ${
+                assessment.pass_threshold
+              }% · ${assessment.max_attempts} attempt(s)`}
+              onPress={() => navigate({ name: 'assessment', slug: assessment.slug })}
+            />
           ))
         : null}
       {catalog.remote.status === 'ready' && catalog.remote.data.assessments.length === 0 ? (
-        <Muted>No assessment is published yet.</Muted>
+        <Empty
+          title="No assessment is published yet"
+          body="A practical task is the other way to prove a skill."
+          action={<Button label="See practical tasks" onPress={() => navigate({ name: 'practical' })} tone="ghost" />}
+        />
       ) : null}
 
-      <Button label="See your transcript" onPress={() => navigate({ name: 'transcript' })} tone="ghost" />
+      <Section title="Other proof">
+        <ListRow
+          title="Practical tasks"
+          meta="Real work, reviewed by a person against a rubric"
+          onPress={() => navigate({ name: 'practical' })}
+        />
+        <ListRow
+          title="Transcript"
+          meta="What you learned, proved and delivered"
+          onPress={() => navigate({ name: 'transcript' })}
+        />
+      </Section>
     </Screen>
   );
 }
@@ -103,6 +125,7 @@ export function AssessmentScreen({
   slug: string;
   navigate: (route: Route) => void;
 }): JSX.Element {
+  const nav = useNav();
   const [attempt, setAttempt] = React.useState<AttemptOut | null>(null);
   const [values, setValues] = React.useState<Record<number, TaskValue>>({});
   const [result, setResult] = React.useState<AttemptResultOut | null>(null);
@@ -145,7 +168,7 @@ export function AssessmentScreen({
   }
 
   return (
-    <Screen title="Assessment" onBack={() => navigate({ name: 'verification' })}>
+    <Screen title="Assessment" onBack={nav.back}>
       {error ? <ErrorText message={error} /> : null}
       {!attempt && !error ? <Loading /> : null}
       {result ? (
@@ -166,7 +189,12 @@ export function AssessmentScreen({
               {task.feedback ? ` · ${task.feedback}` : ''}
             </Muted>
           ))}
-          <Button label="Back to verification" onPress={() => navigate({ name: 'verification' })} />
+          <Button
+            label="Review answers"
+            onPress={() => navigate({ name: 'attempt-review', id: result.attempt_id })}
+            accessibilityHint="Shows each task, your answer, the expected answer and the feedback"
+          />
+          <Button label="Back to verification" onPress={() => navigate({ name: 'verification' })} tone="ghost" />
         </Card>
       ) : attempt ? (
         <>
@@ -211,9 +239,10 @@ export function AssessmentScreen({
 }
 
 export function Transcript({ navigate }: { navigate: (route: Route) => void }): JSX.Element {
+  const nav = useNav();
   const transcript = useApi<TranscriptOut>('/verification/transcript');
   return (
-    <Screen title="Transcript" onBack={() => navigate({ name: 'home' })}>
+    <Screen title="Transcript" onBack={nav.back}>
       {transcript.remote.status === 'loading' ? <Loading /> : null}
       {transcript.remote.status === 'error' ? <ErrorText message={transcript.remote.message} /> : null}
       {transcript.remote.status === 'ready' ? (

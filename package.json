@@ -15,7 +15,8 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "generate:api-client": "pnpm --filter @nelavista/api-client generate",
-    "check:web-budget": "node tools/check_web_budget.mjs"
+    "check:web-budget": "node tools/check_web_budget.mjs",
+    "check:mobile-drift": "node tools/check_mobile_drift.mjs"
   },
   "devDependencies": {
     "eslint": "^9.15.0",

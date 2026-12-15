@@ -7,6 +7,7 @@ import { ApiError, api, logout } from '../lib/api';
 import { registerForPush } from '../lib/notifications';
 import { useApi } from '../lib/useApi';
 import { Body, Button, Card, ErrorText, H2, Loading, Muted, Note, Screen } from '../ui';
+import { NewsletterCard } from './Me';
 
 export function Notifications({ navigate }: { navigate: (route: Route) => void }): JSX.Element {
   const list = useApi<NotificationListOut>('/me/notifications');
@@ -177,6 +178,8 @@ export function Settings({
           <Button label="Register this device for push" onPress={() => void enablePush()} disabled={busy} />
         </Card>
       ) : null}
+
+      <NewsletterCard />
 
       <Note message={note} />
       <ErrorText message={error} />

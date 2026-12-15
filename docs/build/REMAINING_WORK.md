@@ -266,6 +266,7 @@ Five gaps found in a review of the delivered build, and where each one landed.
   and `expo.version` disagree, submits to TestFlight/Play, and documents staged
   rollout and rollback (`docs/runbooks/mobile-release.md`).
   **Owed:** a device smoke run (Maestro) on the first dev build.
+- [x] **D6** Mobile 1.0 feature-complete (2026-12-15): see §L.
 
 ## E. Docs
 
@@ -458,7 +459,7 @@ the code; the suites in Verification were re-run.
   bulk-review, onboarding semesters, `REDIS_URL`, `FLAG_EXTERNAL_OPPORTUNITIES`.
 - [x] **K4** Web public-route test wait budget raised from 1.5 s to 5 s after a
   reproducible slow lazy-import failure.
-- [!] **K5 — Mobile lockstep drift.** Mobile has no caller for matches,
+- [x] **K5 — Mobile lockstep drift.** *Closed 2026-12-15 (§L1).* Mobile had no caller for matches,
   eligibility, adaptive CBT, CBT history, course/topic detail, applications,
   cohort invitations, password change, consent history, the re-consent gate or
   date of birth. Signup/reset/onboarding/path link out to the web. **Decided
@@ -470,3 +471,24 @@ the code; the suites in Verification were re-run.
 - [x] **K7** `prefers-contrast: more` and `forced-colors: active` rules added to
   the shared styles; `vitest-axe` runs on the root and public-route tests
   (`AUDIT.md` §7).
+
+## L. Mobile 1.0 and the V1 delta (2026-12-15)
+
+- [x] **L1** Mobile covers every web API path except six web-only by design;
+  `pnpm check:mobile-drift` in CI. Native sign-up, reset, verify, onboarding/Choose
+  Path, re-consent gate, change password, consent history, date of birth, devices,
+  newsletter, availability; academia/skills/work/opportunities detail screens.
+  Plan and screen list: `docs/mobile/BUILD-ORDER.md`.
+- [x] **L2** Mobile UI rebuilt on `docs/design/UI-PRINCIPLES.md` (tonal surfaces,
+  pills, floating tab bar, one primary action per screen).
+- [x] **L3** Mobile typecheck and unit tests run in `ci-js.yml` (they did not before).
+- [x] **L4** Store config: `appVersionSource: remote`, `ITSAppUsesNonExemptEncryption:
+  false`, Android `POST_NOTIFICATIONS`, app links on the web host, `expo-dev-client`
+  and `react-native-safe-area-context` added, `EAS_PROJECT_ID` read from env.
+- [x] **L5** "Mobile app coming soon" on V1 `main` (0446e62) and V2 `develop` (5721ce3).
+- [x] **L6** Web fix: practical task page read `:slug` but the route is `:taskSlug`.
+- [~] **L7** V1 delta ports (Discover, Gigs, Talent requests, campus maps):
+  `docs/v2-ui/V1-DELTA-AUDIT.md`. Merge, re-chain migrations, regenerate the client,
+  then replace `apps/mobile/src/lib/contracts.ts` with generated types.
+- [ ] **L8** Owed (external): `eas init`, Apple/Play accounts, signing, APNs/FCM,
+  `.well-known` association files, store screenshots. Order: `BUILD-ORDER.md` §3.

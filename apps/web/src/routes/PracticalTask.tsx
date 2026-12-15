@@ -50,7 +50,8 @@ function rubricRows(rubric: unknown): Array<{ label: string; detail: string }> {
 }
 
 export function PracticalTask(): JSX.Element {
-  const { slug = '' } = useParams<{ slug: string }>();
+  // The route is /verification/practical/:taskSlug (App.tsx).
+  const { taskSlug: slug = '' } = useParams<{ taskSlug: string }>();
   const { resource, reload } = useApiResource<PracticalTaskListOut>('/verification/practical');
   const [summary, setSummary] = React.useState('');
   const [deliverable, setDeliverable] = React.useState('');

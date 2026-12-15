@@ -63,6 +63,19 @@ The current launch position is:
   Talent API responses now carry append-only verification evidence plus scoped
   academic and language context; presentation work remains a separate UI task.
 
+### Update 2026-12-15
+
+- **Mobile drift (N1) is closed.** Mobile 1.0 has native sign-up, reset,
+  verification, onboarding, the re-consent gate and a screen for every API path
+  the web calls except six web-only by design. `pnpm check:mobile-drift` enforces it in
+  CI. See `docs/mobile/BUILD-ORDER.md`.
+- **V1 delta.** Discover, Gigs, Talent requests and campus maps are being ported
+  from V1: `docs/v2-ui/V1-DELTA-AUDIT.md`.
+- **Fixed:** `/verification/practical/:taskSlug` opened every practical task with an
+  empty slug because the page read `:slug`.
+- Public landing and footer say the mobile app is coming soon on the App Store and
+  Google Play (no store links yet).
+
 ## 1. Current stack
 
 | Area | Current implementation |

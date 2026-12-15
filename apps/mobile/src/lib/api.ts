@@ -178,6 +178,25 @@ export async function login(email: string, password: string): Promise<void> {
   if (token.refresh_token) await storeRefresh(token.refresh_token);
 }
 
+type Tokens = { access_token: string; refresh_token?: string | null };
+
+/** Adopt a token pair the API issued (signup, password change renew the session). */
+export async function adoptTokens(token: Tokens): Promise<void> {
+  accessToken = token.access_token;
+  if (token.refresh_token) await storeRefresh(token.refresh_token);
+}
+
+/** Creates the account and signs this device in; terms and privacy are recorded at the current version. */
+export async function signup(input: {
+  email: string;
+  username: string;
+  password: string;
+  name?: string;
+}): Promise<void> {
+  const token = await api.post<Tokens>('/auth/signup', { ...input, accept_terms: true, platform: PLATFORM });
+  await adoptTokens(token);
+}
+
 export async function verifyMfa(challenge: string, code: string): Promise<void> {
   const token = await api.post<{ access_token: string; refresh_token?: string }>('/auth/2fa/verify', {
     mfa_token: challenge,

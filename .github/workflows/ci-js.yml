@@ -43,12 +43,19 @@ jobs:
       - name: Lint
         run: pnpm --filter @nelavista/web --filter @nelavista/admin lint
       - name: Typecheck
-        run: pnpm --filter @nelavista/web --filter @nelavista/admin typecheck
+        run: pnpm --filter @nelavista/web --filter @nelavista/admin --filter @nelavista/mobile typecheck
       - name: Test
         run: pnpm --filter @nelavista/web test
+      - name: Mobile unit tests
+        # Pure shell rules (navigation, links, offline queue, re-consent, forms).
+        run: pnpm --filter @nelavista/mobile test
       - name: Build
         run: pnpm --filter @nelavista/web --filter @nelavista/admin build
       - name: Web first-load budget
         # B12: the budget is measured and enforced, and lazy route chunks are not
         # counted against the first load.
         run: pnpm check:web-budget
+      - name: Mobile/web drift
+        # ADR-0012: every API path the web calls is called by mobile too, or is
+        # allow-listed as web-only with a reason in the script.
+        run: pnpm check:mobile-drift

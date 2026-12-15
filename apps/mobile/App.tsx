@@ -1,24 +1,19 @@
-import type { MeOut } from '@nelavista/api-client';
+import type { MeOut, ProfileOut } from '@nelavista/api-client';
 import { StatusBar } from 'expo-status-bar';
 import * as React from 'react';
-import { AppState, Linking } from 'react-native';
+import { AppState, BackHandler, Linking, View } from 'react-native';
+import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 import { UpgradeRequired, api, hydrateSession, refresh, setUpgradeHandler } from './src/lib/api';
-import { parseDeepLink, type Route } from './src/lib/deepLink';
-import { registerForPush } from './src/lib/notifications';
+import { type AuthLink, parseAuthLink, parseDeepLink, routeFromNotification, type Route } from './src/lib/deepLink';
+import { onNotificationTapped, registerForPush } from './src/lib/notifications';
+import { reduce, tabOf, type NavAction } from './src/lib/router';
 import { flushQueue } from './src/lib/sync';
-import { AcademiaHome, AskScreen, CbtScreen, MaterialsScreen, MaterialScreen } from './src/screens/Academia';
+import { RouteView, TabBar } from './src/navigation';
 import { Auth } from './src/screens/Auth';
-import { Home } from './src/screens/Home';
-import { Lab, LanguageProfile } from './src/screens/Lab';
-import { LessonScreen, PathScreen, PracticeScreen, SkillDetail, Skills } from './src/screens/Learning';
-import { Earnings } from './src/screens/Money';
-import { Opportunities, OpportunityScreen } from './src/screens/Opportunities';
-import { AssessmentScreen, Transcript, Verification } from './src/screens/Proof';
-import { Notifications, Settings } from './src/screens/Settings';
-import { TalentScreen } from './src/screens/Talent';
-import { AssignmentScreen, Work } from './src/screens/Work';
-import { Button, Card, H2, Loading, Muted, Screen } from './src/ui';
+import { ConsentGate } from './src/screens/ConsentGate';
+import { OnboardingScreen } from './src/screens/Onboarding';
+import { Button, Card, H2, Loading, Muted, type Nav, NavContext, Screen, ShellProvider } from './src/ui';
 
 function UpgradeScreen({ error }: { error: UpgradeRequired }): JSX.Element {
   return (
@@ -40,26 +35,59 @@ function UpgradeScreen({ error }: { error: UpgradeRequired }): JSX.Element {
 function SignedIn({
   me,
   onSignedOut,
+  onMeChanged,
 }: {
   me: MeOut;
   onSignedOut: () => void;
+  onMeChanged: () => void;
 }): JSX.Element {
   const [stack, setStack] = React.useState<Route[]>([{ name: 'home' }]);
+  const stackRef = React.useRef(stack);
+  stackRef.current = stack;
   const route = stack[stack.length - 1] ?? { name: 'home' };
 
-  const navigate = React.useCallback((next: Route) => {
-    setStack((current) => (next.name === 'home' ? [next] : [...current, next]));
+  const dispatch = React.useCallback((action: NavAction) => setStack((current) => reduce(current, action)), []);
+  const nav = React.useMemo<Nav>(
+    () => ({
+      navigate: (next) => dispatch({ type: 'push', route: next }),
+      back: () => dispatch({ type: 'back' }),
+      replace: (next) => dispatch({ type: 'replace', route: next }),
+    }),
+    [dispatch],
+  );
+
+  // Android hardware back pops the stack; on Home's root the OS closes the app.
+  React.useEffect(() => {
+    const subscription = BackHandler.addEventListener('hardwareBackPress', () => {
+      const current = stackRef.current;
+      const next = reduce(current, { type: 'back' });
+      if (next === current) return false;
+      setStack(next);
+      return true;
+    });
+    return () => subscription.remove();
   }, []);
+
   // Universal links and `nelavista://` both arrive here.
   React.useEffect(() => {
     const handle = (url: string | null): void => {
       const next = url ? parseDeepLink(url) : null;
-      if (next) navigate(next);
+      if (next) nav.navigate(next);
     };
     void Linking.getInitialURL().then(handle);
     const subscription = Linking.addEventListener('url', (event) => handle(event.url));
     return () => subscription.remove();
-  }, [navigate]);
+  }, [nav]);
+
+  // A tapped push notification opens the screen it is about.
+  React.useEffect(
+    () =>
+      onNotificationTapped((data) => {
+        const next = routeFromNotification(data);
+        nav.navigate(next ?? { name: 'notifications' });
+      }),
+    [nav],
+  );
 
   // Retry queued work when the app comes back to the foreground.
   React.useEffect(() => {
@@ -74,74 +102,69 @@ function SignedIn({
     void registerForPush();
   }, []);
 
-  switch (route.name) {
-    case 'skills':
-      return <Skills navigate={navigate} />;
-    case 'lab':
-      return <Lab navigate={navigate} />;
-    case 'languages':
-      return <LanguageProfile navigate={navigate} />;
-    case 'skill':
-      return <SkillDetail slug={route.slug} navigate={navigate} />;
-    case 'path':
-      return <PathScreen slug={route.slug} navigate={navigate} />;
-    case 'lesson':
-      return <LessonScreen slug={route.slug} navigate={navigate} />;
-    case 'practice':
-      return <PracticeScreen templateId={route.id} navigate={navigate} />;
-    case 'verification':
-      return <Verification navigate={navigate} />;
-    case 'assessment':
-      return <AssessmentScreen slug={route.slug} navigate={navigate} />;
-    case 'transcript':
-      return <Transcript navigate={navigate} />;
-    case 'academia':
-      return <AcademiaHome navigate={navigate} />;
-    case 'materials':
-      return <MaterialsScreen navigate={navigate} />;
-    case 'material':
-      return <MaterialScreen id={route.id} navigate={navigate} />;
-    case 'ask':
-      return <AskScreen navigate={navigate} />;
-    case 'cbt':
-      return <CbtScreen navigate={navigate} />;
-    case 'talent':
-      return <TalentScreen navigate={navigate} />;
-    case 'opportunities':
-      return <Opportunities navigate={navigate} />;
-    case 'opportunity':
-      return <OpportunityScreen slug={route.slug} navigate={navigate} />;
-    case 'work':
-      return <Work navigate={navigate} />;
-    case 'assignment':
-      return <AssignmentScreen id={route.id} navigate={navigate} />;
-    case 'earnings':
-      return <Earnings navigate={navigate} />;
-    case 'notifications':
-      return <Notifications navigate={navigate} />;
-    case 'settings':
-      return <Settings me={me} navigate={navigate} onSignedOut={onSignedOut} />;
-    default:
-      return <Home me={me} navigate={navigate} />;
-  }
+  return (
+    <NavContext.Provider value={nav}>
+      <ShellProvider value>
+        <View style={{ flex: 1 }}>
+          <RouteView
+            key={`${stack.length}:${JSON.stringify(route)}`}
+            me={me}
+            navigate={nav.navigate}
+            onMeChanged={onMeChanged}
+            onSignedOut={onSignedOut}
+            route={route}
+          />
+          <TabBar active={tabOf(route)} onSelect={(tab) => dispatch({ type: 'tab', tab })} />
+        </View>
+      </ShellProvider>
+    </NavContext.Provider>
+  );
 }
 
-export default function App(): JSX.Element {
+/**
+ * New accounts finish onboarding before the workspace opens. Older accounts that
+ * already have a path or an enrolment are never sent back through it.
+ */
+function needsOnboarding(me: MeOut, profile: ProfileOut | null): boolean {
+  if (!profile) return false;
+  return !profile.onboarding_completed_at && !me.preferred_path && !profile.preferred_path;
+}
+
+function Root(): JSX.Element {
   const [booting, setBooting] = React.useState(true);
   const [me, setMe] = React.useState<MeOut | null>(null);
+  const [profile, setProfile] = React.useState<ProfileOut | null>(null);
   const [upgrade, setUpgrade] = React.useState<UpgradeRequired | null>(null);
+  const [authLink, setAuthLink] = React.useState<AuthLink | null>(null);
 
   React.useEffect(() => {
     setUpgradeHandler(setUpgrade);
     return () => setUpgradeHandler(null);
   }, []);
 
+  // Verify-email and reset-password links work signed in or out.
+  React.useEffect(() => {
+    const handle = (url: string | null): void => {
+      const link = url ? parseAuthLink(url) : null;
+      if (link) setAuthLink(link);
+    };
+    void Linking.getInitialURL().then(handle);
+    const subscription = Linking.addEventListener('url', (event) => handle(event.url));
+    return () => subscription.remove();
+  }, []);
+
   const loadMe = React.useCallback(async (): Promise<void> => {
     try {
-      setMe(await api.get<MeOut>('/auth/me'));
+      const [nextMe, nextProfile] = await Promise.all([
+        api.get<MeOut>('/auth/me'),
+        api.get<ProfileOut>('/me').catch(() => null),
+      ]);
+      setMe(nextMe);
+      setProfile(nextProfile);
     } catch (err) {
       if (err instanceof UpgradeRequired) return;
       setMe(null);
+      setProfile(null);
     }
   }, []);
 
@@ -158,6 +181,11 @@ export default function App(): JSX.Element {
     })();
   }, [loadMe]);
 
+  const signedOut = React.useCallback(() => {
+    setMe(null);
+    setProfile(null);
+  }, []);
+
   if (upgrade) return <UpgradeScreen error={upgrade} />;
   if (booting) {
     return (
@@ -167,19 +195,33 @@ export default function App(): JSX.Element {
     );
   }
 
-  if (!me) {
+  if (!me || authLink) {
     return (
-      <>
-        <Auth onSignedIn={() => void loadMe()} />
-        <StatusBar style="light" />
-      </>
+      <Auth
+        link={authLink}
+        onLinkHandled={() => setAuthLink(null)}
+        onSignedIn={() => void loadMe()}
+        signedIn={me !== null}
+      />
     );
   }
 
   return (
-    <>
-      <SignedIn me={me} onSignedOut={() => setMe(null)} />
+    <ConsentGate onSignedOut={signedOut}>
+      {needsOnboarding(me, profile) ? (
+        <OnboardingScreen firstRun onDone={() => void loadMe()} />
+      ) : (
+        <SignedIn me={me} onMeChanged={() => void loadMe()} onSignedOut={signedOut} />
+      )}
+    </ConsentGate>
+  );
+}
+
+export default function App(): JSX.Element {
+  return (
+    <SafeAreaProvider>
+      <Root />
       <StatusBar style="light" />
-    </>
+    </SafeAreaProvider>
   );
 }

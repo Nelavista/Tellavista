@@ -8,34 +8,86 @@ import type {
   SkillsOut,
 } from '@nelavista/api-client';
 import * as React from 'react';
-import { Pressable } from 'react-native';
 
 import { TaskControl, type TaskValue } from '../components/TaskControl';
 import type { Route } from '../lib/deepLink';
 import { ApiError, api } from '../lib/api';
 import { answerFor, controlFor } from '../lib/taskForm';
 import { useApi } from '../lib/useApi';
-import { Body, Button, Card, ErrorText, H2, Loading, Muted, Note, Screen } from '../ui';
+import {
+  Badge,
+  Body,
+  Button,
+  Card,
+  Empty,
+  ErrorText,
+  H2,
+  ListRow,
+  Loading,
+  Muted,
+  Note,
+  Progress,
+  Screen,
+  Section,
+  useNav,
+} from '../ui';
 
 export function Skills({ navigate }: { navigate: (route: Route) => void }): JSX.Element {
   const skills = useApi<SkillsOut>('/skills');
   return (
-    <Screen title="Skills" onBack={() => navigate({ name: 'home' })}>
-      {skills.remote.status === 'loading' ? <Loading /> : null}
-      {skills.remote.status === 'error' ? <ErrorText message={skills.remote.message} /> : null}
-      {skills.remote.status === 'ready' ? (
-        skills.remote.data.skills.map((skill) => (
-          <Pressable key={skill.id} onPress={() => navigate({ name: 'skill', slug: skill.slug })}>
-            <Card>
-              <H2>{skill.name}</H2>
-              {skill.description ? <Muted>{skill.description}</Muted> : null}
-              <Muted>
-                {skill.published_paths} published path{skill.published_paths === 1 ? '' : 's'}
-              </Muted>
-            </Card>
-          </Pressable>
-        ))
-      ) : null}
+    <Screen eyebrow="Grow" title="Skills" onRefresh={skills.reload}>
+      <Section title="Your progress">
+        <ListRow
+          title="My learning"
+          meta="Paths you have started, and the next step in each"
+          onPress={() => navigate({ name: 'my-learning' })}
+        />
+        <ListRow
+          title="Verification"
+          meta="Assessments that prove a skill"
+          onPress={() => navigate({ name: 'verification' })}
+        />
+        <ListRow
+          title="Practical tasks"
+          meta="Real work, reviewed by a person against a rubric"
+          onPress={() => navigate({ name: 'practical' })}
+        />
+        <ListRow
+          title="Transcript"
+          meta="What you learned, proved and delivered"
+          onPress={() => navigate({ name: 'transcript' })}
+        />
+      </Section>
+      <Section title="Languages">
+        <ListRow
+          title="Language lab"
+          meta="African-language practice and contributions"
+          onPress={() => navigate({ name: 'lab' })}
+        />
+        <ListRow
+          title="Languages"
+          meta="The languages you speak, read and write"
+          onPress={() => navigate({ name: 'languages' })}
+        />
+      </Section>
+      <Section title="Browse skills">
+        {skills.remote.status === 'loading' ? <Loading /> : null}
+        {skills.remote.status === 'error' ? <ErrorText message={skills.remote.message} /> : null}
+        {skills.remote.status === 'ready' && skills.remote.data.skills.length === 0 ? (
+          <Empty title="No skill is published yet" body="When a skill gets its first learning path, it appears here." />
+        ) : null}
+        {skills.remote.status === 'ready'
+          ? skills.remote.data.skills.map((skill) => (
+              <ListRow
+                key={skill.id}
+                title={skill.name}
+                subtitle={skill.description ?? null}
+                meta={`${skill.published_paths} published path${skill.published_paths === 1 ? '' : 's'}`}
+                onPress={() => navigate({ name: 'skill', slug: skill.slug })}
+              />
+            ))
+          : null}
+      </Section>
     </Screen>
   );
 }
@@ -47,9 +99,10 @@ export function SkillDetail({
   slug: string;
   navigate: (route: Route) => void;
 }): JSX.Element {
+  const nav = useNav();
   const skill = useApi<SkillDetailOut>(`/skills/${slug}`);
   return (
-    <Screen title="Skill" onBack={() => navigate({ name: 'skills' })}>
+    <Screen title="Skill" onBack={nav.back} onRefresh={skill.reload}>
       {skill.remote.status === 'loading' ? <Loading /> : null}
       {skill.remote.status === 'error' ? <ErrorText message={skill.remote.message} /> : null}
       {skill.remote.status === 'ready' ? (
@@ -59,19 +112,20 @@ export function SkillDetail({
             {skill.remote.data.description ? <Body>{skill.remote.data.description}</Body> : null}
           </Card>
           {skill.remote.data.paths.map((path) => (
-            <Pressable key={path.id} onPress={() => navigate({ name: 'path', slug: path.slug })}>
-              <Card>
-                <H2>{path.title}</H2>
-                <Muted>
-                  {path.level}
-                  {path.estimated_hours ? ` · about ${path.estimated_hours} hour(s)` : ''}
-                </Muted>
-                {path.summary ? <Muted>{path.summary}</Muted> : null}
-              </Card>
-            </Pressable>
+            <ListRow
+              key={path.id}
+              title={path.title}
+              subtitle={path.summary ?? null}
+              meta={`${path.level}${path.estimated_hours ? ` · about ${path.estimated_hours} hour(s)` : ''}`}
+              onPress={() => navigate({ name: 'path', slug: path.slug })}
+            />
           ))}
           {skill.remote.data.paths.length === 0 ? (
-            <Muted>No published learning path for this skill yet.</Muted>
+            <Empty
+              title="No published path yet"
+              body="This skill has no learning path yet. Browse another skill, or check verification for an assessment."
+              action={<Button label="Browse skills" onPress={() => navigate({ name: 'skills' })} tone="ghost" />}
+            />
           ) : null}
         </>
       ) : null}
@@ -86,9 +140,12 @@ export function PathScreen({
   slug: string;
   navigate: (route: Route) => void;
 }): JSX.Element {
+  const nav = useNav();
   const path = useApi<PathOut>(`/skills/paths/${slug}`);
+  // The path's next step is highlighted and carries the screen's one primary action.
+  const nextId = path.remote.status === 'ready' ? path.remote.data.next_step?.id : undefined;
   return (
-    <Screen title="Learning path" onBack={() => navigate({ name: 'skills' })}>
+    <Screen title="Learning path" onBack={nav.back} onRefresh={path.reload}>
       {path.remote.status === 'loading' ? <Loading /> : null}
       {path.remote.status === 'error' ? <ErrorText message={path.remote.message} /> : null}
       {path.remote.status === 'ready' ? (
@@ -96,20 +153,22 @@ export function PathScreen({
           <Card>
             <H2>{path.remote.data.title}</H2>
             <Muted>
-              {path.remote.data.completed_steps} of {path.remote.data.required_steps} required steps ·{' '}
-              {path.remote.data.percent_complete}%
+              {path.remote.data.completed_steps} of {path.remote.data.required_steps} required steps
             </Muted>
+            <Progress label="Path progress" percent={path.remote.data.percent_complete} />
           </Card>
           {path.remote.data.steps.map((step) => (
-            <Card key={step.id}>
+            <Card key={step.id} tone={step.id === nextId ? 'tinted' : 'default'}>
               <H2>
                 {step.ordinal}. {step.title ?? step.kind}
               </H2>
-              <Muted>
-                {step.kind} · {step.completed ? 'complete' : step.unlocked ? 'open' : 'locked'}
-              </Muted>
+              <Badge
+                label={step.completed ? 'Complete' : step.unlocked ? 'Open' : 'Locked'}
+                tone={step.completed ? 'ok' : step.unlocked ? 'info' : 'muted'}
+              />
               {step.unlocked && step.lesson_slug ? (
                 <Button
+                  tone={step.id === nextId ? 'primary' : 'ghost'}
                   label={step.completed ? 'Read again' : 'Open lesson'}
                   onPress={() => navigate({ name: 'lesson', slug: step.lesson_slug as string })}
                 />
@@ -136,10 +195,22 @@ export function LessonScreen({
   slug: string;
   navigate: (route: Route) => void;
 }): JSX.Element {
+  const nav = useNav();
   const lesson = useApi<LessonOut>(`/skills/lessons/${slug}`);
+  const startedFor = React.useRef<number | null>(null);
   const [note, setNote] = React.useState<string | null>(null);
   const [error, setError] = React.useState<string | null>(null);
   const [busy, setBusy] = React.useState(false);
+
+  const lessonId = lesson.remote.status === 'ready' ? lesson.remote.data.id : null;
+
+  // Opening a lesson records it as started, once per lesson. A failure only
+  // loses the "in progress" marker, so it is not shown to the student.
+  React.useEffect(() => {
+    if (lessonId === null || startedFor.current === lessonId) return;
+    startedFor.current = lessonId;
+    api.post<unknown>(`/skills/lessons/${lessonId}/start`).catch(() => undefined);
+  }, [lessonId]);
 
   async function complete(): Promise<void> {
     if (lesson.remote.status !== 'ready') return;
@@ -158,7 +229,7 @@ export function LessonScreen({
   }
 
   return (
-    <Screen title="Lesson" onBack={() => navigate({ name: 'skills' })}>
+    <Screen title="Lesson" onBack={nav.back}>
       {lesson.remote.status === 'loading' ? <Loading /> : null}
       {lesson.remote.status === 'error' ? <ErrorText message={lesson.remote.message} /> : null}
       {lesson.remote.status === 'ready' ? (
@@ -189,6 +260,7 @@ export function PracticeScreen({
   templateId: number;
   navigate: (route: Route) => void;
 }): JSX.Element {
+  const nav = useNav();
   const brief = useApi<PracticeBriefOut>(`/skills/tasks/${templateId}`);
   const [value, setValue] = React.useState<TaskValue>(null);
   const [result, setResult] = React.useState<PracticeResultOut | null>(null);
@@ -217,7 +289,7 @@ export function PracticeScreen({
   }
 
   return (
-    <Screen title="Practice" onBack={() => navigate({ name: 'skills' })}>
+    <Screen title="Practice" onBack={nav.back}>
       {brief.remote.status === 'loading' ? <Loading /> : null}
       {brief.remote.status === 'error' ? <ErrorText message={brief.remote.message} /> : null}
       {brief.remote.status === 'ready' ? (

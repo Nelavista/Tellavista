@@ -156,11 +156,12 @@ def send_email(payload: dict[str, Any]) -> None:
     _send_smtp(settings, to=to, subject=subject, body=body, reply_to=reply_to)
 
 
-def _device_tokens(user_id: Any) -> list[str]:
-    """Live tokens for one account, read in their own short session.
+def _native_devices(user_id: Any) -> list[tuple[int, str]]:
+    """Live phone installs for one account, as (device id, Expo push token).
 
-    A revoked device is never sent to: after sign-out the phone may belong to
-    somebody else, and a push would leak the notification title.
+    Read in their own short session. A revoked device is never sent to: after
+    sign-out the phone may belong to somebody else, and a push would leak the
+    notification title. Browser installs are excluded; they go through Web Push.
     """
     if not user_id:
         return []
@@ -170,14 +171,14 @@ def _device_tokens(user_id: Any) -> list[str]:
     from app.models.engagement import PushDevice
 
     with SessionLocal() as db:
-        return list(
-            db.scalars(
-                select(PushDevice.token).where(
-                    PushDevice.user_id == int(user_id),
-                    PushDevice.revoked_at.is_(None),
-                )
-            ).all()
-        )
+        rows = db.execute(
+            select(PushDevice.id, PushDevice.token).where(
+                PushDevice.user_id == int(user_id),
+                PushDevice.revoked_at.is_(None),
+                PushDevice.platform != "web",
+            )
+        ).all()
+        return [(row[0], row[1]) for row in rows]
 
 
 def _web_subscriptions(user_id: Any) -> list[tuple[int, dict[str, Any]]]:
@@ -228,30 +229,7 @@ def send_push(payload: dict[str, Any]) -> None:
     one dead device cannot silence the others.
     """
     settings = get_settings()
-    tokens = payload.get("device_tokens") or _device_tokens(payload.get("user_id"))
-    if settings.PUSH_ENDPOINT and tokens:
-        import httpx
-
-        for token in tokens:
-            response = httpx.post(
-                settings.PUSH_ENDPOINT,
-                json={
-                    "to": token,
-                    "title": payload.get("title"),
-                    "body": payload.get("body"),
-                    "data": payload.get("data") or {},
-                },
-                timeout=10.0,
-            )
-            # A dead token must not fail the whole notification; the next
-            # registration replaces it.
-            if response.status_code >= 400:
-                logger.warning(
-                    "push rejected token=%s status=%s", token[-6:], response.status_code
-                )
-    elif not settings.PUSH_ENDPOINT:
-        logger.info("push skipped (PUSH_ENDPOINT unset) notification=%s", payload.get("notification_id"))
-
+    _send_expo_push(payload, settings)
     _send_web_push(payload, settings)
 
     from app.db.session import SessionLocal
@@ -266,6 +244,119 @@ def send_push(payload: dict[str, Any]) -> None:
 
                 row.pushed_at = datetime.now(UTC)
                 db.commit()
+
+
+# Expo accepts at most 100 messages per request.
+_EXPO_BATCH = 100
+# Expo has receipts ready within minutes; it keeps them for a day.
+_RECEIPT_DELAY_SECONDS = 15 * 60
+
+
+def _expo_headers(settings: Any) -> dict[str, str]:
+    headers = {"Accept": "application/json", "Content-Type": "application/json"}
+    # Needed only when "enhanced push security" is on for the Expo project.
+    if settings.EXPO_ACCESS_TOKEN:
+        headers["Authorization"] = f"Bearer {settings.EXPO_ACCESS_TOKEN}"
+    return headers
+
+
+def _is_unregistered(result: Any) -> bool:
+    """True when Expo says the app was uninstalled or the token is dead."""
+    return (
+        isinstance(result, dict)
+        and result.get("status") == "error"
+        and (result.get("details") or {}).get("error") == "DeviceNotRegistered"
+    )
+
+
+def _send_expo_push(payload: dict[str, Any], settings: Any) -> None:
+    """Send to every phone through the Expo push API, in batches of 100.
+
+    Each message gets a ticket. A ticket that already says `DeviceNotRegistered`
+    revokes that device now; the rest are checked again by `check_push_receipts`,
+    because Expo often reports a dead device only in the later receipt. One bad
+    device or one failed batch never stops the others.
+    """
+    if not settings.PUSH_ENDPOINT:
+        logger.info("push skipped (PUSH_ENDPOINT unset) notification=%s", payload.get("notification_id"))
+        return
+    devices = _native_devices(payload.get("user_id"))
+    if not devices:
+        return
+
+    import httpx
+
+    message = {
+        "title": payload.get("title"),
+        "body": payload.get("body"),
+        "data": payload.get("data") or {},
+        "sound": "default",
+    }
+    pending: dict[str, int] = {}
+    for start in range(0, len(devices), _EXPO_BATCH):
+        batch = devices[start : start + _EXPO_BATCH]
+        try:
+            response = httpx.post(
+                settings.PUSH_ENDPOINT,
+                json=[{"to": token, **message} for _, token in batch],
+                headers=_expo_headers(settings),
+                timeout=15.0,
+            )
+            response.raise_for_status()
+            tickets = response.json().get("data") or []
+        except Exception:  # noqa: BLE001 - a failed batch must not stop the next one
+            logger.exception("expo push batch failed size=%s", len(batch))
+            continue
+        # Tickets come back in the order the messages were sent.
+        for (device_id, token), ticket in zip(batch, tickets, strict=False):
+            if _is_unregistered(ticket):
+                _revoke_push_device(device_id, "expo_device_not_registered")
+            elif isinstance(ticket, dict) and ticket.get("status") == "ok" and ticket.get("id"):
+                pending[str(ticket["id"])] = device_id
+            else:
+                logger.warning("expo push ticket error token=%s ticket=%s", token[-6:], ticket)
+
+    if pending:
+        _schedule_receipt_check(pending)
+
+
+def _schedule_receipt_check(tickets: dict[str, int]) -> None:
+    """Queue `check_push_receipts` for after Expo has had time to deliver."""
+    from app.db.session import SessionLocal
+    from app.services.jobs import enqueue
+
+    with SessionLocal() as db:
+        enqueue(db, "check_push_receipts", {"tickets": tickets}, delay_seconds=_RECEIPT_DELAY_SECONDS)
+        db.commit()
+
+
+def check_push_receipts(payload: dict[str, Any]) -> None:
+    """Read Expo's receipts for earlier sends and revoke devices that are gone."""
+    settings = get_settings()
+    tickets: dict[str, int] = payload.get("tickets") or {}
+    if not settings.PUSH_ENDPOINT or not tickets:
+        return
+
+    import httpx
+
+    url = settings.PUSH_ENDPOINT.replace("/push/send", "/push/getReceipts")
+    ids = list(tickets)
+    for start in range(0, len(ids), 1000):
+        chunk = ids[start : start + 1000]
+        try:
+            response = httpx.post(
+                url, json={"ids": chunk}, headers=_expo_headers(settings), timeout=15.0
+            )
+            response.raise_for_status()
+            receipts = response.json().get("data") or {}
+        except Exception:  # noqa: BLE001 - receipts are best effort
+            logger.exception("expo receipts check failed size=%s", len(chunk))
+            continue
+        for ticket_id, receipt in receipts.items():
+            if _is_unregistered(receipt) and ticket_id in tickets:
+                _revoke_push_device(int(tickets[ticket_id]), "expo_device_not_registered")
+            elif isinstance(receipt, dict) and receipt.get("status") == "error":
+                logger.warning("expo push receipt error ticket=%s receipt=%s", ticket_id, receipt)
 
 
 def _send_web_push(payload: dict[str, Any], settings: Any) -> None:
@@ -359,6 +450,7 @@ def gig_sync(payload: dict[str, Any]) -> None:
 HANDLERS: dict[str, Callable[[dict[str, Any]], None]] = {
     "send_email": send_email,
     "send_push": send_push,
+    "check_push_receipts": check_push_receipts,
     "reconcile_daily": reconcile_daily,
     "gig_sync": gig_sync,
     "noop": noop,

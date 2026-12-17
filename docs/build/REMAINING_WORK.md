@@ -527,18 +527,26 @@ Manual and account steps are not here: see `docs/mobile/BUILD-ORDER.md` and
   `/.well-known/apple-app-site-association` or `/.well-known/assetlinks.json`; at
   launch they must come from V1 (`main`). Needs the Apple Team ID and the Play
   signing SHA-256; read them from settings. Size S.
-- [ ] **M3 — Android push config.** `app.config.js` has no
+- [x] **M3 — Android push config.** *Done 2026-12-17:* `app.config.js` reads
+  `GOOGLE_SERVICES_JSON` (an EAS file variable); steps in `docs/mobile/BUILD-ORDER.md`.
+  Original finding: `app.config.js` has no
   `android.googleServicesFile`, so a Play build gets no push token. Size S.
-- [ ] **M4 — Push sending.** `apps/api/app/worker/tasks.py` posts one plain request per
+- [x] **M4 — Push sending.** *Done 2026-12-17:* Expo push API in batches of 100,
+  optional `EXPO_ACCESS_TOKEN`, phones only, `DeviceNotRegistered` revoked from
+  tickets and from a `check_push_receipts` job 15 minutes later; 3 tests.
+  Original finding: `apps/api/app/worker/tasks.py` posts one plain request per
   device only when `PUSH_ENDPOINT` is set (empty by default); no Expo access token,
   no ticket or receipt handling, so dead tokens are never removed. Use the Expo push
   API with batching and receipts, and add the settings to the launch checklist.
   Size S–M.
-- [ ] **M5 — Tester builds point at a host that will not exist.** `apps/mobile/eas.json`
+- [x] **M5 — Tester builds point at a host that will not exist.** *Done 2026-12-17:*
+  every build uses `https://api.nelavista.com` (one V2 server) and opens legal pages
+  on `nelavista.com`; the `api` DNS record is now an app-launch step. Original finding: `apps/mobile/eas.json`
   development and preview profiles use `https://api-dev.nelavista.com`; the launch
   checklist creates no `api-dev`. Point them at the V2 Render API URL. Size S.
-- [ ] **M6 — Ask for push permission at a sensible moment** instead of on first open
-  (`apps/mobile/App.tsx`). Optional; denial is already handled. Size S.
+- [x] **M6 — Push permission timing.** *No change needed (checked 2026-12-17):* the
+  prompt runs only in the signed-in shell, after sign-in, the consent gate and
+  onboarding (`apps/mobile/App.tsx`), not on first open.
 
 ### Coding owed before the V2 website replaces V1
 

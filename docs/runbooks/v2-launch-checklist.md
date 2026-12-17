@@ -95,6 +95,13 @@ everything in the dashboard.
 
 That is four application services plus Redis on Render, and Postgres where the client chose.
 
+**Branch:** until the website switch (step 1), every V2 service deploys from
+`develop`, not `main`: `main` is the live V1 site. Change the branch to `main`
+only after step 1.
+
+**For the mobile app:** create the `api` DNS record (see "DNS summary") as soon
+as `nelavista-api` is live. Every app build talks to `https://api.nelavista.com`.
+
 Migrations run automatically when the API and worker boot (`AUTO_MIGRATE`, on by
 default). Concurrent boots take a Postgres advisory lock, so only one process runs
 DDL and the rest find the schema current. This is the free equivalent of Render's
@@ -145,6 +152,14 @@ FLAG_EXTERNAL_OPPORTUNITIES=1
 TALENT_REQUEST_NOTIFY_EMAIL=<the address the client chose>
 # Leave gig syncing off until each gig provider is approved in admin.
 GIG_SYNC_ENABLED=false
+```
+
+Phone push (the mobile app) goes through Expo:
+
+```dotenv
+PUSH_ENDPOINT=https://exp.host/--/api/v2/push/send
+# Only if "enhanced push security" is turned on for the Expo project:
+EXPO_ACCESS_TOKEN=<Expo access token>
 ```
 
 Web Push is optional but needs both keys or neither:

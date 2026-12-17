@@ -140,7 +140,7 @@ Declaration answers:
   websites, so no App Tracking Transparency prompt is shown.
 - **Encryption in transit:** Yes (HTTPS only; cleartext is not permitted in
   release builds).
-- **Data deletion:** Yes, in-app (Settings → Delete my account) and by request to
+- **Data deletion:** Yes, in-app (Me → Settings and data → Delete my account) and by request to
   support. Deletion is immediate for the account; financial records are retained
   where law requires and the app says so before deleting.
 - **Data export:** Yes, machine-readable JSON from Settings.
@@ -153,8 +153,8 @@ data-safety form is a policy violation, not a formality.
 
 ## In-app account deletion (store requirement)
 
-Built and wired: Settings → *Delete my account* explains what is deleted, requires
-typing the account email to confirm, calls `DELETE /v1/me`, clears the session and
+Built and wired: Me → Settings and data → *Delete my account* explains what is
+deleted, asks for confirmation in a dialog, calls `DELETE /v1/auth/account`, clears the session and
 returns to sign-in. It is reachable in two taps from the signed-in home, which is
 what both stores check.
 

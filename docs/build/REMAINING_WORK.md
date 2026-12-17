@@ -5,7 +5,9 @@
 > screen gaps and the launch blockers, use `docs/v2-ui/AUDIT.md` and
 > `docs/v2-ui/ROUTE-MAP.md`.
 
-Last updated: 2026-11-26 (audit refresh; the V1 delta I1-I8 is ported and the
+Last updated: 2026-12-17 (full audit of `main` and `develop`: open work is §M
+below. 2026-12-15: mobile 1.0 and the four V1 ports merged into `develop`, §L.
+Earlier, 2026-11-26: audit refresh; the V1 delta I1-I8 is ported and the
 web public-route test wait budget was raised after a reproducible slow-import
 failure. Earlier: 2026-11-08 V1 delta ported; Phases 0-10 delivered as code;
 B13/B14 typed contracts and web + mobile screens; F7 curriculum seeded; G1-G5
@@ -23,7 +25,15 @@ production data, small changes behind feature flags, tests with the code.
 Status legend: `[ ]` to do · `[~]` in progress · `[x]` done · `[!]` blocked on you
 or on an external decision.
 
-## Verification (last full code run 2026-11-26)
+## Verification (last full code run 2026-12-15)
+
+**2026-12-15 run** (mobile 1.0 and the four V1 ports, before merging to `develop`):
+API `pytest` **576 passed, 1 skipped**; `ruff` clean; one Alembic head
+`20261215_1300`; typecheck web, admin, mobile clean; web **96/96**, admin **12/12**,
+mobile **30/30** (31 with the Discover archive link test); `check:mobile-drift`
+passed; web budget **127.4 KB of 150 JS, 11.0 KB of 20 CSS**. GitHub CI on PR #43
+also ran the migrations against Postgres: passed. Still owed: a successful EAS
+Android build, manual 2FA/a11y passes.
 
 Run after the last code change, not before it. Every line below is a command that
 was executed and its real result.
@@ -80,6 +90,8 @@ expectation was updated for the I7 provenance fields.
   by ascending user id. Leftover minor units land with the platform, never with
   the student pool or the department. Recorded in ADR-0011.
 - **Mobile ships in lockstep with web** for the core journey screens (D2).
+  *Release order, 2026-12-15:* the mobile app launches **first**, on the V2 API,
+  while `nelavista.com` is still V1; the V2 website replaces V1 later.
 - **G1 — currency:** billing and payout default to **NGN**; allowed currencies are
   NGN, USD, GBP, EUR, GHS, KES and ZAR. Admins change it in the Platform screen.
 - **G2 — payouts:** a second approver is required at or above **NGN 50,000.00**
@@ -439,7 +451,7 @@ read as an outage. Full context is in `docs/v2-ui/AUDIT.md` §6.1.
 | `GET /opportunities/{slug}/gaps` | Opportunity detail embeds the verdict, reasons and blocks, so nothing calls the standalone read | Leave unused; the embedded contract is authoritative |
 | `GET /onboarding/sessions/{session_id}/semesters` | Onboarding reads `/onboarding/sessions/current` only | Leave unused until a semester picker exists |
 | `REDIS_URL` | Read by `app/core/ratelimit.py`; when set, rate-limit counters live in Redis and are shared across workers and restarts | Set it on Render; with it unset the limiter falls back to the in-process store |
-| `FLAG_EXTERNAL_OPPORTUNITIES` | Only widens the opportunities router guard; no external-listing feature sits behind it | Keep off at launch; it is a placeholder, not a hidden feature |
+| `FLAG_EXTERNAL_OPPORTUNITIES` | *Updated 2026-12-15:* gates Discover (verified student opportunities); on by default | Keep on; web and mobile both show Discover |
 
 Do not invent UI for these to make a checklist look complete. Close an edge by
 building the product decision behind it, or leave it documented as unused.
@@ -487,8 +499,70 @@ the code; the suites in Verification were re-run.
   and `react-native-safe-area-context` added, `EAS_PROJECT_ID` read from env.
 - [x] **L5** "Mobile app coming soon" on V1 `main` (0446e62) and V2 `develop` (5721ce3).
 - [x] **L6** Web fix: practical task page read `:slug` but the route is `:taskSlug`.
-- [~] **L7** V1 delta ports (Discover, Gigs, Talent requests, campus maps):
-  `docs/v2-ui/V1-DELTA-AUDIT.md`. Merge, re-chain migrations, regenerate the client,
-  then replace `apps/mobile/src/lib/contracts.ts` with generated types.
+- [x] **L7** V1 delta ports (Discover, Gigs, Talent requests, campus maps) merged into
+  `develop` (PR #43); migrations chained `20261215_1000`→`1300`; client regenerated;
+  mobile `contracts.ts` re-exports the generated types. Record:
+  `docs/v2-ui/V1-DELTA-AUDIT.md`.
 - [ ] **L8** Owed (external): `eas init`, Apple/Play accounts, signing, APNs/FCM,
   `.well-known` association files, store screenshots. Order: `docs/mobile/BUILD-ORDER.md`.
+
+## M. Full audit of `main` and `develop` (2026-12-17)
+
+Read-only audit of both branches. Release order: the **mobile app launches first**
+on the V2 API while `nelavista.com` is still V1; the V2 website replaces V1 later.
+Manual and account steps are not here: see `docs/mobile/BUILD-ORDER.md` and
+`docs/runbooks/v2-launch-checklist.md`.
+
+### Coding that blocks the mobile store launch
+
+- [ ] **M1 — App links to pages V1 does not have.** The app opens
+  `nelavista.com/legal/privacy`, `/legal/terms`, `/legal/contributor-terms`, `/faq`
+  and `/contact` (`apps/mobile/src/screens/Me.tsx`, `Auth.tsx`; host from
+  `app.config.js` `extra.webBaseUrl`). At launch that host is V1, which serves only
+  `/about`, `/privacy-policy` and `/terms-of-service`
+  (`app/routes/static_pages_routes.py` on `main`). The store listing uses the same
+  URLs. Fix on V1 `main`: redirect `/legal/privacy` and `/legal/terms` to the V1
+  pages and add simple pages for the rest. Size S.
+- [ ] **M2 — App-link files.** Neither branch serves
+  `/.well-known/apple-app-site-association` or `/.well-known/assetlinks.json`; at
+  launch they must come from V1 (`main`). Needs the Apple Team ID and the Play
+  signing SHA-256; read them from settings. Size S.
+- [ ] **M3 — Android push config.** `app.config.js` has no
+  `android.googleServicesFile`, so a Play build gets no push token. Size S.
+- [ ] **M4 — Push sending.** `apps/api/app/worker/tasks.py` posts one plain request per
+  device only when `PUSH_ENDPOINT` is set (empty by default); no Expo access token,
+  no ticket or receipt handling, so dead tokens are never removed. Use the Expo push
+  API with batching and receipts, and add the settings to the launch checklist.
+  Size S–M.
+- [ ] **M5 — Tester builds point at a host that will not exist.** `apps/mobile/eas.json`
+  development and preview profiles use `https://api-dev.nelavista.com`; the launch
+  checklist creates no `api-dev`. Point them at the V2 Render API URL. Size S.
+- [ ] **M6 — Ask for push permission at a sensible moment** instead of on first open
+  (`apps/mobile/App.tsx`). Optional; denial is already handled. Size S.
+
+### Coding owed before the V2 website replaces V1
+
+- [ ] **M7 — Port V1 PR #44, funding on Discover** (`472c895` on `main`): funding
+  type, amount range, currency and note; equity/repayment labels and a funding
+  filter; `deadline_time` with closing-soon at 14 days; `keep_when_closed`
+  reference records; duplicate detection; the 8 new verified listings. One
+  migration plus model, schemas, service, API, admin form, web and mobile cards,
+  seed and tests. Size M–L. Row added to `docs/v2-ui/V1-DELTA-AUDIT.md`.
+- [ ] **M8 — Export V1's newer data.** `tools/export_v1.py` (last changed
+  2026-11-08) does not export student opportunities with their saved and applied
+  state, gigs, talent requests or campus map locations, and the V2 importer does not
+  accept them. Without this they are lost at the switch. Size M.
+- [ ] **M9 — Still open from earlier audits:** career-track progress (product decision
+  first), newsletter controls in web Settings, web offline submit queue,
+  visual-regression tests, Maestro device smoke run (`docs/v2-ui/AUDIT.md` §4, §8).
+
+### Housekeeping found by the audit
+
+- `main` holds V1's live `Dockerfile` (Railway), which `develop` lacks: keep it when
+  `develop` is merged into `main` at the V2 switch.
+- Docs that exist only on `main` (`docs/opportunities_research_*.md`,
+  `docs/partnerships.md`, `docs/drive_import/futa_official_structure.md`) are V1
+  records; V2 docs link to them on `main`.
+- `v2_build_plan.txt` on `main` is an old kickoff prompt nothing uses: proposed for
+  deletion, awaiting approval.
+

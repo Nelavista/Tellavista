@@ -1,6 +1,11 @@
 # Docs index
 
-For the V2 web launch, read these first:
+**Release order (2026-12-15):** the mobile app launches first, on the V2 API,
+while `nelavista.com` is still V1; the V2 website replaces V1 later. **All open
+coding work** is in `docs/build/REMAINING_WORK.md` §M (audit of `main` and
+`develop`, 2026-12-17).
+
+For the V2 launch, read these first:
 
 1. **`RUN-LOCALLY.md`** (repo root) - run V2 on Windows in about 15 minutes.
 2. **`docs/v2-ui/AUDIT.md`** - what V2 actually has, what is missing, and what is stale.
@@ -38,17 +43,27 @@ any item there is neither ported nor explicitly dropped.
 - **`docs/design/UI-REFERENCE.md`** - the reusable design reference for AI agents (hierarchy, composition, type, shape, motion, accessibility, anti-patterns). Read it before designing or restyling a surface.
 - **`docs/design/UI-PRINCIPLES.md`** - the surface rules mobile 1.0 follows (tone over borders, one primary action, pills, floating tab bar) and their token mapping.
 - **`docs/v2-ui/V1-DELTA-AUDIT.md`** - V1 work shipped on `main` after the parity freeze (2026-11-08) and its V2 port status.
-- **`docs/design/AUDIT-AND-PLAN.md`** - the current audit of the public site, dashboard and mobile shell, with the redesign plan and wireframes.
+- **`docs/design/AUDIT-AND-PLAN.md`** - *historical:* the 2026-11-26 audit and redesign plan, now implemented. Current status is `docs/v2-ui/AUDIT.md`.
 
 ## Reference (only when a step sends you there)
 
 - **`docs/runbooks/rollback.md`** - put V1 back if the cutover goes wrong.
 - **`docs/runbooks/restore-from-backup.md`** - Render Postgres restore drill.
-- **`docs/runbooks/rotate-secrets.md`** - key rotation.
+- **`docs/runbooks/rotate-secrets.md`** - key rotation (how to), with **`docs/SECRETS_ROTATION.md`** - the checklist of every credential that was in git history.
+- **`docs/runbooks/deploy-to-prod.md`** - production deploy detail.
+- **`docs/runbooks/deploy-to-dev.md`** - the `deploy-dev.yml` flow (no DEV preview is used for launch).
+- **`docs/runbooks/local-setup.md`** and **`docs/runbooks/mobile-local-setup.md`** - local setup in depth (start with `RUN-LOCALLY.md`).
+- **`docs/runbooks/v1-relocation.md`** - how V1 moved to `v1.nelavista.com`.
+- **`docs/runbooks/load-test.md`** - load test (not a launch step).
+- **`docs/runbooks/materials-to-cloudinary.md`** - material migration (not a launch step).
+- **`docs/architecture/01-target-structure.md`** - the target repo structure.
 - **`docs/architecture/02-environments.md`** - env vars and environments.
 - **`docs/architecture/03-versioning-and-domains.md`** - why V1 lives on `v1`.
+- **`docs/architecture/04-v1-to-v2-migration.md`** - V1 to V2 data migration design.
 - **`docs/architecture/05-domain-map.md`** - domain ownership.
 - **`docs/architecture/06-roadmap.md`** - milestones and current delivery status.
+- **`docs/architecture/07-risk-register.md`** - risks and mitigations.
+- **`docs/architecture/api-conventions.md`** - API conventions.
 - **`docs/adr/`** - the accepted decisions behind the architecture.
 - **`docs/product/Nelavista_V2_PRD.pdf`** - the product requirements.
 
@@ -59,15 +74,16 @@ any item there is neither ported nor explicitly dropped.
 - **`docs/build/phase-1-10-plan.md`** - per-phase delivery narrative.
 - **`docs/build/REMAINING_WORK.md`** - build tracker. It is not the UI readiness list; use `docs/v2-ui/AUDIT.md` for that.
 
-## Mobile app (after the web launch)
+## Mobile app (launches first)
 
 - **`docs/mobile/BUILD-ORDER.md`** - mobile 1.0 for Android and iOS: what is in it, where each feature came from (V1, V2), and the build order from accounts to store rollout.
 - **`docs/store/mobile-store-readiness.md`** - store listing, data safety, review notes, pre-submission checklist.
 - **`docs/runbooks/mobile-release.md`** - every release after 1.0: OTA vs store build, tags, rollout, rollback.
 
-The web launches first (ADR-0012 amendment). The mobile app, DEV preview,
-load-test measurement and Cloudinary material migration are not steps in the web
-launch plan.
+The mobile app launches before the V2 website (decided 2026-12-15; this reverses the
+earlier "web first" amendment to ADR-0012). It needs the V2 API deployed, so
+steps 2-4 of the launch checklist come first (not step 1, the merge into `main`). The DEV preview, load-test
+measurement and Cloudinary material migration are not launch steps.
 
 ## Historical, not instructions
 

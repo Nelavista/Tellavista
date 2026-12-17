@@ -16,5 +16,7 @@ Read `docs/architecture/00-audit.md` first — every decision here is grounded i
 | [0008](0008-ledger-principles.md) | Money ledger principles | Accepted |
 | [0009](0009-auth-multi-client.md) | Auth for web, mobile and admin | Accepted |
 | [0010](0010-api-versioning-and-force-update.md) | API versioning vs product versions, min app version, force-update | Accepted |
+| [0011](0011-money-rounding.md) | Money rounding and per-student allocation | Accepted |
+| [0012](0012-mobile-web-lockstep.md) | Mobile ships in lockstep with web | Accepted (amended) |
 
 **Status values:** Proposed · Accepted · Superseded by ADR-XXXX.

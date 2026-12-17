@@ -3,16 +3,18 @@
 V2 parity (`docs/v2-ui/PARITY.md`) inventoried V1 as of **2026-11-08**. V1 kept
 shipping on `main` after that. This document lists that delta, its V2 state, and the
 port plan. First written 2026-11-26 as a working note (`V2-PORT-ORDER.md`); moved
-into the docs and updated 2026-12-15.
+into the docs and updated 2026-12-15 and 2026-12-17. File paths in the step
+sections below are **V1 files on `main`** (some, like `docs/partnerships.md`, exist
+only there).
 
-## Status (2026-12-15)
+## Status (2026-12-17)
 
 | Step | V1 commits | V2 state |
 |---|---|---|
-| 1 Discover | 42fad99, bcad05b, 12525d4, af6084f | Ported on `port/discover-v2`, migration `20261215_1000` |
-| 2 Gigs | 312b01f, 6db5e78, b6e66e0, af6084f | Ported on `port/gigs-v2`, migration `20261215_1100` |
-| 3 Talent requests | b2aca28, c4b992a, 6a164ab | Ported on `port/talent-requests-v2`, migration `20261215_1200` |
-| 4 Campus maps | fb072d5, edf795b, dd9553c | Ported on `port/campus-maps-v2`, migration `20261215_1300` |
+| 1 Discover | 42fad99, bcad05b, 12525d4, af6084f | Merged to `develop` (PR #43), migration `20261215_1000` |
+| 2 Gigs | 312b01f, 6db5e78, b6e66e0, af6084f | Merged to `develop` (PR #43), migration `20261215_1100` |
+| 3 Talent requests | b2aca28, c4b992a, 6a164ab | Merged to `develop` (PR #43), migration `20261215_1200` |
+| 4 Campus maps | fb072d5, edf795b, dd9553c | Merged to `develop` (PR #43), migration `20261215_1300` |
 | 5 Footer share intents | 61560cf | Already in V2 |
 | 5 Landing Entrepreneurship → Discover | af6084f | With step 1 |
 | 5 V1 template fixes | f667392, 15b2230 | V1-only markup; nothing to port |
@@ -21,11 +23,13 @@ into the docs and updated 2026-12-15.
 | 7.3 CI drift check | (V2 gap) | Done: `pnpm check:mobile-drift` |
 | 7.4 Newsletter double opt-in | (V2 gap) | Done on `develop` (ac899fe) |
 | Mobile app coming soon | 0446e62 (V1) | Done on `develop` (5721ce3) |
+| **Discover funding (V1 PR #44)** | 472c895, merged 4a675af (2026-12-15) | **Not ported.** Funding type/amount/currency/note, equity and repayment labels, funding filter, `deadline_time` and 14-day closing soon, `keep_when_closed`, duplicate detection, 8 new listings; V1 migration `b91f4d7c2e65`. Owed before the V2 website switch: `docs/build/REMAINING_WORK.md` M7 |
+| V1 data export of these features | (V2 gap) | **Not done.** `tools/export_v1.py` does not export Discover, Gigs, talent requests or campus locations: M8 |
 | Not ported | a202e63 skill redesign (V1 styling), 85151d4 gitleaks, 8577aea Railway Dockerfile | V2 has its own design, CI and infra |
 
-The four port branches each start from `20261126_1400` (newsletter double
-opt-in, the head when they were cut). **Re-chain them linearly when merging**
-(1000 → 1100 → 1200 → 1300) so `alembic heads` shows one head.
+The four ports were merged into `develop` on 2026-12-15 with their migrations
+chained linearly (`20261126_1400` → 1000 → 1100 → 1200 → 1300); `alembic heads`
+shows one head, and CI ran them against Postgres.
 
 ## How a port is built
 

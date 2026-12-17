@@ -110,6 +110,10 @@ playwright-report/
 .env.*.local
 apps/*/.env
 apps/*/.env.local
+# Any other env file (.env.production, .env.staging, apps/mobile/.env.preview, ...)
+# at any depth; only the committed examples are allowed.
+.env.*
+!.env.example
 
 # OpenAPI export used to generate packages/api-client (regenerated in CI)
 openapi.json

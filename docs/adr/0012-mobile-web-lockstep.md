@@ -70,3 +70,9 @@ are web-only **by design**, each with a reason in the script:
 Adding a path to that list needs a reason a reviewer would accept; anything else
 fails CI until mobile calls it. The lockstep rule in the original decision applies
 again in full.
+
+**Release order (2026-12-15):** the 2026-11-26 amendment had the web launch first.
+That is reversed: the mobile app launches first, on the V2 API, while
+`nelavista.com` is still V1, and the V2 website replaces V1 later. Lockstep still
+holds for the code; only the launch order changed. Open launch work:
+`docs/build/REMAINING_WORK.md` §M.

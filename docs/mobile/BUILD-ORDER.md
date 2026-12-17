@@ -1,6 +1,7 @@
 # Mobile 1.0: what is left to do
 
-The app code is finished and on the `release/mobile-1.0` branch. Everything below is
+The app code is finished and on `develop` (the release branch was merged and deleted
+2026-12-15). The app launches **before** the V2 website replaces V1. Everything below is
 what still has to happen, in order. Tick each box as it is done.
 
 **Who:** *You* = needs your accounts or a phone. *Dev* = a code or config change.
@@ -45,8 +46,8 @@ on your PC. The phone and the PC must be on the same Wi-Fi.
 The store app must talk to a real server, not your PC.
 
 - [ ] **Client:** choose where V2's database lives and confirm the current one still exists (see "Database" below).
-- [ ] **You + Dev:** deploy the V2 API, worker and web from `release/mobile-1.0`
-      (merged into `develop`) following `docs/runbooks/v2-launch-checklist.md`.
+- [ ] **You + Dev:** deploy the V2 API, worker and web from `develop`
+      following `docs/runbooks/v2-launch-checklist.md`.
 - [ ] **Dev:** run the four new migrations on the real Postgres (they only add tables
       and columns; nothing existing changes) and check `/v1/health`.
 - [ ] **You:** after deploying, send one test request on `/hire/request` and reply to

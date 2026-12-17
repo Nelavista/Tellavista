@@ -100,8 +100,10 @@ run) and track progress, which needs a product decision rather than code.
 ### 1.3 V1 additions after 2026-11-08
 
 V1 shipped Discover, Gigs, Talent requests (employer intake) and multi-university
-campus maps on `main` after this inventory was taken. Their V2 ports, status and
-migrations are tracked in **`docs/v2-ui/V1-DELTA-AUDIT.md`**. Note for §7: the
+campus maps on `main` after this inventory was taken; all four are ported to
+`develop` (2026-12-15). On 2026-12-15 V1 also added **funding on Discover** (PR #44),
+which is **not yet ported**. Status and migrations are tracked in
+**`docs/v2-ui/V1-DELTA-AUDIT.md`**. Note for §7: the
 "gig marketplace" drop was a payment marketplace; the ported Gigs listing links out
 to partner platforms that pay the student directly, so it is not that marketplace.
 

@@ -3,8 +3,12 @@
 **What this is:** V2 is built. This plan puts it on Render, brings V1's people and
 content across, checks it on a Render URL, then moves `nelavista.com` from V1 to V2.
 
-**Not in this plan:** the mobile app, Sentry, a DEV preview, or `dev` subdomains.
-They are not needed for this launch.
+**Not in this plan:** Sentry, a DEV preview, or `dev` subdomains.
+
+**The mobile app launches first.** It talks to this V2 API while `nelavista.com` is
+still V1, so sections 2–4 (database, services, migrations) are needed for the app
+launch; see "The seven steps" below for which steps come first. The app's own steps
+are in `docs/mobile/BUILD-ORDER.md`.
 
 **Already done:** V1 is live at `https://v1.nelavista.com`; V2 builds and its tests
 pass; the database schema, roles, staff tool, email transport, PWA cache fix,
@@ -20,7 +24,7 @@ and come back here when it runs.
 
 | # | Who      | Step                                                           |
 | - | -------- | -------------------------------------------------------------- |
-| 1 | Me + you | Merge `develop` into `main` (the code that Render deploys) |
+| 1 | Me + you | Merge `develop` into `main`: **only at the website switch** |
 | 2 | You      | Create the PROD services and data stores on Render             |
 | 3 | You      | Prepare the PROD database                                      |
 | 4 | You      | Create the two staff accounts                                  |
@@ -28,12 +32,22 @@ and come back here when it runs.
 | 6 | You      | Check V2 on its `onrender.com` URLs                          |
 | 7 | You      | Move `nelavista.com` to V2                                   |
 
-Do them in this order. Steps 1 and 2 can happen on the same day; step 7 is the only
-one users will notice.
+**For the mobile app launch (first):** skip step 1. Deploy the V2 services from
+`develop` and do steps 2–4 (and step 5 just before the app is released, so V1
+students can sign in). Steps 1, 6 and 7 are for the later website switch.
+
+For the website switch, do them in this order. Step 7 is the only one users will
+notice.
 
 ---
 
 ## 1. Merge `develop` into `main`
+
+> **Not before the website switch.** `main` is the live V1 site. On 2026-12-17
+> `main` had 54 commits `develop` lacks, including V1's live Railway `Dockerfile`
+> and PR #44 (funding on Discover). Merging `develop` now could roll V1 back.
+> First port PR #44 and extend the V1 export (`docs/build/REMAINING_WORK.md`
+> M7, M8), then merge `main` into `develop`, then do this step.
 
 I open the PR, CI runs, and you approve the `production` environment if GitHub asks.
 Merge with a merge commit. Render deploys `main`; `develop` stops being the source
@@ -46,12 +60,13 @@ Languages Lab, language profile, structured scored tasks, `/impact` and the FUTA
 taxonomy after the V2 parity review. V2 now has all of it (`docs/v2-ui/PARITY.md`
 1.2, `docs/build/REMAINING_WORK.md` I1-I8); the only open item is career-track
 progress, which needs a product decision because no per-student track progress is
-stored. Record that decision before merge. The merge is no longer blocked by
-missing V1 features.
+stored. Record that decision before merge. *2026-12-17:* the merge is blocked again
+until V1 PR #44 is ported and the V1 export covers Discover, Gigs, talent requests
+and campus locations (`docs/build/REMAINING_WORK.md` M7, M8).
 
 ---
 
-## 2. Create the PROD database (Supabase) and services (Render)
+## 2. Create the PROD database and services (Render)
 
 **Database: the client chooses where V2's database lives.** It is always a
 database of its own, separate from V1's: the two apps share 37 table names with
@@ -123,7 +138,13 @@ FLAG_MANAGED_WORKFORCE=1
 FLAG_LEDGER=1
 FLAG_ACADEMIA_CONNECT=1
 FLAG_TALENT_PROFILE=1
-FLAG_EXTERNAL_OPPORTUNITIES=0
+# Discover (verified student opportunities) is shown only when this is 1, and
+# the mobile app has a Discover screen. Keep it on.
+FLAG_EXTERNAL_OPPORTUNITIES=1
+# Hire-talent requests are emailed here.
+TALENT_REQUEST_NOTIFY_EMAIL=<the address the client chose>
+# Leave gig syncing off until each gig provider is approved in admin.
+GIG_SYNC_ENABLED=false
 ```
 
 Web Push is optional but needs both keys or neither:
@@ -203,7 +224,7 @@ apps\api\.venv\Scripts\python.exe -m alembic -c apps/api/alembic.ini upgrade hea
 apps\api\.venv\Scripts\python.exe -m alembic -c apps/api/alembic.ini heads
 ```
 
-`heads` must print exactly one head: `20261123_1200 (head)`. If it prints more than
+`heads` must print exactly one head: `20261215_1300 (head)`. If it prints more than
 one, stop and tell me.
 
 Do **not** run `tools.seed_local` against this database. It creates fake students.

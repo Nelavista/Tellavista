@@ -180,7 +180,10 @@ business content and the manual launch checks remain.
   transcript evidence; the replacement copy still needs product approval.
 - Career-track progress is not stored: a track is a suggested order, not a
   learning path with its own progress.
-- **Mobile is behind web.** A 2026-11-26 search of `apps/mobile/src` found no
+- **Mobile is behind web.** *Closed 2026-12-15: mobile 1.0 has every screen below,
+  including the re-consent gate, native signup and onboarding; the CI drift check
+  (`pnpm check:mobile-drift`) keeps it so. See `docs/build/REMAINING_WORK.md` §L.*
+  The original finding: a 2026-11-26 search of `apps/mobile/src` found no
   caller for `/opportunities/matches`, `/platform/me/eligibility`,
   `/academia/cbt/practice-next`, `/academia/cbt/history`,
   `/academia/courses/{id}`, `/academia/topics/{id}`, the applications list,
@@ -270,7 +273,7 @@ refers to.
 | `GET /opportunities/{slug}/gaps` | The opportunity detail embeds the verdict, reasons and blocks in its own response, so no screen calls the standalone gaps read. | Leave unused; keep the embedded contract authoritative. |
 | `GET /onboarding/sessions/{session_id}/semesters` | Onboarding reads only the current session. | Leave unused until a semester picker exists. |
 | `REDIS_URL` | Read by `app/core/ratelimit.py`. Rate-limit counters are shared in Redis when set, in-process otherwise. | Set `REDIS_URL` on Render so limits survive restarts and span workers. |
-| `FLAG_EXTERNAL_OPPORTUNITIES` | Only widens the opportunities router guard; no external-listing feature exists behind it. | Keep off; it is a placeholder, not a hidden feature. |
+| `FLAG_EXTERNAL_OPPORTUNITIES` | *Updated 2026-12-15:* gates Discover (verified student opportunities); on by default. | Keep on; the web and the app both have Discover. |
 | Browser push registration | Settings registers, lists and removes browser devices through `push-sw.js`; delivery is signed with VAPID and needs both keys configured. | Delivered; set the VAPID pair per environment before claiming browser push. |
 | Native push | `PUSH_ENDPOINT` is required for Expo/FCM delivery; unset leaves in-app rows only. | Delivered; provider credentials are deployment work, not UI work. |
 
@@ -343,12 +346,12 @@ Before launch, the following current blockers must be closed:
    `VITE_PUBLIC_SITE_URL` (admin), `POSTHOG_API_KEY` (API) and
    `VAPID_PUBLIC_KEY`/`VAPID_PRIVATE_KEY` (API, for browser push). Then confirm
    one page view, one test exception and one browser push subscription arrive.
-   The launch checklist's migration head is `20261123_1200`; an older head in a
+   The migration head is `20261215_1300` (2026-12-15); an older head in a
    runbook is stale.
 6. Run the current web, admin and API checks, including the first-load budget.
 7. Complete the manual accessibility and responsive browser pass.
-8. Decide the mobile lockstep scope in §4 (port or record as web-only),
-   at minimum the re-consent gate, before the store submission.
+8. ~~Decide the mobile lockstep scope in §4~~ Done 2026-12-15: mobile 1.0 covers
+   it, and seven web-only API paths are listed in `tools/check_mobile_drift.mjs`.
 
 ## 10. Documentation status
 

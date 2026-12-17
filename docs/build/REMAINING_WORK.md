@@ -515,7 +515,7 @@ Manual and account steps are not here: see `docs/mobile/BUILD-ORDER.md` and
 
 ### Coding that blocks the mobile store launch
 
-- [~] **M1 — App links to pages V1 does not have.** *2026-12-17:* V1 PR adds
+- [x] **M1 — App links to pages V1 does not have.** *Done 2026-12-17, V1 PR #47:* adds
   `/legal/privacy`, `/legal/terms`, `/legal/contributor-terms`, `/faq` and `/contact`
   with the V2 texts and version the app records (`2026-10-01`); V1's own policy pages
   are unchanged. Keep both copies in step until the switch. Original finding: The app opens
@@ -577,6 +577,10 @@ Manual and account steps are not here: see `docs/mobile/BUILD-ORDER.md` and
   copy says it is coming to the stores).
 
 ### Housekeeping found by the audit
+
+- V1's Discover route tests expired on 2026-12-16 (fixed test date plus a 30-day
+  deadline), failing every V1 pull request; fixed in PR #47 so stored test rows use
+  the real date. V2's tests were not affected (PR #46 passed the full API suite).
 
 - `main` holds V1's live `Dockerfile` (Railway), which `develop` lacks: keep it when
   `develop` is merged into `main` at the V2 switch.

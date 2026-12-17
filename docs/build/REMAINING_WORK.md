@@ -563,6 +563,7 @@ Manual and account steps are not here: see `docs/mobile/BUILD-ORDER.md` and
 - Docs that exist only on `main` (`docs/opportunities_research_*.md`,
   `docs/partnerships.md`, `docs/drive_import/futa_official_structure.md`) are V1
   records; V2 docs link to them on `main`.
-- `v2_build_plan.txt` on `main` is an old kickoff prompt nothing uses: proposed for
-  deletion, awaiting approval.
+- `v2_build_plan.txt` on `main` is an old kickoff prompt nothing uses: removal in
+  PR #45. The local working note `V2-PORT-ORDER.md` was deleted (its content is in
+  `docs/v2-ui/V1-DELTA-AUDIT.md`).
 

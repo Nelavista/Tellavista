@@ -1,0 +1,43 @@
+{% extends 'app_pages/_layout.html' %}
+{% block title %}FAQ{% endblock %}
+{% block content %}
+    <header>
+      <h1 class="bg">The short answers</h1>
+      <p>If a question is not here, the <a href="{{ url_for('pages.app_contact') }}">contact page</a> is the next step. We will not invent an answer to a product question that is still being decided.</p>
+    </header>
+
+    <section>
+      <details>
+        <summary>Who is Nelavista for?</summary>
+        <p>African university students, Nigeria first, who want their course work and skills to lead to paid work. The product is built around a phone and an intermittent connection.</p>
+      </details>
+      <details>
+        <summary>Do I have to choose between Academia and Skills?</summary>
+        <p>No. You can choose Academia, Skills or both. Switching path does not delete your learning, proof or earnings.</p>
+      </details>
+      <details>
+        <summary>What does &ldquo;verified&rdquo; mean?</summary>
+        <p>A verified item has an assessment, practical task or piece of work behind it. The result and evidence stay attached, so the status is inspectable rather than self-reported.</p>
+      </details>
+      <details>
+        <summary>Can I get work without a perfect CV?</summary>
+        <p>The point of the record is to replace the perfect CV. Opportunities show the eligibility reason and what closes the gap. You still have to meet the requirement; Nelavista does not promise employment.</p>
+      </details>
+      <details>
+        <summary>How does pay work?</summary>
+        <p>Work has a rate and a work order. Earnings show line items, quality decisions and payout status. The ledger explains a balance instead of showing a number with no history.</p>
+      </details>
+      <details>
+        <summary>What happens if I fail a verification?</summary>
+        <p>The attempt and its result stay in your record. You can review the attempt and, where the product allows it, try again. A failed attempt is not hidden.</p>
+      </details>
+      <details>
+        <summary>Is there a mobile app?</summary>
+        <p>Yes. The Nelavista app for iPhone and Android is coming to the App Store and Google Play.</p>
+      </details>
+      <details>
+        <summary>How do I get help?</summary>
+        <p>Use the <a href="{{ url_for('pages.app_contact') }}">contact page</a> or email the support inbox. Include your account email and the reference from the screen you were on.</p>
+      </details>
+    </section>
+{% endblock %}

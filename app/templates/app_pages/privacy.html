@@ -1,0 +1,65 @@
+{% extends 'app_pages/_layout.html' %}
+{% block title %}Privacy notice{% endblock %}
+{% block content %}
+    <header>
+      <h1 class="bg">Privacy notice</h1>
+      <p class="lead">Version {{ version }}</p>
+      <p>This notice explains what Nelavista collects, why we collect it, who can see it and the controls you have. It applies to the Nelavista app, the student account and the operations tools used to run the service.</p>
+    </header>
+
+    <section>
+      <h2>What we collect</h2>
+      <ul>
+        <li>Account details: name, email, username, password hash, roles and session state.</li>
+        <li>Profile and preferences: display name, bio, location, time zone, learning path and visibility.</li>
+        <li>Academic context: university, faculty, department, enrolments and semester.</li>
+        <li>Learning and verification: materials opened, practice attempts, assessment results and evidence attached to a verified skill.</li>
+        <li>Work and money: applications, invitations, work orders, quality decisions, ledger line items and payout status.</li>
+        <li>Communications: notification records, email delivery events and push-device registrations.</li>
+        <li>Consent records: the document version you accepted and when you accepted it.</li>
+        <li>Security records: sign-in events, refresh-token history and audit entries for sensitive actions.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Why we use it</h2>
+      <ul>
+        <li>To create and secure your account, and to keep you signed in on the device you chose.</li>
+        <li>To show your courses, materials, practice record and verification history.</li>
+        <li>To match you to opportunities, process applications, assign work and review submissions.</li>
+        <li>To calculate earnings, record ledger entries, prepare payouts and meet financial obligations.</li>
+        <li>To send the notifications you asked for, and service messages about your account or work.</li>
+        <li>To prevent abuse, investigate disputes and keep an audit trail of sensitive actions.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>When we share data</h2>
+      <p>We share only what the relevant task needs. A university or employer sees the record connected to your application or accepted work, not your private messages or unrelated practice attempts. Service providers that host the app, deliver email or process payments receive the data needed to perform that service. We may disclose data where the law requires it or where it is necessary to protect a person, an account or the service.</p>
+    </section>
+
+    <section>
+      <h2>How long we keep it</h2>
+      <p>We keep your account and learning record while your account is open. When you delete your account, we anonymise the account, remove your name, email, username, Google link and password hash, and revoke every session. Payout, tax, audit, fraud and dispute records may remain where they are needed to explain money or comply with an obligation. Those records no longer identify you by name or email.</p>
+    </section>
+
+    <section>
+      <h2>Security</h2>
+      <p>Passwords are stored as hashes, not plain text. Refresh tokens are rotated and can be revoked. Staff access to operations tools is role-based and sensitive actions are audited. No system is completely risk-free, so tell us immediately if you believe your account has been accessed without permission.</p>
+    </section>
+
+    <section>
+      <h2>Your controls</h2>
+      <p>Signed-in Settings lets you change your profile visibility, notification choices and password, review consent history, download a machine-readable export of your data, and delete your account. You can ask us to correct data that is wrong or to explain how a decision was made. If you have a concern we cannot resolve, you may contact the data protection authority that applies where you live.</p>
+    </section>
+
+    <section>
+      <h2>Age</h2>
+      <p>You must meet the minimum age shown in your account eligibility settings. If you are under 18, a parent or guardian must agree to the contributor terms before you accept paid work.</p>
+    </section>
+
+    <section>
+      <h2>Contact</h2>
+      <p>Privacy questions and data requests: <a href="mailto:support@nelavista.com">support@nelavista.com</a>.</p>
+    </section>
+{% endblock %}

@@ -515,7 +515,10 @@ Manual and account steps are not here: see `docs/mobile/BUILD-ORDER.md` and
 
 ### Coding that blocks the mobile store launch
 
-- [ ] **M1 — App links to pages V1 does not have.** The app opens
+- [~] **M1 — App links to pages V1 does not have.** *2026-12-17:* V1 PR adds
+  `/legal/privacy`, `/legal/terms`, `/legal/contributor-terms`, `/faq` and `/contact`
+  with the V2 texts and version the app records (`2026-10-01`); V1's own policy pages
+  are unchanged. Keep both copies in step until the switch. Original finding: The app opens
   `nelavista.com/legal/privacy`, `/legal/terms`, `/legal/contributor-terms`, `/faq`
   and `/contact` (`apps/mobile/src/screens/Me.tsx`, `Auth.tsx`; host from
   `app.config.js` `extra.webBaseUrl`). At launch that host is V1, which serves only
@@ -523,7 +526,13 @@ Manual and account steps are not here: see `docs/mobile/BUILD-ORDER.md` and
   (`app/routes/static_pages_routes.py` on `main`). The store listing uses the same
   URLs. Fix on V1 `main`: redirect `/legal/privacy` and `/legal/terms` to the V1
   pages and add simple pages for the rest. Size S.
-- [ ] **M2 — App-link files.** Neither branch serves
+- [ ] **M2 — App-link files: moved to the website switch (decided 2026-12-17).** Do
+  **not** serve them from V1: the app and V1 share path names (`/auth`, `/onboarding`,
+  `/opportunities`, `/settings`, `/skills`, `/talent`, `/notifications`), so phones
+  with the app would open V1's own sign-in and email links in the app. Without the
+  files, links open in the browser; push taps and in-app links still work, and the
+  stores do not require them. Serve them from the V2 website at the switch. Original
+  finding: Neither branch serves
   `/.well-known/apple-app-site-association` or `/.well-known/assetlinks.json`; at
   launch they must come from V1 (`main`). Needs the Apple Team ID and the Play
   signing SHA-256; read them from settings. Size S.
@@ -563,6 +572,9 @@ Manual and account steps are not here: see `docs/mobile/BUILD-ORDER.md` and
 - [ ] **M9 — Still open from earlier audits:** career-track progress (product decision
   first), newsletter controls in web Settings, web offline submit queue,
   visual-regression tests, Maestro device smoke run (`docs/v2-ui/AUDIT.md` §4, §8).
+- [ ] **M10 — V2 web FAQ** (`apps/web/src/routes/Faq.tsx`) still says the mobile app is
+  "a later release, not part of this launch". Update it when the app is live (the V1
+  copy says it is coming to the stores).
 
 ### Housekeeping found by the audit
 

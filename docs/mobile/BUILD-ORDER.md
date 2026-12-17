@@ -73,8 +73,11 @@ The store app must talk to a real server, not your PC.
       EAS **file** environment variable named `GOOGLE_SERVICES_JSON` (the app config reads
       it), and its FCM V1 service-account key with `npx eas-cli credentials`.
 - [ ] **Dev:** set `PUSH_ENDPOINT` on the API and worker (launch checklist, section 2).
-- [ ] **Dev:** serve `/.well-known/apple-app-site-association` and `/.well-known/assetlinks.json`
-      from `nelavista.com` (needs the Team ID and the Play signing SHA-256), so links open the app.
+- [ ] **Dev, at the V2 website switch (not before):** serve
+      `/.well-known/apple-app-site-association` and `/.well-known/assetlinks.json` from the V2
+      website (needs the Team ID and the Play signing SHA-256), so nelavista.com links open the
+      app. Not from V1: the app would capture V1's own sign-in and email links. Until then
+      links open in the browser, which is fine for launch.
 
 ## Step 6. Store builds and listing
 

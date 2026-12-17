@@ -1,0 +1,21 @@
+{% extends 'app_pages/_layout.html' %}
+{% block title %}Contact{% endblock %}
+{% block content %}
+    <header>
+      <h1 class="bg">Tell us what is not working</h1>
+      <p>For account, verification, work or payout questions, email the support inbox. Include the email on your account and the reference from the screen you were on.</p>
+      <p><strong>Email:</strong> <a href="mailto:support@nelavista.com">support@nelavista.com</a></p>
+    </header>
+
+    <section>
+      <h2>Before you write</h2>
+      <ul>
+        <li><strong>Account:</strong> the email you signed up with.</li>
+        <li><strong>Verification:</strong> the skill or assessment name and the date.</li>
+        <li><strong>Work:</strong> the opportunity or assignment reference.</li>
+        <li><strong>Money:</strong> the payout or line-item reference, never a full card number.</li>
+      </ul>
+      <p>Do not send your password, a one-time code or full bank details. We will never ask for them by email.</p>
+      <p><a href="{{ url_for('pages.app_faq') }}">Read the FAQ first</a></p>
+    </section>
+{% endblock %}

@@ -449,3 +449,104 @@ def test_a_finished_job_stays_done(api) -> None:
     job.status = DONE
     db.commit()
     assert enqueue_scheduled(db, today=day) == 0
+
+
+class _ExpoResponse:
+    def __init__(self, data) -> None:
+        self._data = data
+
+    def raise_for_status(self) -> None:
+        return None
+
+    def json(self) -> dict:
+        return {"data": self._data}
+
+
+def test_expo_push_batches_phones_and_revokes_an_uninstalled_one(monkeypatch) -> None:
+    import httpx
+
+    from app.core.config import get_settings
+    from app.worker import tasks
+
+    settings = get_settings()
+    monkeypatch.setattr(settings, "PUSH_ENDPOINT", "https://exp.host/--/api/v2/push/send")
+    monkeypatch.setattr(settings, "EXPO_ACCESS_TOKEN", "expo-test-token")
+    # 101 phones: two requests, because Expo takes at most 100 messages each.
+    devices = [(i, f"ExponentPushToken[{i}]") for i in range(1, 102)]
+    monkeypatch.setattr(tasks, "_native_devices", lambda user_id: devices)
+
+    calls: list[dict] = []
+
+    def fake_post(url, json, headers, timeout):
+        calls.append({"url": url, "json": json, "headers": headers})
+        tickets = [{"status": "ok", "id": f"t-{m['to']}"} for m in json]
+        if len(calls) == 1:
+            tickets[1] = {"status": "error", "details": {"error": "DeviceNotRegistered"}}
+        return _ExpoResponse(tickets)
+
+    monkeypatch.setattr(httpx, "post", fake_post)
+    revoked: list[tuple[int, str]] = []
+    monkeypatch.setattr(
+        tasks, "_revoke_push_device", lambda device_id, reason: revoked.append((device_id, reason))
+    )
+    scheduled: list[dict] = []
+    monkeypatch.setattr(tasks, "_schedule_receipt_check", lambda tickets: scheduled.append(tickets))
+
+    tasks._send_expo_push({"user_id": 7, "title": "New work", "body": "A task needs you"}, settings)
+
+    assert [len(call["json"]) for call in calls] == [100, 1]
+    assert calls[0]["json"][0] == {
+        "to": "ExponentPushToken[1]",
+        "title": "New work",
+        "body": "A task needs you",
+        "data": {},
+        "sound": "default",
+    }
+    assert calls[0]["headers"]["Authorization"] == "Bearer expo-test-token"
+    # The uninstalled phone is revoked now; every other ticket is checked later.
+    assert revoked == [(2, "expo_device_not_registered")]
+    assert len(scheduled) == 1 and len(scheduled[0]) == 100
+    assert 2 not in scheduled[0].values()
+
+
+def test_expo_receipts_revoke_devices_that_are_gone(monkeypatch) -> None:
+    import httpx
+
+    from app.core.config import get_settings
+    from app.worker import tasks
+
+    settings = get_settings()
+    monkeypatch.setattr(settings, "PUSH_ENDPOINT", "https://exp.host/--/api/v2/push/send")
+    seen: list[str] = []
+
+    def fake_post(url, json, headers, timeout):
+        seen.append(url)
+        return _ExpoResponse(
+            {
+                "t-1": {"status": "ok"},
+                "t-2": {"status": "error", "details": {"error": "DeviceNotRegistered"}},
+            }
+        )
+
+    monkeypatch.setattr(httpx, "post", fake_post)
+    revoked: list[tuple[int, str]] = []
+    monkeypatch.setattr(
+        tasks, "_revoke_push_device", lambda device_id, reason: revoked.append((device_id, reason))
+    )
+
+    tasks.check_push_receipts({"tickets": {"t-1": 11, "t-2": 12}})
+
+    assert seen == ["https://exp.host/--/api/v2/push/getReceipts"]
+    assert revoked == [(12, "expo_device_not_registered")]
+
+
+def test_expo_push_is_skipped_without_an_endpoint(monkeypatch) -> None:
+    from app.core.config import get_settings
+    from app.worker import tasks
+
+    settings = get_settings()
+    monkeypatch.setattr(settings, "PUSH_ENDPOINT", "")
+    monkeypatch.setattr(
+        tasks, "_native_devices", lambda user_id: pytest.fail("must not look up devices")
+    )
+    tasks._send_expo_push({"user_id": 7, "title": "x", "body": "y"}, settings)

@@ -22,9 +22,18 @@ const projectId = process.env.EAS_PROJECT_ID || '871acde1-476f-402b-91f8-0ebace4
 // against the dev web host (the same one `webBaseUrl` points at).
 const linkHost = isProd ? 'nelavista.com' : 'dev.nelavista.com';
 
-const apiBaseUrl =
-  process.env.API_BASE_URL ||
-  (isProd ? 'https://api.nelavista.com' : 'https://api-dev.nelavista.com');
+// There is one V2 server (no DEV API), so every store and tester build talks to
+// it. A phone on the same Wi-Fi as a PC overrides this with the PC's address.
+const apiBaseUrl = process.env.API_BASE_URL || 'https://api.nelavista.com';
+
+// Legal, FAQ and support pages the app opens. nelavista.com serves them (V1
+// until the V2 website replaces it), so tester builds use it too.
+const webBaseUrl = process.env.WEB_BASE_URL || 'https://nelavista.com';
+
+// Firebase config for Android push (FCM). Upload google-services.json as an EAS
+// file environment variable named GOOGLE_SERVICES_JSON; EAS sets this to its
+// path during the build. Without it the build still works, without push.
+const googleServicesFile = process.env.GOOGLE_SERVICES_JSON;
 
 module.exports = {
   expo: {
@@ -57,6 +66,7 @@ module.exports = {
     },
     android: {
       package: `com.nelavista.app${suffix}`,
+      ...(googleServicesFile ? { googleServicesFile } : {}),
       // Android App Links
       intentFilters: [
         {
@@ -78,7 +88,7 @@ module.exports = {
     extra: {
       appVariant: VARIANT,
       apiBaseUrl,
-      webBaseUrl: isProd ? 'https://nelavista.com' : 'https://dev.nelavista.com',
+      webBaseUrl,
       apiVersion: 'v1',
       eas: { projectId },
     },

@@ -515,7 +515,10 @@ Manual and account steps are not here: see `docs/mobile/BUILD-ORDER.md` and
 
 ### Coding that blocks the mobile store launch
 
-- [ ] **M1 — App links to pages V1 does not have.** The app opens
+- [~] **M1 — App links to pages V1 does not have.** *2026-12-17:* V1 PR adds
+  `/legal/privacy`, `/legal/terms`, `/legal/contributor-terms`, `/faq` and `/contact`
+  with the V2 texts and version the app records (`2026-10-01`); V1's own policy pages
+  are unchanged. Keep both copies in step until the switch. Original finding: The app opens
   `nelavista.com/legal/privacy`, `/legal/terms`, `/legal/contributor-terms`, `/faq`
   and `/contact` (`apps/mobile/src/screens/Me.tsx`, `Auth.tsx`; host from
   `app.config.js` `extra.webBaseUrl`). At launch that host is V1, which serves only
@@ -523,22 +526,36 @@ Manual and account steps are not here: see `docs/mobile/BUILD-ORDER.md` and
   (`app/routes/static_pages_routes.py` on `main`). The store listing uses the same
   URLs. Fix on V1 `main`: redirect `/legal/privacy` and `/legal/terms` to the V1
   pages and add simple pages for the rest. Size S.
-- [ ] **M2 — App-link files.** Neither branch serves
+- [ ] **M2 — App-link files: moved to the website switch (decided 2026-12-17).** Do
+  **not** serve them from V1: the app and V1 share path names (`/auth`, `/onboarding`,
+  `/opportunities`, `/settings`, `/skills`, `/talent`, `/notifications`), so phones
+  with the app would open V1's own sign-in and email links in the app. Without the
+  files, links open in the browser; push taps and in-app links still work, and the
+  stores do not require them. Serve them from the V2 website at the switch. Original
+  finding: Neither branch serves
   `/.well-known/apple-app-site-association` or `/.well-known/assetlinks.json`; at
   launch they must come from V1 (`main`). Needs the Apple Team ID and the Play
   signing SHA-256; read them from settings. Size S.
-- [ ] **M3 — Android push config.** `app.config.js` has no
+- [x] **M3 — Android push config.** *Done 2026-12-17:* `app.config.js` reads
+  `GOOGLE_SERVICES_JSON` (an EAS file variable); steps in `docs/mobile/BUILD-ORDER.md`.
+  Original finding: `app.config.js` has no
   `android.googleServicesFile`, so a Play build gets no push token. Size S.
-- [ ] **M4 — Push sending.** `apps/api/app/worker/tasks.py` posts one plain request per
+- [x] **M4 — Push sending.** *Done 2026-12-17:* Expo push API in batches of 100,
+  optional `EXPO_ACCESS_TOKEN`, phones only, `DeviceNotRegistered` revoked from
+  tickets and from a `check_push_receipts` job 15 minutes later; 3 tests.
+  Original finding: `apps/api/app/worker/tasks.py` posts one plain request per
   device only when `PUSH_ENDPOINT` is set (empty by default); no Expo access token,
   no ticket or receipt handling, so dead tokens are never removed. Use the Expo push
   API with batching and receipts, and add the settings to the launch checklist.
   Size S–M.
-- [ ] **M5 — Tester builds point at a host that will not exist.** `apps/mobile/eas.json`
+- [x] **M5 — Tester builds point at a host that will not exist.** *Done 2026-12-17:*
+  every build uses `https://api.nelavista.com` (one V2 server) and opens legal pages
+  on `nelavista.com`; the `api` DNS record is now an app-launch step. Original finding: `apps/mobile/eas.json`
   development and preview profiles use `https://api-dev.nelavista.com`; the launch
   checklist creates no `api-dev`. Point them at the V2 Render API URL. Size S.
-- [ ] **M6 — Ask for push permission at a sensible moment** instead of on first open
-  (`apps/mobile/App.tsx`). Optional; denial is already handled. Size S.
+- [x] **M6 — Push permission timing.** *No change needed (checked 2026-12-17):* the
+  prompt runs only in the signed-in shell, after sign-in, the consent gate and
+  onboarding (`apps/mobile/App.tsx`), not on first open.
 
 ### Coding owed before the V2 website replaces V1
 
@@ -555,6 +572,9 @@ Manual and account steps are not here: see `docs/mobile/BUILD-ORDER.md` and
 - [ ] **M9 — Still open from earlier audits:** career-track progress (product decision
   first), newsletter controls in web Settings, web offline submit queue,
   visual-regression tests, Maestro device smoke run (`docs/v2-ui/AUDIT.md` §4, §8).
+- [ ] **M10 — V2 web FAQ** (`apps/web/src/routes/Faq.tsx`) still says the mobile app is
+  "a later release, not part of this launch". Update it when the app is live (the V1
+  copy says it is coming to the stores).
 
 ### Housekeeping found by the audit
 

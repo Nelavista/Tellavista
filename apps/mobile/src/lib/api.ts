@@ -11,7 +11,7 @@ import * as SecureStore from 'expo-secure-store';
 import { Platform } from 'react-native';
 
 const extra = (Constants.expoConfig?.extra ?? {}) as Record<string, string>;
-const BASE_URL = extra.apiBaseUrl ?? 'https://api-dev.nelavista.com';
+const BASE_URL = extra.apiBaseUrl ?? 'https://api.nelavista.com';
 const API_VERSION = extra.apiVersion ?? 'v1';
 const REFRESH_KEY = 'nelavista.refresh';
 const PLATFORM = Platform.OS === 'ios' ? 'ios' : Platform.OS === 'android' ? 'android' : 'web';

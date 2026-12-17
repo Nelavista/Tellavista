@@ -79,6 +79,9 @@ class Settings(BaseSettings):
     OPENROUTER_MODEL: str = "openai/gpt-4o-mini"
     # Expo push endpoint (https://exp.host/--/api/v2/push/send). Unset = in-app only.
     PUSH_ENDPOINT: str = ""
+    # Expo access token, needed only when "enhanced push security" is on for the
+    # Expo project. Unset = no Authorization header.
+    EXPO_ACCESS_TOKEN: str = ""
     # Web Push (browser). The public key is handed to the browser by
     # /platform/config; the private key signs the delivery. Both unset = web push
     # is offered nowhere, which is honest rather than a button that cannot work.

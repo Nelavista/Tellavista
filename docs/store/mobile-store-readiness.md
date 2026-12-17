@@ -258,7 +258,12 @@ review cycle.
 - [ ] Age rating 16+ (guardian consent below 18), no child category; API limits match the listing
 - [ ] No real student data in any screenshot or review note
 - [x] EAS project id set in `app.config.js` (`871acde1-…`)
-- [ ] Universal/App Links verify: `apple-app-site-association` and `assetlinks.json`
-      served from `https://nelavista.com/.well-known/` (and the dev host for dev builds)
+- [ ] Privacy, terms, contributor terms, FAQ and contact open from the app on
+      `nelavista.com` (`/legal/privacy`, `/legal/terms`, `/legal/contributor-terms`,
+      `/faq`, `/contact`; served by V1 until the website switch)
+- [ ] *At the V2 website switch, not before launch:* Universal/App Links verify:
+      `apple-app-site-association` and `assetlinks.json` served from
+      `https://nelavista.com/.well-known/` by the V2 website. Until then links open in the
+      browser (see `docs/build/REMAINING_WORK.md` M2).
 - [ ] Re-consent gate tested: raise `terms_version` on staging, sign in, accept, continue
 - [ ] `pnpm check:mobile-drift` passes on the release commit

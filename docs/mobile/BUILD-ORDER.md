@@ -48,6 +48,8 @@ The store app must talk to a real server, not your PC.
 - [ ] **Client:** choose where V2's database lives and confirm the current one still exists (see "Database" below).
 - [ ] **You + Dev:** deploy the V2 API, worker and web from `develop`
       following `docs/runbooks/v2-launch-checklist.md`.
+- [ ] **You:** create the `api.nelavista.com` DNS record pointing at the Render API. Every
+      app build (tester and store) talks to it; there is no separate test server.
 - [ ] **Dev:** run the four new migrations on the real Postgres (they only add tables
       and columns; nothing existing changes) and check `/v1/health`.
 - [ ] **You:** after deploying, send one test request on `/hire/request` and reply to
@@ -66,10 +68,16 @@ The store app must talk to a real server, not your PC.
       the Android keystore. Nothing goes in the repo.
 - [ ] **You:** App Store Connect API key and a Play service-account JSON, saved as EAS secrets
       (for automatic upload).
-- [ ] **You:** Apple push key (APNs) uploaded with `npx eas-cli credentials`; a Firebase project for
-      Android push, its `google-services.json` saved as an EAS file secret.
-- [ ] **Dev:** serve `/.well-known/apple-app-site-association` and `/.well-known/assetlinks.json`
-      from `nelavista.com` (needs the Team ID and the Play signing SHA-256), so links open the app.
+- [ ] **You:** Apple push key (APNs) uploaded with `npx eas-cli credentials`.
+- [ ] **You:** a Firebase project for Android push. Upload its `google-services.json` as an
+      EAS **file** environment variable named `GOOGLE_SERVICES_JSON` (the app config reads
+      it), and its FCM V1 service-account key with `npx eas-cli credentials`.
+- [ ] **Dev:** set `PUSH_ENDPOINT` on the API and worker (launch checklist, section 2).
+- [ ] **Dev, at the V2 website switch (not before):** serve
+      `/.well-known/apple-app-site-association` and `/.well-known/assetlinks.json` from the V2
+      website (needs the Team ID and the Play signing SHA-256), so nelavista.com links open the
+      app. Not from V1: the app would capture V1's own sign-in and email links. Until then
+      links open in the browser, which is fine for launch.
 
 ## Step 6. Store builds and listing
 

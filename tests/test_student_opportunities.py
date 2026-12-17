@@ -30,6 +30,10 @@ def _opp(**kw):
 
 
 def _add(app, **kw):
+    # Rows saved here are read by the routes, which compare against the real date,
+    # not TODAY. A default deadline of TODAY + 30 expired on 2026-12-16 and hid
+    # every default listing, so stored rows default to 30 days from the real date.
+    kw.setdefault('deadline', date.today() + timedelta(days=30))
     with app.app_context():
         o = _opp(**kw)
         db.session.add(o)

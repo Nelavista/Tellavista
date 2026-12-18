@@ -68,7 +68,7 @@ function SignIn({ onSignedIn, setMode }: { onSignedIn: () => void; setMode: (mod
 
   if (challenge) {
     return (
-      <Screen eyebrow="Two-factor" title="Enter your code">
+      <Screen title="Enter your code">
         <Muted>Your account has two-factor authentication. Enter the code from your authenticator app.</Muted>
         <Field
           autoComplete="one-time-code"
@@ -90,7 +90,7 @@ function SignIn({ onSignedIn, setMode }: { onSignedIn: () => void; setMode: (mod
   }
 
   return (
-    <Screen eyebrow="Nelavista" title="Welcome back">
+    <Screen title="Welcome back to Nelavista">
       <Headline soft="on this device." strong="Your learning, proof and earnings," />
       <Field
         autoCapitalize="none"
@@ -156,7 +156,7 @@ function SignUp({ onSignedIn, setMode }: { onSignedIn: () => void; setMode: (mod
   }
 
   return (
-    <Screen eyebrow="Nelavista" onBack={() => setMode('signin')} title="Create your account">
+    <Screen onBack={() => setMode('signin')} title="Create your account">
       <Muted>One account for your courses, skills, evidence, work and earnings.</Muted>
       <Field autoComplete="name" label="Name" onChangeText={setName} textContentType="name" value={name} />
       <Field
@@ -223,7 +223,7 @@ function Forgot({ setMode }: { setMode: (mode: Mode) => void }): JSX.Element {
   }
 
   return (
-    <Screen eyebrow="Account" onBack={() => setMode('signin')} title="Reset your password">
+    <Screen onBack={() => setMode('signin')} title="Reset your password">
       <Muted>Enter your email. If it has an account, we send a link that opens this app to set a new password.</Muted>
       <Field
         autoCapitalize="none"
@@ -275,7 +275,7 @@ function ResetFromLink({ token, onDone }: { token: string; onDone: () => void })
 
   if (done) {
     return (
-      <Screen eyebrow="Account" title="Password updated">
+      <Screen title="Password updated">
         <Note message={done} />
         <Muted>Other devices were signed out. Sign in with your new password.</Muted>
         <Button label="Go to sign in" onPress={onDone} />
@@ -284,7 +284,7 @@ function ResetFromLink({ token, onDone }: { token: string; onDone: () => void })
   }
 
   return (
-    <Screen eyebrow="Account" onBack={onDone} title="Choose a new password">
+    <Screen onBack={onDone} title="Choose a new password">
       <Field
         autoComplete="new-password"
         hint={`At least ${MIN_PASSWORD} characters.`}
@@ -336,7 +336,7 @@ function VerifyFromLink({ token, onDone }: { token: string; onDone: () => void }
   }, [token]);
 
   return (
-    <Screen eyebrow="Account" title="Confirm your email">
+    <Screen title="Confirm your email">
       {state.status === 'working' ? <Muted>Confirming…</Muted> : null}
       {state.status === 'done' ? <Note message={state.message ?? null} /> : null}
       {state.status === 'error' ? <ErrorText message={state.message ?? null} /> : null}

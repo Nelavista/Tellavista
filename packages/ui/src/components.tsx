@@ -339,19 +339,16 @@ export function Panel({
 }
 
 export function PageHeader({
-  eyebrow,
   title,
   description,
   actions,
 }: {
-  eyebrow?: React.ReactNode;
   title: React.ReactNode;
   description?: React.ReactNode;
   actions?: React.ReactNode;
 }): JSX.Element {
   return (
     <header className="nv-stack nv-stack--tight">
-      {eyebrow ? <span className="nv-eyebrow">{eyebrow}</span> : null}
       <div className="nv-row nv-row--between">
         <h1 className="nv-h1">{title}</h1>
         {actions ? <div className="nv-row">{actions}</div> : null}

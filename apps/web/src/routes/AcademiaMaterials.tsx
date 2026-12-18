@@ -63,7 +63,7 @@ export function Materials(): JSX.Element {
   if (list.resource.status === 'off') {
     return (
       <div className="nv-stack">
-        <PageHeader eyebrow="Academia" title="Study materials" />
+        <PageHeader title="Study materials" />
         <Banner tone="info">
           <p>Materials are not switched on for this environment yet.</p>
         </Banner>
@@ -77,7 +77,7 @@ export function Materials(): JSX.Element {
   if (list.resource.status !== 'ready') {
     return (
       <div className="nv-stack">
-        <PageHeader eyebrow="Academia" title="Study materials" />
+        <PageHeader title="Study materials" />
         <ErrorState
           body={list.resource.message}
           action={
@@ -95,7 +95,6 @@ export function Materials(): JSX.Element {
   return (
     <div className="nv-stack">
       <PageHeader
-        eyebrow="Academia"
         title="Study materials"
         description="Notes, textbooks and past questions for the courses you are enrolled in. Nothing outside them is searchable."
         actions={
@@ -162,7 +161,7 @@ export function Materials(): JSX.Element {
                         {row.title}
                       </Link>
                       <span className="nv-meta">
-                        {row.course?.code ?? 'Course'} · relevance {row.score}
+                        {row.course?.code ?? 'Course'}, relevance {row.score}
                       </span>
                     </div>
                     <p className="nv-muted">{row.snippet}</p>
@@ -257,7 +256,7 @@ export function MaterialReader(): JSX.Element {
   if (resource.status !== 'ready') {
     return (
       <div className="nv-stack">
-        <PageHeader eyebrow="Academia" title="Material" />
+        <PageHeader title="Material" />
         <Banner tone="warning">
           <p>This material is not available to you: it may belong to a course you are not enrolled in.</p>
         </Banner>
@@ -279,9 +278,12 @@ export function MaterialReader(): JSX.Element {
   return (
     <div className="nv-stack">
       <PageHeader
-        eyebrow={material.course?.code ?? 'Material'}
         title={material.title}
-        description={material.course?.title ?? undefined}
+        description={
+          material.course
+            ? [material.course.code, material.course.title].filter(Boolean).join(', ')
+            : undefined
+        }
         actions={
           <>
             {material.file_url ? (
@@ -316,8 +318,9 @@ export function MaterialReader(): JSX.Element {
         </Panel>
       )}
 
-      <p className="nv-muted">
-        <Link to="/academia/materials">All materials</Link> · <Link to="/academia">Dashboard</Link>
+      <p className="nv-row nv-muted">
+        <Link to="/academia/materials">All materials</Link>
+        <Link to="/academia">Dashboard</Link>
       </p>
     </div>
   );

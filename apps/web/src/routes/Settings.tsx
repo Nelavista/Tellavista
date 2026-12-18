@@ -309,7 +309,7 @@ export function Settings(): JSX.Element {
 
   return (
     <div className="nv-stack nv-stack--loose">
-      <PageHeader eyebrow="Account" title={heading.title} description={heading.description} />
+      <PageHeader title={heading.title} description={heading.description} />
       <nav className="nv-settings-nav" aria-label="Settings sections">
         {NAV.map((item) => (
           <NavLink key={item.to} to={item.to} end={item.to === '/settings'}>
@@ -463,7 +463,7 @@ function ProfileSection(props: {
         title="Profile"
         actions={
           <span className="nv-meta">
-            {props.meEmail} {props.meVerified ? '· confirmed' : '· not confirmed'}
+            {props.meEmail}, {props.meVerified ? 'confirmed' : 'not confirmed'}
           </span>
         }
       >
@@ -529,7 +529,7 @@ function ProfileSection(props: {
               {props.rows.map((row) => (
                 <li className="nv-row nv-row--between" key={row.language}>
                   <span>
-                    {row.language} <span className="nv-muted">· {row.level}</span>
+                    {row.language} <span className="nv-muted">({row.level})</span>
                   </span>
                   <Button
                     type="button"
@@ -1167,7 +1167,7 @@ function PushDevicesPanel({
               <div className="nv-stack nv-stack--tight">
                 <strong>{device.platform}</strong>
                 <span className="nv-meta">
-                  Ending {device.token.slice(-6)} ·{' '}
+                  Ending {device.token.slice(-6)},{' '}
                   {device.last_seen_at ? `last seen ${formatDateTime(device.last_seen_at)}` : 'never seen'}
                 </span>
               </div>

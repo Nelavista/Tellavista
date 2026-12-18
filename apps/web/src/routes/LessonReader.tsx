@@ -135,7 +135,7 @@ export function LessonReader(): JSX.Element {
   if (resource.status !== 'ready') {
     return (
       <div className="nv-stack">
-        <PageHeader eyebrow="Skills" title="Lesson" />
+        <PageHeader title="Lesson" />
         {resource.status === 'off' ? (
           <Banner tone="info">
             <p>The skills journey is not switched on for this environment yet.</p>
@@ -168,7 +168,6 @@ export function LessonReader(): JSX.Element {
       </p>
 
       <PageHeader
-        eyebrow="Lesson"
         title={lesson?.title ?? 'Lesson'}
         description={lesson?.estimated_minutes ? `About ${lesson.estimated_minutes} minutes` : undefined}
         actions={

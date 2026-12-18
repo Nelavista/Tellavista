@@ -334,7 +334,7 @@ export function Onboarding(): JSX.Element {
   if (initialLoading) {
     return (
       <div className="nv-onboarding-page nv-stack" aria-busy="true" aria-label="Loading setup">
-        <PageHeader eyebrow="Setup" title="Set up your workspace" />
+        <PageHeader title="Set up your workspace" />
         <div className="nv-onboarding">
           <div className="nv-onboarding-page nv-stack">
             <Panel title="You and your path">
@@ -358,7 +358,7 @@ export function Onboarding(): JSX.Element {
   if (loadError && !state) {
     return (
       <div className="nv-onboarding-page nv-stack">
-        <PageHeader eyebrow="Setup" title="Set up your workspace" />
+        <PageHeader title="Set up your workspace" />
         <ErrorState
           body={loadError}
           action={
@@ -374,21 +374,20 @@ export function Onboarding(): JSX.Element {
   return (
     <div className="nv-stack">
       <PageHeader
-        eyebrow="Setup"
         title="Set up your workspace"
         description="Pick the space you want first. You can switch from Home at any time without losing work."
       />
 
       <ol className="nv-onboarding-progress" aria-label="Onboarding progress">
         <li data-state={progressState(step, 'profile', path)}>
-          <span className="nv-onboarding-progress__index">01</span>
+          <span className="nv-onboarding-progress__index">Step 1 of 2</span>
           <span>
             <strong>You and your path</strong>
             <span>Your name and the space you want first.</span>
           </span>
         </li>
         <li data-state={progressState(step, 'studies', path)}>
-          <span className="nv-onboarding-progress__index">02</span>
+          <span className="nv-onboarding-progress__index">Step 2 of 2</span>
           <span>
             <strong>{studiesTitle}</strong>
             <span>

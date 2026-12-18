@@ -37,7 +37,6 @@ import {
   Divider,
   Empty,
   ErrorText,
-  Eyebrow,
   Field,
   H2,
   ListRow,
@@ -97,7 +96,7 @@ export function AcademiaHome({ navigate }: { navigate: (route: Route) => void })
   const courses = questions?.what_am_i_studying.courses ?? [];
 
   return (
-    <Screen eyebrow="Learn" title="Academia" onRefresh={dashboard.reload}>
+    <Screen title="Academia" onRefresh={dashboard.reload}>
       {dashboard.remote.status === 'loading' ? <Loading /> : null}
       {dashboard.remote.status === 'error' ? (
         <Empty
@@ -109,7 +108,6 @@ export function AcademiaHome({ navigate }: { navigate: (route: Route) => void })
 
       {questions && action ? (
         <Card tone="inverted">
-          <Eyebrow>One thing to do next</Eyebrow>
           <H2>{action.label}</H2>
           <Muted>{action.reason}</Muted>
           <Button
@@ -122,7 +120,7 @@ export function AcademiaHome({ navigate }: { navigate: (route: Route) => void })
 
       {questions ? (
         <>
-          <Section title={`What am I studying? · ${data?.enrolment_count ?? courses.length}`}>
+          <Section title={`What am I studying? (${data?.enrolment_count ?? courses.length})`}>
             <Body>{questions.what_am_i_studying.answer}</Body>
             {courses.length === 0 ? (
               <Empty
@@ -138,7 +136,7 @@ export function AcademiaHome({ navigate }: { navigate: (route: Route) => void })
                     key={course.enrolment_id}
                     title={course.code}
                     subtitle={course.title}
-                    meta={`${course.department} · ${materials} material${materials === 1 ? '' : 's'}`}
+                    meta={`${course.department}, ${materials} material${materials === 1 ? '' : 's'}`}
                     onPress={() => navigate({ name: 'course', code: course.code })}
                   />
                 );
@@ -160,7 +158,7 @@ export function AcademiaHome({ navigate }: { navigate: (route: Route) => void })
                       <Body>{item.title}</Body>
                       <Muted>
                         {item.kind === 'lesson_completed' ? 'completed' : 'in progress'}
-                        {when ? ` · ${when}` : ''}
+                        {when ? `, ${when}` : ''}
                       </Muted>
                     </React.Fragment>
                   );
@@ -278,7 +276,7 @@ export function MaterialsScreen({ navigate }: { navigate: (route: Route) => void
                     <Card>
                       <H2>{row.title}</H2>
                       <Muted>
-                        {row.course?.code ?? 'Course'} · relevance {row.score}
+                        {row.course?.code ?? 'Course'}, relevance {row.score}
                       </Muted>
                       <Body>{row.snippet}</Body>
                     </Card>
@@ -297,7 +295,7 @@ export function MaterialsScreen({ navigate }: { navigate: (route: Route) => void
                   <H2>{material.title}</H2>
                   <Badge label={material.course?.code ?? 'course'} />
                   <Muted>
-                    {material.course?.title ?? 'Course'} · {material.source ?? 'source not stated'}
+                    {material.course?.title ?? 'Course'}, {material.source ? `from ${material.source}` : 'source not stated'}
                   </Muted>
                 </Card>
               </Pressable>
@@ -333,7 +331,8 @@ export function MaterialScreen({
           <Card>
             <H2>{material.remote.data.title}</H2>
             <Muted>
-              {material.remote.data.course?.code ?? 'Course'} · {material.remote.data.course?.title ?? ''}
+              {material.remote.data.course?.code ?? 'Course'}
+              {material.remote.data.course?.title ? `: ${material.remote.data.course.title}` : ''}
             </Muted>
           </Card>
           {material.remote.data.chunks.length === 0 ? (
@@ -457,7 +456,7 @@ export function AskScreen({ navigate }: { navigate: (route: Route) => void }): J
           {sessions.remote.data.sessions.map((row) => (
             <Button
               key={row.id}
-              label={`${row.title ?? `Conversation #${row.id}`}${row.course ? ` · ${row.course.code}` : ''}`}
+              label={`${row.title ?? `Conversation #${row.id}`}${row.course ? ` (${row.course.code})` : ''}`}
               onPress={() => void openSession(row.id)}
               tone="ghost"
             />
@@ -479,7 +478,7 @@ export function AskScreen({ navigate }: { navigate: (route: Route) => void }): J
                 onPress={() => navigate({ name: 'material', id: citation.material_id })}
               >
                 <Muted>
-                  source: {citation.material_title} · {citation.course_code}
+                  Source: {citation.material_title}, {citation.course_code}
                 </Muted>
               </Pressable>
             ))}
@@ -602,7 +601,7 @@ export function CbtScreen({ navigate }: { navigate: (route: Route) => void }): J
       {quiz && current ? (
         <Card>
           <Muted>
-            Question {index + 1} of {quiz.count} · {quiz.course.code ?? 'course'}
+            {quiz.course.code ?? 'Course'}, question {index + 1} of {quiz.count}
           </Muted>
           <H2>{current.prompt}</H2>
           {answered ? (
@@ -649,7 +648,7 @@ export function CbtScreen({ navigate }: { navigate: (route: Route) => void }): J
             <Card key={`${topic.topic_id ?? 'general'}-${topic.topic}`}>
               <H2>{topic.topic}</H2>
               <Muted>
-                {topic.attempts} attempt(s) · {topic.accuracy}% accurate
+                {topic.attempts} attempt(s), {topic.accuracy}% accurate
               </Muted>
               <Badge
                 label={topic.strength ? 'strength' : topic.weakness ? 'work on this' : 'in progress'}
@@ -662,7 +661,7 @@ export function CbtScreen({ navigate }: { navigate: (route: Route) => void }): J
               <H2>What to practise next</H2>
               {results.recommendations.map((row) => (
                 <Muted key={`${row.topic_id ?? 'general'}-${row.topic}`}>
-                  {row.topic} · {row.accuracy}% · {row.action === 'practise' ? 'practise more' : row.action}
+                  {row.topic}: {row.accuracy}% correct, {row.action === 'practise' ? 'practise more' : row.action}
                 </Muted>
               ))}
             </>

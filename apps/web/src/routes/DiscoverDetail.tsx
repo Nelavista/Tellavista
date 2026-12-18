@@ -65,7 +65,7 @@ export function DiscoverDetail(): JSX.Element {
   if (resource.status === 'off') {
     return (
       <div className="nv-stack">
-        <PageHeader eyebrow="Discover" title="Opportunity" />
+        <PageHeader title="Opportunity" />
         <Banner tone="info">
           <p>Discover is not switched on for this environment yet.</p>
         </Banner>
@@ -75,7 +75,7 @@ export function DiscoverDetail(): JSX.Element {
   if (resource.status !== 'ready') {
     return (
       <div className="nv-stack">
-        <PageHeader eyebrow="Discover" title="Opportunity" />
+        <PageHeader title="Opportunity" />
         <ErrorState
           body={resource.message}
           action={
@@ -157,7 +157,6 @@ export function DiscoverDetail(): JSX.Element {
         <Link to="/opportunities/discover">Discover</Link> / {labelFor(opp.category)}
       </p>
       <PageHeader
-        eyebrow={opp.organization}
         title={opp.title}
         description={opp.summary ?? undefined}
         actions={
@@ -176,6 +175,9 @@ export function DiscoverDetail(): JSX.Element {
 
       <Panel>
         <ul className="nv-list">
+          <li>
+            <strong>Organiser:</strong> {opp.organization}
+          </li>
           <li>
             <strong>Deadline:</strong>{' '}
             {opp.deadline
@@ -210,7 +212,7 @@ export function DiscoverDetail(): JSX.Element {
             </a>
           ) : null}
           <Button disabled={busy} size="sm" type="button" variant="secondary" onClick={() => void toggleSave()}>
-            {isSaved ? 'Saved — remove' : 'Save'}
+            {isSaved ? 'Remove from saved' : 'Save'}
           </Button>
           {isApplied ? (
             <Badge tone="success">You noted that you applied</Badge>
@@ -243,13 +245,12 @@ export function DiscoverDetail(): JSX.Element {
       {opp.is_partner && opp.partner_note ? <TextBlock title="Partnership" body={opp.partner_note} /> : null}
 
       {website || source ? (
-        <p className="nv-meta">
+        <p className="nv-row nv-meta">
           {website ? (
             <a href={website} rel="noopener noreferrer" target="_blank">
               Official website
             </a>
           ) : null}
-          {website && source ? ' · ' : ''}
           {source ? (
             <a href={source} rel="noopener noreferrer" target="_blank">
               Where we verified it

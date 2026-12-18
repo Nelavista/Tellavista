@@ -16,7 +16,6 @@ export function MobileAppSoonBand(): JSX.Element {
     <section aria-labelledby="mobile-app-title" className="nv-container nv-chapter" id="mobile-app">
       <div className="nv-app-soon">
         <div className="nv-stack nv-stack--tight">
-          <span className="nv-eyebrow">Mobile app</span>
           <h2 id="mobile-app-title">
             Nelavista is coming to your phone. <span className="nv-app-soon__soft">iPhone and Android.</span>
           </h2>

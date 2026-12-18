@@ -130,9 +130,9 @@ function CourseBody({ course }: { course: CourseDetailOut }): JSX.Element {
 
       <Card>
         <H2>{course.title}</H2>
-        <Muted>
-          {course.code} · {course.level} · {course.university}
-        </Muted>
+        <Muted>Course code: {course.code}</Muted>
+        <Muted>Level: {course.level}</Muted>
+        <Muted>University: {course.university}</Muted>
         <Row>
           <Badge label={course.status} tone={course.status === 'active' ? 'ok' : 'muted'} />
           <Badge label={course.session_name ?? `Session ${course.session_id}`} tone="muted" />
@@ -150,7 +150,7 @@ function CourseBody({ course }: { course: CourseDetailOut }): JSX.Element {
         <Button label="CBT history" onPress={() => nav.navigate({ name: 'cbt-history' })} tone="ghost" />
       </Row>
 
-      <Section title={`Topics · ${course.topics.length}`}>
+      <Section title={`Topics (${course.topics.length})`}>
         {course.topics.length === 0 ? (
           <Empty
             title="No topics attached yet"
@@ -162,7 +162,7 @@ function CourseBody({ course }: { course: CourseDetailOut }): JSX.Element {
               key={topic.id}
               title={topic.title}
               subtitle={topic.summary ?? null}
-              meta={`${topic.question_count} questions · ${
+              meta={`${topic.question_count} questions, ${
                 topic.accuracy === null || topic.accuracy === undefined ? 'not attempted' : `${topic.accuracy}% correct`
               }`}
               badge={<TopicStateBadge topic={topic} />}
@@ -172,7 +172,7 @@ function CourseBody({ course }: { course: CourseDetailOut }): JSX.Element {
         )}
       </Section>
 
-      <Section title={`Materials · ${course.materials.length}`}>
+      <Section title={`Materials (${course.materials.length})`}>
         {course.materials.length === 0 ? (
           <Empty
             title="No material for this course yet"
@@ -231,7 +231,7 @@ function TopicBody({ topic }: { topic: TopicDetailOut }): JSX.Element {
 
       <Card>
         <Muted>
-          {topic.course.code} · Topic {topic.ordinal}
+          {topic.course.code}, topic {topic.ordinal}
         </Muted>
         <H2>{topic.title}</H2>
         <Body>{topic.summary ?? `A topic in ${topic.course.title}.`}</Body>
@@ -262,7 +262,7 @@ function TopicBody({ topic }: { topic: TopicDetailOut }): JSX.Element {
         <Button label="Review CBT history" onPress={() => nav.navigate({ name: 'cbt-history' })} tone="ghost" />
       </Row>
 
-      <Section title={`Materials for the course · ${topic.materials.length}`}>
+      <Section title={`Materials for the course (${topic.materials.length})`}>
         {topic.materials.length === 0 ? (
           <Empty
             title="No material attached yet"
@@ -384,7 +384,7 @@ function HistoryItem({ item }: { item: CbtHistoryItemOut }): JSX.Element {
         <Row>
           <Badge label={correct ? 'Correct' : 'Incorrect'} tone={correct ? 'ok' : 'warn'} />
           <Muted>
-            {item.course_code ?? `Course ${item.course_id}`} · {item.topic ?? 'General'}
+            {item.course_code ?? `Course ${item.course_id}`}, {item.topic ?? 'general'}
           </Muted>
         </Row>
         <Body>{item.prompt}</Body>
@@ -392,9 +392,8 @@ function HistoryItem({ item }: { item: CbtHistoryItemOut }): JSX.Element {
         {open ? (
           <>
             <Divider />
-            <Muted>
-              Your answer {item.selected_key ?? '—'} · Correct answer {item.correct_key ?? '—'}
-            </Muted>
+            <Muted>Your answer: {item.selected_key ?? 'none'}</Muted>
+            <Muted>Correct answer: {item.correct_key ?? 'not recorded'}</Muted>
             {item.explanation ? <Body>{item.explanation}</Body> : <Muted>No explanation recorded.</Muted>}
           </>
         ) : null}

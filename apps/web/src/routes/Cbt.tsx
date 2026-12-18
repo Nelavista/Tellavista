@@ -161,7 +161,7 @@ export function Cbt(): JSX.Element {
   if (state.resource.status === 'off') {
     return (
       <div className="nv-stack">
-        <PageHeader eyebrow="Academia" title="Practice (CBT)" />
+        <PageHeader title="Practice (CBT)" />
         <Banner tone="info">
           <p>Academia is not switched on for this environment yet.</p>
         </Banner>
@@ -184,7 +184,7 @@ export function Cbt(): JSX.Element {
   if (state.resource.status !== 'ready') {
     return (
       <div className="nv-stack">
-        <PageHeader eyebrow="Academia" title="Practice (CBT)" />
+        <PageHeader title="Practice (CBT)" />
         <ErrorState
           body={state.resource.message}
           action={
@@ -200,7 +200,6 @@ export function Cbt(): JSX.Element {
   return (
     <div className="nv-stack">
       <PageHeader
-        eyebrow="Academia"
         title="Practice (CBT)"
         description="Practice tells you what to work on next. It is never verification, and a wrong answer here costs nothing."
         actions={
@@ -316,7 +315,7 @@ export function Cbt(): JSX.Element {
                     <p>
                       <strong>{practiceAnswered.is_correct ? 'Correct' : 'Not yet'}</strong>
                       {practiceAnswered.correct_key ? (
-                        <span className="nv-muted"> · correct option {practiceAnswered.correct_key}</span>
+                        <span className="nv-muted">, correct option {practiceAnswered.correct_key}</span>
                       ) : null}
                     </p>
                     {practiceAnswered.explanation ? <p>{practiceAnswered.explanation}</p> : null}
@@ -389,7 +388,7 @@ export function Cbt(): JSX.Element {
                   <p>
                     <strong>{answered.is_correct ? 'Correct' : 'Not yet'}</strong>
                     {answered.correct_key ? (
-                      <span className="nv-muted"> · correct option {answered.correct_key}</span>
+                      <span className="nv-muted">, correct option {answered.correct_key}</span>
                     ) : null}
                   </p>
                   {answered.explanation ? <p>{answered.explanation}</p> : null}
@@ -485,7 +484,7 @@ export function Cbt(): JSX.Element {
               <ul className="nv-list">
                 {results.recommendations.map((row) => (
                   <li key={`${row.topic_id ?? 'general'}-${row.topic}`}>
-                    {row.topic} · {row.accuracy}%: {row.action === 'practise' ? 'practise more' : row.action}
+                    {row.topic}, {row.accuracy}%: {row.action === 'practise' ? 'practise more' : row.action}
                   </li>
                 ))}
               </ul>
@@ -494,9 +493,10 @@ export function Cbt(): JSX.Element {
         </Panel>
       ) : null}
 
-      <p className="nv-muted">
-        <Link to="/academia/materials">Read the material</Link> ·{' '}
-        <Link to="/academia/ask">Ask a question</Link> · <Link to="/academia">Dashboard</Link>
+      <p className="nv-row nv-muted">
+        <Link to="/academia/materials">Read the material</Link>
+        <Link to="/academia/ask">Ask a question</Link>
+        <Link to="/academia">Dashboard</Link>
       </p>
     </div>
   );

@@ -18,7 +18,7 @@ export function bulkNote(result: BulkResultOut, action: string): string {
     const ids = failed.map((row) => `#${row.id} (${row.code})`).join(', ');
     parts.push(`${failed.length} failed: ${ids}`);
   }
-  return `${parts.join(' · ')}.`;
+  return `${parts.join('; ')}.`;
 }
 
 export function toggleId(current: number[], id: number): number[] {

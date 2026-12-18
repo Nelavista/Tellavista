@@ -141,7 +141,7 @@ describe('Admin talent requests', () => {
   it('moves a request and saves notes in one patch', async () => {
     act(() => root?.render(<TalentRequests route="/talent-requests/3" />));
     await waitFor(() => {
-      expect(container.textContent).toContain('Request #3 · Example Ltd');
+      expect(container.textContent).toContain('Request #3: Example Ltd');
       expect(container.textContent).toContain('Request received');
     });
 

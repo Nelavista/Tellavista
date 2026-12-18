@@ -87,9 +87,9 @@ export function Verification({
             <ListRow
               key={assessment.id}
               title={assessment.title}
-              meta={`${assessment.task_count} task${assessment.task_count === 1 ? '' : 's'} · pass at ${
+              meta={`${assessment.task_count} task${assessment.task_count === 1 ? '' : 's'}, pass at ${
                 assessment.pass_threshold
-              }% · ${assessment.max_attempts} attempt(s)`}
+              }%, ${assessment.max_attempts} attempt(s)`}
               onPress={() => navigate({ name: 'assessment', slug: assessment.slug })}
             />
           ))
@@ -176,7 +176,7 @@ export function AssessmentScreen({
           <H2>{result.expired ? 'Expired' : result.passed ? 'Passed' : 'Not passed yet'}</H2>
           <Body>
             Score {result.score}
-            {result.pass_threshold !== null ? ` · pass mark ${result.pass_threshold}%` : ''}
+            {result.pass_threshold !== null ? `, pass mark ${result.pass_threshold}%` : ''}
           </Body>
           <Muted>
             {result.passed
@@ -186,7 +186,7 @@ export function AssessmentScreen({
           {result.tasks.map((task) => (
             <Muted key={task.task_id}>
               Task {task.ordinal}: {task.correct ? 'correct' : 'incorrect'} ({task.points}/{task.max_points})
-              {task.feedback ? ` · ${task.feedback}` : ''}
+              {task.feedback ? `. ${task.feedback}` : ''}
             </Muted>
           ))}
           <Button
@@ -207,7 +207,7 @@ export function AssessmentScreen({
             return (
               <Card key={task.task_id}>
                 <H2>
-                  Task {task.ordinal} · {task.points} point(s)
+                  Task {task.ordinal}, {task.points} point(s)
                 </H2>
                 {Object.entries(task.payload)
                   .filter(([, value]) => typeof value === 'string' || typeof value === 'number')
@@ -248,15 +248,17 @@ export function Transcript({ navigate }: { navigate: (route: Route) => void }): 
       {transcript.remote.status === 'ready' ? (
         <>
           <Muted>
-            {transcript.remote.data.counts.learned} learned · {transcript.remote.data.counts.proved} proved ·{' '}
+            {transcript.remote.data.counts.learned} learned, {transcript.remote.data.counts.proved} proved,{' '}
             {transcript.remote.data.counts.delivered} delivered
           </Muted>
           {transcript.remote.data.entries.map((entry) => (
             <Card key={entry.id}>
               <H2>{entry.title}</H2>
               <Muted>
-                {entry.kind} · {entry.skill ?? 'general'} · {entry.occurred_at.slice(0, 10)} · evidence{' '}
-                {entry.evidence.type} #{entry.evidence.id}
+                {entry.kind}, {entry.skill ?? 'general'}, on {entry.occurred_at.slice(0, 10)}
+              </Muted>
+              <Muted>
+                Evidence: {entry.evidence.type} #{entry.evidence.id}
               </Muted>
             </Card>
           ))}

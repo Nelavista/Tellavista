@@ -73,7 +73,6 @@ export function PublicSite(): JSX.Element {
   return (
     <div className="nv-stack nv-stack--loose">
       <PageHeader
-        eyebrow="Public site"
         title="What the public page publishes"
         description="The /impact page reads aggregates from the product database. Review them here before they appear on the marketing site."
         actions={
@@ -160,7 +159,7 @@ export function PublicSite(): JSX.Element {
                     {impact.resource.data.paid_by_currency.map((row) => (
                       <li key={row.currency}>
                         <span className="nv-h4">{money(row.amount_minor, row.currency)}</span>
-                        <span className="nv-meta"> · {row.currency}</span>
+                        <span className="nv-meta"> ({row.currency})</span>
                       </li>
                     ))}
                   </ul>

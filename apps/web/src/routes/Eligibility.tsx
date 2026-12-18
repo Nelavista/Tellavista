@@ -55,7 +55,7 @@ export function Eligibility(): JSX.Element {
   if (eligibility.resource.status === 'off') {
     return (
       <div className="nv-stack">
-        <PageHeader eyebrow="Work" title="Eligibility" />
+        <PageHeader title="Eligibility" />
         <Banner tone="info">
           <p>Eligibility checks are not switched on for this environment yet.</p>
         </Banner>
@@ -66,7 +66,7 @@ export function Eligibility(): JSX.Element {
   if (eligibility.resource.status !== 'ready') {
     return (
       <div className="nv-stack">
-        <PageHeader eyebrow="Work" title="Eligibility" />
+        <PageHeader title="Eligibility" />
         <ErrorState
           body={eligibility.resource.message}
           action={
@@ -108,7 +108,6 @@ export function Eligibility(): JSX.Element {
   return (
     <div className="nv-stack">
       <PageHeader
-        eyebrow="Work"
         title="Eligibility"
         description="What the platform checks before you can accept paid work. Fitting a role is separate: a match can be a good fit while this page still has a blocker."
         actions={
@@ -161,8 +160,8 @@ export function Eligibility(): JSX.Element {
 
           <p className="nv-meta">
             Contributor terms {data.contributor_terms_version}
-            {data.age !== null ? ` · age ${data.age}` : ' · age unknown'}
-            {` · paid work from ${data.min_student_age}, guardian consent below ${data.guardian_consent_below_age}`}
+            {data.age !== null ? `, age ${data.age}` : ', age unknown'}
+            {`. Paid work from ${data.min_student_age}, guardian consent below ${data.guardian_consent_below_age}`}
           </p>
         </div>
       </Panel>

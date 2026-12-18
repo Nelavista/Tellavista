@@ -148,7 +148,6 @@ export function HireHome(): JSX.Element {
         <Reveal>
           <div className="nv-grid--2">
             <div className="nv-stack">
-              <p className="nv-eyebrow">Hire through Nelavista</p>
               <h1 className="nv-display" style={{ fontSize: 'clamp(2.6rem, 6vw, 4.8rem)' }}>
                 Hire skilled African talent for the work that matters.
               </h1>
@@ -186,7 +185,6 @@ export function HireHome(): JSX.Element {
         <Reveal>
           <div className="nv-section-head">
             <div>
-              <p className="nv-eyebrow">What you see beyond a CV</p>
               <h2 id="hire-signals">Evidence you can act on.</h2>
             </div>
             <p>Every signal below comes from something the platform recorded, not from a self-description.</p>
@@ -210,7 +208,6 @@ export function HireHome(): JSX.Element {
         <Reveal>
           <div className="nv-section-head">
             <div>
-              <p className="nv-eyebrow">The record so far</p>
               <h2 id="hire-figures">What the network has proven.</h2>
             </div>
             <p>
@@ -226,16 +223,14 @@ export function HireHome(): JSX.Element {
         <Reveal>
           <div className="nv-section-head">
             <div>
-              <p className="nv-eyebrow">How it works</p>
               <h2 id="hire-how">From brief to short list.</h2>
             </div>
             <p>Curated matching by people who know the network, not an open marketplace.</p>
           </div>
         </Reveal>
         <div className="nv-feature-grid">
-          {STEPS.map((step, index) => (
+          {STEPS.map((step) => (
             <article className="nv-feature" key={step.title}>
-              <span className="nv-feature__number">{String(index + 1).padStart(2, '0')}</span>
               <h3>{step.title}</h3>
               <p>{step.body}</p>
             </article>
@@ -246,7 +241,6 @@ export function HireHome(): JSX.Element {
       <section className="nv-container nv-section--tight">
         <Reveal>
           <div className="nv-card nv-stack nv-stack--tight">
-            <p className="nv-eyebrow">Ready when you are</p>
             <h2 className="nv-h2">Tell us about the role.</h2>
             <p className="nv-muted" style={{ maxWidth: '60ch' }}>
               The request goes straight to our team, and a person replies by email.
@@ -364,7 +358,6 @@ export function HireRequest(): JSX.Element {
     <section className="nv-container nv-section">
       <div className="nv-contact-grid">
         <div className="nv-stack">
-          <p className="nv-eyebrow">Request talent</p>
           <h1 className="nv-display" style={{ fontSize: 'clamp(2.4rem, 5vw, 4rem)' }}>
             Tell us who you need.
           </h1>
@@ -520,7 +513,6 @@ export function HireReceived(): JSX.Element {
   return (
     <section className="nv-container nv-section">
       <div className="nv-stack" style={{ maxWidth: '46rem' }}>
-        <p className="nv-eyebrow">Request received</p>
         <h1 className="nv-display" style={{ fontSize: 'clamp(2.4rem, 5vw, 4rem)' }}>
           {firstName ? `Thanks, ${firstName}.` : 'Thanks. We have your request.'}
         </h1>

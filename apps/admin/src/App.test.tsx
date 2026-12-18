@@ -149,6 +149,6 @@ describe('Admin sign in', () => {
 
     await waitFor(() => expect(container.textContent).toContain('That screen does not exist'));
     expect(container.textContent).toContain('/not-a-screen');
-    expect(document.title).toBe('Not found · Nelavista ops');
+    expect(document.title).toBe('Not found - Nelavista ops');
   });
 });

@@ -122,7 +122,7 @@ export function AcademiaDashboard(): JSX.Element {
   if (state === 'unavailable') {
     return (
       <div className="nv-stack">
-        <PageHeader eyebrow="Academia" title="Academia dashboard" />
+        <PageHeader title="Academia dashboard" />
         <Banner tone="info">
           <p>
             Academia is not switched on for this environment yet. Your account, courses and path are
@@ -139,7 +139,7 @@ export function AcademiaDashboard(): JSX.Element {
   if (state === 'error') {
     return (
       <div className="nv-stack">
-        <PageHeader eyebrow="Academia" title="Academia dashboard" />
+        <PageHeader title="Academia dashboard" />
         <ErrorState
           body={error ?? undefined}
           action={
@@ -155,7 +155,7 @@ export function AcademiaDashboard(): JSX.Element {
   if (!data) {
     return (
       <div className="nv-stack">
-        <PageHeader eyebrow="Academia" title="Academia dashboard" />
+        <PageHeader title="Academia dashboard" />
         <EmptyState
           body="The dashboard returned no questions. Refresh to try again."
           icon={GraduationCap}
@@ -171,7 +171,6 @@ export function AcademiaDashboard(): JSX.Element {
   return (
     <div className="nv-stack">
       <PageHeader
-        eyebrow="Academia"
         title="Academia dashboard"
         description="What you are studying, what you studied recently, what to practise, and where you are weak."
         actions={
@@ -257,7 +256,7 @@ export function AcademiaDashboard(): JSX.Element {
                     <span>
                       {item.title}
                       <span className="nv-muted">
-                        {item.kind === 'lesson_completed' ? ' · completed' : ' · in progress'}
+                        {item.kind === 'lesson_completed' ? ', completed' : ', in progress'}
                       </span>
                     </span>
                     {label && item.when ? (

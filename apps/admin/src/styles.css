@@ -20,9 +20,7 @@
   display: grid;
   min-height: 100dvh;
   place-items: center;
-  background:
-    radial-gradient(circle at 50% 0%, color-mix(in srgb, var(--nv-accent) 10%, transparent), transparent 34rem),
-    var(--nv-bg);
+  background: var(--nv-bg);
   padding: var(--nv-space-xl);
 }
 
@@ -61,10 +59,8 @@
   border-radius: var(--nv-radius-xs);
   color: var(--nv-text-muted);
   font-family: var(--nv-font-mono);
-  font-size: 0.68rem;
-  letter-spacing: 0.04em;
+  font-size: var(--nv-text-xs);
   padding: 0.2rem 0.45rem;
-  text-transform: uppercase;
 }
 
 .nv-admin .nv-table {

@@ -32,7 +32,7 @@ export function AttemptReview(): JSX.Element {
   if (resource.status === 'off') {
     return (
       <div className="nv-stack">
-        <PageHeader eyebrow="Verification" title="Attempt" />
+        <PageHeader title="Attempt" />
         <Banner tone="info">
           <p>Verification is not switched on for this environment yet.</p>
         </Banner>
@@ -46,7 +46,7 @@ export function AttemptReview(): JSX.Element {
   if (resource.status !== 'ready') {
     return (
       <div className="nv-stack">
-        <PageHeader eyebrow="Verification" title="Attempt" />
+        <PageHeader title="Attempt" />
         <ErrorState
           body={resource.message}
           action={
@@ -67,10 +67,9 @@ export function AttemptReview(): JSX.Element {
   return (
     <div className="nv-stack">
       <PageHeader
-        eyebrow="Verification"
         title="Your answers"
         description={`Score: ${review.score ?? 0}%${
-          review.submitted_at ? ` · submitted ${formatDateTime(review.submitted_at)}` : ''
+          review.submitted_at ? `, submitted ${formatDateTime(review.submitted_at)}` : ''
         }`}
         actions={
           <Badge status={review.passed ? 'verified' : 'at_risk'} tone={review.passed ? 'success' : 'warning'}>

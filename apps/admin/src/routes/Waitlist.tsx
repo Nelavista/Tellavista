@@ -73,7 +73,6 @@ export function Waitlist(): JSX.Element {
   return (
     <div className="nv-stack">
       <PageHeader
-        eyebrow="Demand"
         title="Waitlist"
         description="Requests for universities the platform does not cover yet. Grouped demand shows where the next partnership would serve the most students."
         actions={

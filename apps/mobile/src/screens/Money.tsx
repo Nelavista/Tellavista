@@ -43,7 +43,7 @@ export function Earnings({ navigate }: { navigate: (route: Route) => void }): JS
               />
               <Muted>
                 {line.task_count ?? 0} approved task(s)
-                {line.rate_minor !== null ? ` · ${amount(line.rate_minor, line.currency)} per task` : ''}
+                {line.rate_minor !== null ? ` at ${amount(line.rate_minor, line.currency)} per task` : ''}
               </Muted>
               {line.description ? <Muted>{line.description}</Muted> : null}
             </Card>

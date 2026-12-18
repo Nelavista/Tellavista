@@ -123,7 +123,7 @@ export function Work({ navigate }: { navigate: (route: Route) => void }): JSX.El
 
       {invites.remote.status === 'error' ? <ErrorText message={invites.remote.message} /> : null}
       {pendingInvites.length > 0 || inviteNote || inviteError ? (
-        <Section title={`Invitations · ${pendingInvites.length}`}>
+        <Section title={`Invitations (${pendingInvites.length})`}>
           <ErrorText message={inviteError} />
           <Note message={inviteNote} />
           {pendingInvites.map((invite, index) => (
@@ -134,7 +134,7 @@ export function Work({ navigate }: { navigate: (route: Route) => void }): JSX.El
               <H2>{invite.project_title}</H2>
               <Muted>
                 {invite.cohort_name}
-                {invite.capacity === null || invite.capacity === undefined ? '' : ` · ${invite.capacity} seats`}
+                {invite.capacity === null || invite.capacity === undefined ? '' : `, ${invite.capacity} seats`}
               </Muted>
               <Muted>Accepting checks age, contributor terms and available seats before anything is assigned.</Muted>
               <Button
@@ -149,7 +149,7 @@ export function Work({ navigate }: { navigate: (route: Route) => void }): JSX.El
         </Section>
       ) : null}
 
-      <Section title={`Assignments · ${rows.length}`}>
+      <Section title={`Assignments (${rows.length})`}>
         {list.remote.status === 'loading' ? <Loading /> : null}
         {list.remote.status === 'error' ? <ErrorText message={list.remote.message} /> : null}
         {list.remote.status === 'ready' && rows.length === 0 ? (
@@ -169,7 +169,7 @@ export function Work({ navigate }: { navigate: (route: Route) => void }): JSX.El
           <ListRow
             key={row.id}
             title={row.title}
-            meta={`${row.project.title}${row.due_at ? ` · due ${row.due_at.slice(0, 10)}` : ''}`}
+            meta={`${row.project.title}${row.due_at ? `, due ${row.due_at.slice(0, 10)}` : ''}`}
             badge={<Badge label={statusLabel(row.status)} tone={statusTone(row.status)} />}
             onPress={() => navigate({ name: 'assignment', id: row.id })}
           />
@@ -263,7 +263,7 @@ export function AssignmentScreen({
             </Row>
             <Muted>
               {detail.remote.data.project.title}
-              {detail.remote.data.due_at ? ` · due ${detail.remote.data.due_at.slice(0, 10)}` : ' · no deadline set'}
+              {detail.remote.data.due_at ? `, due ${detail.remote.data.due_at.slice(0, 10)}` : ', no deadline set'}
             </Muted>
             {detail.remote.data.status === 'rework' ? (
               <Muted>This needs rework. The reviewer's reason is in Messages; a new version is expected, not penalised.</Muted>
@@ -312,7 +312,7 @@ export function AssignmentScreen({
           </Muted>
           {detail.remote.data.last_submission ? (
             <Muted>
-              Last sent {detail.remote.data.last_submission.submitted_at?.slice(0, 10) ?? 'just now'} ·{' '}
+              Last sent {detail.remote.data.last_submission.submitted_at?.slice(0, 10) ?? 'just now'}. Status:{' '}
               {detail.remote.data.last_submission.status.replace(/_/g, ' ')}
             </Muted>
           ) : null}

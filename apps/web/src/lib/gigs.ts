@@ -17,9 +17,9 @@ const WHERE: Record<string, string> = { remote: 'Remote', hybrid: 'Hybrid', onsi
 
 export function gigMeta(gig: GigCardOut): string {
   const where = WHERE[gig.location_type] ?? 'Remote';
-  return [gig.organization, gig.location ? `${where} · ${gig.location}` : where, gig.pay_label]
+  return [gig.organization, gig.location ? `${where} (${gig.location})` : where, gig.pay_label]
     .filter(Boolean)
-    .join(' · ');
+    .join(', ');
 }
 
 /** The URL itself when it is an absolute http(s) link, otherwise null. */

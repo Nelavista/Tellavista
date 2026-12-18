@@ -23,7 +23,6 @@ import {
   Divider,
   Empty,
   ErrorText,
-  Eyebrow,
   Field,
   H2,
   Headline,
@@ -62,7 +61,7 @@ export function Opportunities({ navigate }: { navigate: (route: Route) => void }
   const eligible = rows.filter((row) => row.match.eligible).length;
 
   return (
-    <Screen title="Opportunities" eyebrow="Work" onRefresh={list.reload}>
+    <Screen title="Opportunities" onRefresh={list.reload}>
       {remote.status === 'ready' && rows.length > 0 ? (
         <Card tone="inverted">
           <View
@@ -133,7 +132,7 @@ export function Opportunities({ navigate }: { navigate: (route: Route) => void }
                 !row.match.eligible && first ? `To qualify: ${first.detail}` : rateLabel(row.currency, row.rate_minor)
               }
               meta={`${row.type === 'managed' ? 'Managed by Nelavista' : 'External listing'}${
-                row.headcount ? ` · ${row.headcount} place(s)` : ''
+                row.headcount ? `, ${row.headcount} place(s)` : ''
               }`}
               badge={
                 <Badge label={row.match.eligible ? 'You qualify' : 'Not yet'} tone={row.match.eligible ? 'ok' : 'warn'} />
@@ -263,17 +262,13 @@ function OpportunityBody({
   return (
     <>
       <Card>
-        <Eyebrow>{opportunity.type === 'managed' ? 'Managed work' : 'External listing'}</Eyebrow>
         <H2>{opportunity.title}</H2>
         <Muted>
-          {[
-            opportunity.client_name,
-            opportunity.headcount ? `${opportunity.headcount} place(s)` : null,
-            rateLabel(opportunity.currency, opportunity.rate_minor),
-          ]
-            .filter(Boolean)
-            .join(' · ')}
+          {opportunity.type === 'managed' ? 'Managed work' : 'External listing'}
+          {opportunity.client_name ? ` for ${opportunity.client_name}` : ''}
         </Muted>
+        {opportunity.headcount ? <Muted>Places: {opportunity.headcount}</Muted> : null}
+        <Muted>{rateLabel(opportunity.currency, opportunity.rate_minor)}</Muted>
         <Row>
           <Badge label={match.eligible ? 'You qualify' : 'Not yet'} tone={match.eligible ? 'ok' : 'warn'} />
         </Row>
@@ -301,7 +296,7 @@ function OpportunityBody({
                 tone={check.met ? 'ok' : check.mandatory ? 'bad' : 'warn'}
               />
               <Body>
-                {check.description} · {check.detail}
+                {check.description}: {check.detail}
               </Body>
             </Row>
           ))
@@ -345,7 +340,7 @@ function OpportunityBody({
                 : 'The platform still has a blocker before you can accept paid work.'}
             </Body>
             {eligibility.reasons.map((reason) => (
-              <Muted key={reason}>• {reason}</Muted>
+              <Muted key={reason}>{reason}</Muted>
             ))}
             {!eligibility.eligible ? (
               <Button label="Clear the blocker" tone="ghost" onPress={() => navigate({ name: 'eligibility' })} />

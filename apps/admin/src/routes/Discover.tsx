@@ -194,7 +194,6 @@ export function Discover(): JSX.Element {
   return (
     <div className="nv-stack nv-stack--loose">
       <PageHeader
-        eyebrow="Content"
         title="Discover"
         description="Verified scholarships, fellowships and programmes students apply to on the organiser's site. Nothing reaches students until it is verified against its source and published."
         actions={
@@ -230,8 +229,9 @@ export function Discover(): JSX.Element {
               <li key={report.id} className="nv-row nv-row--between">
                 <div>
                   <p className="nv-h4">
-                    {report.opportunity_title} · {report.reason.replace(/_/g, ' ')}
+                    {report.opportunity_title}
                   </p>
+                  <p className="nv-meta">Reason: {report.reason.replace(/_/g, ' ')}</p>
                   {report.details ? <p className="nv-muted">{report.details}</p> : null}
                   <p className="nv-meta">{when(report.created_at)}</p>
                 </div>
@@ -392,14 +392,27 @@ export function Discover(): JSX.Element {
                 <div className="nv-row nv-row--between" style={{ alignItems: 'flex-start' }}>
                   <div style={{ minWidth: 0 }}>
                     <p className="nv-h4">
-                      #{row.id} · {row.title}
+                      #{row.id} {row.title}
                     </p>
                     <p className="nv-meta">
-                      {row.organization} · {row.category.replace(/_/g, ' ')} · {row.status.replace(/_/g, ' ')}
-                      {row.deadline ? ` · closes ${shortDate(row.deadline)}` : row.is_rolling ? ' · rolling' : ''}
-                      {` · ${row.save_count} saved · ${row.applied_count} applied`}
-                      {row.open_report_count ? ` · ${row.open_report_count} open report(s)` : ''}
-                      {row.is_published && row.needs_recheck ? ' · due a re-check' : ''}
+                      {[
+                        row.organization,
+                        row.category.replace(/_/g, ' '),
+                        row.status.replace(/_/g, ' '),
+                        row.deadline ? `closes ${shortDate(row.deadline)}` : row.is_rolling ? 'rolling' : '',
+                      ]
+                        .filter(Boolean)
+                        .join(', ')}
+                    </p>
+                    <p className="nv-meta">
+                      {[
+                        `${row.save_count} saved`,
+                        `${row.applied_count} applied`,
+                        row.open_report_count ? `${row.open_report_count} open report(s)` : '',
+                        row.is_published && row.needs_recheck ? 'due a re-check' : '',
+                      ]
+                        .filter(Boolean)
+                        .join(', ')}
                     </p>
                   </div>
                   <div className="nv-row" style={{ gap: 'var(--nv-space-xs)' }}>

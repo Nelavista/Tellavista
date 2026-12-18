@@ -12,7 +12,6 @@ export function AdminNotFound({ route }: { route: string }): JSX.Element {
   return (
     <div className="nv-stack">
       <PageHeader
-        eyebrow="Not found"
         title="That screen does not exist"
         description={`No ops screen is mapped to ${route}. The address is unchanged so you can correct it.`}
       />

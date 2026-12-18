@@ -35,7 +35,7 @@ import {
 export function Skills({ navigate }: { navigate: (route: Route) => void }): JSX.Element {
   const skills = useApi<SkillsOut>('/skills');
   return (
-    <Screen eyebrow="Grow" title="Skills" onRefresh={skills.reload}>
+    <Screen title="Skills" onRefresh={skills.reload}>
       <Section title="Your progress">
         <ListRow
           title="My learning"
@@ -116,7 +116,7 @@ export function SkillDetail({
               key={path.id}
               title={path.title}
               subtitle={path.summary ?? null}
-              meta={`${path.level}${path.estimated_hours ? ` · about ${path.estimated_hours} hour(s)` : ''}`}
+              meta={`${path.level}${path.estimated_hours ? `, about ${path.estimated_hours} hour(s)` : ''}`}
               onPress={() => navigate({ name: 'path', slug: path.slug })}
             />
           ))}

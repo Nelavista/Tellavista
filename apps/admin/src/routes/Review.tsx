@@ -207,7 +207,6 @@ export function Review(): JSX.Element {
   return (
     <div className="nv-stack nv-stack--loose">
       <PageHeader
-        eyebrow="Quality"
         title="Review"
         description="Gold tasks are mixed into live work to check the reviewer, not the student. An override needs a reason; it is stored with your account."
       />
@@ -287,7 +286,7 @@ export function Review(): JSX.Element {
                       />
                     </td>
                     <td>
-                      #{row.submission_id} · {row.assignment_title}
+                      #{row.submission_id} {row.assignment_title}
                       {row.is_gold ? <Badge tone="warning">gold</Badge> : null}
                     </td>
                     <td>
@@ -317,7 +316,7 @@ export function Review(): JSX.Element {
       {current ? (
         <Panel title={`Submission #${current.submission_id}`}>
           <p className="nv-muted">
-            {current.assignment_title} · {current.student.name ?? current.student.email}
+            {current.assignment_title}, by {current.student.name ?? current.student.email}
           </p>
           <pre className="nv-code nv-pre">{JSON.stringify(current.payload, null, 2)}</pre>
 
@@ -398,9 +397,9 @@ export function Review(): JSX.Element {
 
       {reviewed ? (
         <Banner tone="info">
-          Last review: submission {reviewed.submission_id} · {reviewed.verdict} · score{' '}
+          Last review: submission {reviewed.submission_id}, {reviewed.verdict}, score{' '}
           {reviewed.score ?? 'Not set'}
-          {reviewed.gold_correct === null ? '' : ` · gold ${reviewed.gold_correct ? 'correct' : 'incorrect'}`}
+          {reviewed.gold_correct === null ? '' : `, gold ${reviewed.gold_correct ? 'correct' : 'incorrect'}`}
         </Banner>
       ) : null}
 
@@ -579,7 +578,7 @@ export function Review(): JSX.Element {
         </div>
         {standard ? (
           <p className="nv-muted">
-            Saved: {standard.name} · pass at {standard.pass_threshold}%
+            Saved: {standard.name}, pass at {standard.pass_threshold}%
           </p>
         ) : null}
         <button
@@ -650,7 +649,7 @@ export function Review(): JSX.Element {
         </div>
         {overrideResult ? (
           <p className="nv-muted">
-            User {overrideResult.user_id} · skill {overrideResult.skill_id} is now {overrideResult.status}{' '}
+            User {overrideResult.user_id}, skill {overrideResult.skill_id}, is now {overrideResult.status}{' '}
             (event #{overrideResult.event_id}).
           </p>
         ) : null}

@@ -106,7 +106,7 @@ export function Talent(): JSX.Element {
   if (profile.resource.status === 'off') {
     return (
       <div className="nv-stack">
-        <PageHeader eyebrow="Prove" title="Talent profile" />
+        <PageHeader title="Talent profile" />
         <Banner tone="info">
           <p>
             Sharing your profile is not switched on for this environment yet. Your proof and transcript are
@@ -120,7 +120,7 @@ export function Talent(): JSX.Element {
   if (profile.resource.status !== 'ready') {
     return (
       <div className="nv-stack">
-        <PageHeader eyebrow="Prove" title="Talent profile" />
+        <PageHeader title="Talent profile" />
         <ErrorState
           body={profile.resource.message}
           action={
@@ -139,7 +139,6 @@ export function Talent(): JSX.Element {
   return (
     <div className="nv-stack">
       <PageHeader
-        eyebrow="Prove"
         title="Talent profile"
         description="Built from evidence only: verified skills, review history and delivered work. A company sees only the scopes you grant in a link, and a link can be revoked at any time."
         actions={
@@ -213,9 +212,9 @@ export function Talent(): JSX.Element {
                                 <li className="nv-meta" key={`${item.type}-${item.id}`}>
                                   <span className="nv-mono">
                                     {item.type} #{item.id}
-                                  </span>{' '}
-                                  · {when(item.occurred_at)}
-                                  {item.reason ? ` · ${item.reason}` : ''}
+                                  </span>
+                                  , {when(item.occurred_at)}
+                                  {item.reason ? `: ${item.reason}` : ''}
                                 </li>
                               ))}
                             </ul>
@@ -264,7 +263,7 @@ export function Talent(): JSX.Element {
                   ? `${data.availability.hours_per_week} hours a week`
                   : 'Hours not set'}
                 {data.availability?.available_from
-                  ? ` · available from ${when(data.availability.available_from)}`
+                  ? `, available from ${when(data.availability.available_from)}`
                   : ''}
               </p>
             ) : null}
@@ -356,7 +355,7 @@ export function Talent(): JSX.Element {
             {data.transcript ? (
               <div className="nv-stack">
                 <p>
-                  {data.transcript.counts.learned} learned · {data.transcript.counts.proved} proved ·{' '}
+                  {data.transcript.counts.learned} learned, {data.transcript.counts.proved} proved,{' '}
                   {data.transcript.counts.delivered} delivered
                 </p>
                 <div>
@@ -457,7 +456,7 @@ export function Talent(): JSX.Element {
                         <div style={{ minWidth: 0 }}>
                           <p className="nv-h4">{share.label ?? `Link #${share.id}`}</p>
                           <p className="nv-meta">
-                            {share.scopes.join(', ')} · expires {when(share.expires_at)}
+                            {share.scopes.join(', ')}. Expires {when(share.expires_at)}
                           </p>
                         </div>
                         {share.active ? (
@@ -483,7 +482,7 @@ export function Talent(): JSX.Element {
           <Panel title="Working with Nelavista">
             <p className="nv-muted">
               Curriculum owner:{' '}
-              {config.resource.status === 'ready' ? config.resource.data.curriculum_owner : 'Not set'} ·{' '}
+              {config.resource.status === 'ready' ? config.resource.data.curriculum_owner : 'Not set'},{' '}
               {config.resource.status === 'ready' ? config.resource.data.curriculum_license : 'Not set'}
             </p>
             <p className="nv-muted">

@@ -25,7 +25,6 @@ export function Audit(): JSX.Element {
   return (
     <div className="nv-stack">
       <PageHeader
-        eyebrow="Trust"
         title="Audit trail"
         description="Every sensitive action is recorded with its actor, reason and request id. There is no route that edits or deletes a row."
       />

@@ -291,9 +291,7 @@ body {
   grid-row: span 2;
   color: var(--nv-text-subtle);
   font-family: var(--nv-font-mono);
-  font-size: var(--nv-text-xs);
-  letter-spacing: var(--nv-tracking-wide);
-  text-transform: uppercase;
+  font-size: var(--nv-text-sm);
 }
 
 .nv-fault h3 {
@@ -515,12 +513,6 @@ body {
 .nv-feature:last-child {
   border-right: 0;
   padding-right: 0;
-}
-
-.nv-feature__number {
-  color: var(--nv-accent);
-  font-family: var(--nv-font-mono);
-  font-size: var(--nv-text-xs);
 }
 
 .nv-feature h2,
@@ -1511,9 +1503,7 @@ body {
 .nv-metric dt {
   color: var(--nv-text-subtle);
   font-family: var(--nv-font-mono);
-  font-size: var(--nv-text-xs);
-  letter-spacing: var(--nv-tracking-wide);
-  text-transform: uppercase;
+  font-size: var(--nv-text-sm);
 }
 
 .nv-metric dd {

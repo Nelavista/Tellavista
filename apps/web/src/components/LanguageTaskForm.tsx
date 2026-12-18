@@ -144,7 +144,7 @@ function RecordingPrompt({
       </div>
       {metrics ? (
         <p className="nv-meta">
-          Level {metrics.rms_db.toFixed(1)} dBFS · {metrics.clip_pct.toFixed(1)}% clipped ·{' '}
+          Level {metrics.rms_db.toFixed(1)} dBFS, {metrics.clip_pct.toFixed(1)}% clipped,{' '}
           {metrics.silence_pct.toFixed(0)}% silence. Your browser measured this; the API scores it.
         </p>
       ) : null}
@@ -176,7 +176,7 @@ export function LanguageTaskForm({
       {spec.brief ? <p>{spec.brief}</p> : null}
       {spec.guidelines?.length ? (
         <div className="nv-card nv-stack nv-stack--tight">
-          <p className="nv-eyebrow">Guidelines</p>
+          <h3 className="nv-h4">Guidelines</h3>
           <ul className="nv-list">
             {spec.guidelines.map((line) => (
               <li key={line} className="nv-row">
@@ -258,9 +258,9 @@ export function LanguageTaskForm({
           </p>
           {(spec.items ?? []).map((item) => (
             <div className="nv-card nv-stack nv-stack--tight" key={item.id}>
-              <p className="nv-eyebrow">
+              <p className="nv-meta">
                 {item.id}
-                {item.context ? <span className="nv-muted"> · {item.context}</span> : null}
+                {item.context ? `: ${item.context}` : null}
               </p>
               <p>{item.source}</p>
               <Textarea
@@ -280,9 +280,9 @@ export function LanguageTaskForm({
             const values = recordOf(responses[item.id]);
             return (
               <div className="nv-card nv-stack nv-stack--tight" key={item.id}>
-                <p className="nv-eyebrow">
+                <p className="nv-meta">
                   {item.id}
-                  {item.repeat_of ? <span className="nv-muted"> · repeat check</span> : null}
+                  {item.repeat_of ? ', repeat check' : null}
                 </p>
                 {item.context ? <p className="nv-meta">{item.context}</p> : null}
                 <p>{item.text}</p>
@@ -363,7 +363,7 @@ export function LanguageTaskForm({
           ))}
           {(spec.metadata_fields ?? []).length > 0 ? (
             <div className="nv-card nv-stack nv-stack--tight">
-              <p className="nv-eyebrow">Recording details</p>
+              <h3 className="nv-h4">Recording details</h3>
               {(spec.metadata_fields ?? []).map((field) => {
                 const metadata = recordOf(responses.metadata);
                 const value = textOf(metadata[field.name]);

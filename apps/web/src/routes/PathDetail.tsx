@@ -77,7 +77,7 @@ export function PathDetail(): JSX.Element {
   if (resource.status !== 'ready') {
     return (
       <div className="nv-stack">
-        <PageHeader eyebrow="Skills" title="Learning path" />
+        <PageHeader title="Learning path" />
         {resource.status === 'off' ? (
           <Banner tone="info">
             <p>The skills journey is not switched on for this environment yet.</p>
@@ -105,11 +105,10 @@ export function PathDetail(): JSX.Element {
   return (
     <div className="nv-stack">
       <PageHeader
-        eyebrow="Learning path"
         title={path.title}
         description={`${path.level}${
-          path.estimated_hours ? ` · about ${path.estimated_hours} hour(s)` : ''
-        } · ${path.completed_steps} of ${path.required_steps} steps done`}
+          path.estimated_hours ? `, about ${path.estimated_hours} hour(s)` : ''
+        }. ${path.completed_steps} of ${path.required_steps} steps done.`}
         actions={
           <Badge tone={path.percent_complete === 100 ? 'success' : 'info'}>{path.percent_complete}%</Badge>
         }
@@ -164,7 +163,7 @@ export function PathDetail(): JSX.Element {
                     </p>
                     <p className="nv-muted">
                       {KIND_LABELS[step.kind] ?? step.kind}
-                      {step.estimated_minutes ? ` · ${step.estimated_minutes} min` : ''}
+                      {step.estimated_minutes ? `, ${step.estimated_minutes} min` : ''}
                     </p>
                   </div>
                   <Badge

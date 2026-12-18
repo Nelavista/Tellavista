@@ -59,7 +59,6 @@ export function Overview(): JSX.Element {
   return (
     <div className="nv-stack">
       <PageHeader
-        eyebrow="Operations"
         title="What needs attention"
         description="Live queues, oldest items and the last recorded actions, read in one pass. Every number is a list length, not an estimate."
         actions={
@@ -164,7 +163,7 @@ export function Overview(): JSX.Element {
                         <p className="nv-mono">{row.action}</p>
                         <p className="nv-muted">
                           {row.actor_role_code ?? 'system'}
-                          {row.target_type ? ` · ${row.target_type}` : ''}
+                          {row.target_type ? `, ${row.target_type}` : ''}
                           {row.target_id ? ` #${row.target_id}` : ''}
                         </p>
                       </div>

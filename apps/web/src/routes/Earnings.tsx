@@ -55,7 +55,7 @@ export function Earnings(): JSX.Element {
   if (resource.status === 'off') {
     return (
       <div className="nv-stack">
-        <PageHeader eyebrow="Work" title="Earnings" />
+        <PageHeader title="Earnings" />
         <Banner tone="info">
           <p>Earnings are not switched on for this environment yet. Approved work is still recorded.</p>
         </Banner>
@@ -66,7 +66,7 @@ export function Earnings(): JSX.Element {
   if (resource.status !== 'ready') {
     return (
       <div className="nv-stack">
-        <PageHeader eyebrow="Work" title="Earnings" />
+        <PageHeader title="Earnings" />
         <ErrorState
           body={resource.message}
           action={
@@ -84,7 +84,6 @@ export function Earnings(): JSX.Element {
   return (
     <div className="nv-stack">
       <PageHeader
-        eyebrow="Work"
         title="Earnings"
         description="Every total is the sum of the lines below. A pending line is not paid until review approves it."
         actions={
@@ -117,7 +116,7 @@ export function Earnings(): JSX.Element {
             {totals.map((total) => (
               <div className="nv-stat" key={total.currency}>
                 <p className="nv-stat__value">{money(total.amount_minor, total.currency)}</p>
-                <p className="nv-stat__label">Total earned · {total.currency}</p>
+                <p className="nv-stat__label">Total earned in {total.currency}</p>
               </div>
             ))}
           </div>

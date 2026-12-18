@@ -118,7 +118,6 @@ export function Opportunities(): JSX.Element {
   return (
     <div className="nv-stack nv-stack--loose">
       <PageHeader
-        eyebrow="Work"
         title="Opportunities"
         description="Managed work is invitation-only; external listings can be applied to. Publishing a managed opportunity requires a currency and a rate."
       />
@@ -277,7 +276,7 @@ export function Opportunities(): JSX.Element {
                       <strong>{row.title}</strong>
                       <div className="nv-muted">
                         {row.slug}
-                        {row.client_name ? ` · ${row.client_name}` : ''}
+                        {row.client_name ? `, ${row.client_name}` : ''}
                       </div>
                     </td>
                     <td>{row.type}</td>

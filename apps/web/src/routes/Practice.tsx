@@ -244,7 +244,7 @@ export function Practice(): JSX.Element {
   if (resource.status !== 'ready') {
     return (
       <div className="nv-stack">
-        <PageHeader eyebrow="Skills" title="Practice" />
+        <PageHeader title="Practice" />
         {resource.status === 'off' ? (
           <Banner tone="info">
             <p>The skills journey is not switched on for this environment yet.</p>
@@ -277,7 +277,6 @@ export function Practice(): JSX.Element {
       </p>
 
       <PageHeader
-        eyebrow="Practice"
         title={brief.name}
         description="Practice tells you how you did. It does not count as verification."
         actions={<Badge tone="neutral">Not verification</Badge>}
@@ -319,7 +318,7 @@ export function Practice(): JSX.Element {
         >
           <div className="nv-stack" aria-live="polite">
             <p>{result.feedback}</p>
-            <p className="nv-muted">Score: {result.score}/100 · not verification</p>
+            <p className="nv-muted">Score: {result.score}/100, not verification</p>
             <div className="nv-row">
               <Button
                 size="sm"

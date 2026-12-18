@@ -104,7 +104,6 @@ export function IconButton({
 
 export function Screen({
   title,
-  eyebrow,
   children,
   onBack,
   right,
@@ -113,8 +112,6 @@ export function Screen({
   scroll = true,
 }: {
   title: string;
-  /** Small coloured label above a root screen's title. */
-  eyebrow?: string;
   children: React.ReactNode;
   /** Shows a back control. Inside the shell it pops the stack; the function is the fallback outside it. */
   onBack?: () => void;
@@ -144,7 +141,6 @@ export function Screen({
   ) : (
     <View style={[styles.rootHeader, { paddingTop: top }]}>
       <View style={{ flex: 1 }}>
-        {eyebrow ? <Text style={styles.eyebrow}>{eyebrow}</Text> : null}
         <Text accessibilityRole="header" numberOfLines={2} style={styles.titleLarge}>
           {title}
         </Text>
@@ -213,11 +209,6 @@ export function Headline({ strong, soft }: { strong: string; soft?: string }): J
       {soft ? <Text style={[styles.headlineSoft, inverted ? styles.onInvertedMuted : null]}> {soft}</Text> : null}
     </Text>
   );
-}
-
-export function Eyebrow({ children }: { children: React.ReactNode }): JSX.Element {
-  const inverted = React.useContext(Inverted);
-  return <Text style={[styles.eyebrow, inverted ? { color: colors.accentSubtle } : null]}>{children}</Text>;
 }
 
 export function Body({ children }: { children: React.ReactNode }): JSX.Element {
@@ -449,11 +440,11 @@ export function Empty({ title, body, action }: { title: string; body?: string; a
   );
 }
 
-/** A section with an eyebrow label. */
+/** A section with a plain sentence-case heading. */
 export function Section({ title, children }: { title: string; children: React.ReactNode }): JSX.Element {
   return (
     <View style={{ gap: spacing.md, marginTop: spacing.sm }}>
-      <Text accessibilityRole="header" style={styles.eyebrow}>
+      <Text accessibilityRole="header" style={styles.sectionTitle}>
         {title}
       </Text>
       {children}
@@ -509,13 +500,7 @@ export const styles = StyleSheet.create({
   },
   titleCentered: { flex: 1, color: colors.text, fontSize: 17, fontWeight: '700', textAlign: 'center' },
   titleLarge: { color: colors.text, fontSize: 30, fontWeight: '700', letterSpacing: -0.6, lineHeight: 36 },
-  eyebrow: {
-    color: colors.accentStrong,
-    fontSize: 12,
-    fontWeight: '400',
-    letterSpacing: 1.2,
-    textTransform: 'uppercase',
-  },
+  sectionTitle: { color: colors.textMuted, fontSize: 15, fontWeight: '700', lineHeight: 22 },
   headline: { color: colors.text, fontSize: 24, fontWeight: '700', letterSpacing: -0.4, lineHeight: 30 },
   headlineSoft: { color: colors.textSubtle, fontWeight: '700' },
   iconButton: {

@@ -207,7 +207,6 @@ export function Money(): JSX.Element {
   return (
     <div className="nv-stack nv-stack--loose">
       <PageHeader
-        eyebrow="Money"
         title="Money"
         description="Amounts are integers in minor units. Funding splits once, at funding time; every later movement is a new transaction."
       />
@@ -448,7 +447,8 @@ export function Money(): JSX.Element {
                           />
                         </td>
                         <td>
-                          #{row.id} · {row.provider ?? 'manual'}
+                          #{row.id}
+                          <div className="nv-muted">{row.provider ?? 'manual'}</div>
                         </td>
                         <td>{money(row.total_minor, row.currency)}</td>
                         <td>
@@ -529,10 +529,24 @@ export function Money(): JSX.Element {
             {batchDetail ? (
               <div>
                 <h3 className="nv-h2">Batch #{batchDetail.id}</h3>
-                <p className="nv-muted">
-                  {money(batchDetail.total_minor, batchDetail.currency)} · {batchDetail.status} · created by{' '}
-                  {batchDetail.created_by ?? 'Not set'} · approved by {batchDetail.approved_by ?? 'Not set'}
-                </p>
+                <dl className="nv-facts">
+                  <div>
+                    <dt>Total</dt>
+                    <dd>{money(batchDetail.total_minor, batchDetail.currency)}</dd>
+                  </div>
+                  <div>
+                    <dt>Status</dt>
+                    <dd>{batchDetail.status}</dd>
+                  </div>
+                  <div>
+                    <dt>Created by</dt>
+                    <dd>{batchDetail.created_by ?? 'Not set'}</dd>
+                  </div>
+                  <div>
+                    <dt>Approved by</dt>
+                    <dd>{batchDetail.approved_by ?? 'Not set'}</dd>
+                  </div>
+                </dl>
                 <div>
                   <label className="nv-label" htmlFor="fail-reason">
                     Failure reason (required to mark one item failed)
@@ -615,7 +629,7 @@ export function Money(): JSX.Element {
               ? ledger.resource.data.transactions.map((transaction) => (
                   <div key={transaction.id}>
                     <p>
-                      #{transaction.id} · {transaction.kind} ·{' '}
+                      #{transaction.id} {transaction.kind},{' '}
                       {money(transaction.total_minor, transaction.currency)}{' '}
                       <span className="nv-muted">{when(transaction.created_at)}</span>
                       {transaction.reverses_transaction_id ? (
@@ -687,22 +701,34 @@ export function Money(): JSX.Element {
 function Financials({ data }: { data: FinancialsOut }): JSX.Element {
   return (
     <>
-      <p>
-        {money(data.earning_total_minor, data.currency)} earned ·{' '}
-        {money(data.student_pool_minor, data.currency)} student pool · {data.payment_status}
-      </p>
+      <dl className="nv-facts">
+        <div>
+          <dt>Earned</dt>
+          <dd>{money(data.earning_total_minor, data.currency)}</dd>
+        </div>
+        <div>
+          <dt>Student pool</dt>
+          <dd>{money(data.student_pool_minor, data.currency)}</dd>
+        </div>
+        <div>
+          <dt>Payment status</dt>
+          <dd>{data.payment_status}</dd>
+        </div>
+        {data.department_share ? (
+          <div>
+            <dt>Department {data.department_share.department_id ?? 'Not set'} share</dt>
+            <dd>
+              {money(data.department_share.amount_minor, data.department_share.currency)},{' '}
+              {data.department_share.status}
+            </dd>
+          </div>
+        ) : null}
+      </dl>
       <p className="nv-muted">
         {Object.entries(data.earnings_by_status)
           .map(([key, value]) => `${key}: ${money(value, data.currency)}`)
-          .join(' · ') || 'No earnings yet.'}
+          .join(', ') || 'No earnings yet.'}
       </p>
-      {data.department_share ? (
-        <p className="nv-muted">
-          Department {data.department_share.department_id ?? 'Not set'} ·{' '}
-          {money(data.department_share.amount_minor, data.department_share.currency)} ·{' '}
-          {data.department_share.status}
-        </p>
-      ) : null}
     </>
   );
 }

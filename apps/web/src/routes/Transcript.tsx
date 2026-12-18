@@ -57,7 +57,7 @@ export function Transcript(): JSX.Element {
   if (resource.status === 'off') {
     return (
       <div className="nv-stack">
-        <PageHeader eyebrow="Prove" title="Skill transcript" />
+        <PageHeader title="Skill transcript" />
         <Banner tone="info">
           <p>Verification is not switched on for this environment yet.</p>
         </Banner>
@@ -71,7 +71,7 @@ export function Transcript(): JSX.Element {
   if (resource.status !== 'ready') {
     return (
       <div className="nv-stack">
-        <PageHeader eyebrow="Prove" title="Skill transcript" />
+        <PageHeader title="Skill transcript" />
         <ErrorState
           body={resource.message}
           action={
@@ -126,7 +126,6 @@ export function Transcript(): JSX.Element {
   return (
     <div className="nv-stack">
       <PageHeader
-        eyebrow="Prove"
         title="Skill transcript"
         description="Every line is backed by a record you can open. Nothing here can be typed in by hand."
         actions={
@@ -170,8 +169,8 @@ export function Transcript(): JSX.Element {
                         <>
                           <span className="nv-mono">
                             {row.latest.evidence.type} #{row.latest.evidence.id}
-                          </span>{' '}
-                          · {formatDateTime(row.latest.occurred_at)}
+                          </span>
+                          , {formatDateTime(row.latest.occurred_at)}
                         </>
                       ) : (
                         '—'

@@ -277,14 +277,14 @@ export function OnboardingScreen({
 
   if (loading) {
     return (
-      <Screen eyebrow="Setup" onBack={back} title="Set up your workspace">
+      <Screen onBack={back} title="Set up your workspace">
         <Loading />
       </Screen>
     );
   }
   if (loadError) {
     return (
-      <Screen eyebrow="Setup" onBack={back} title="Set up your workspace">
+      <Screen onBack={back} title="Set up your workspace">
         <Empty action={<Button label="Try again" onPress={() => void load()} />} body={loadError} title="Setup did not load" />
       </Screen>
     );
@@ -292,7 +292,8 @@ export function OnboardingScreen({
 
   if (step === 'profile') {
     return (
-      <Screen eyebrow="Setup · 1 of 2" onBack={back} title="You and your path">
+      <Screen onBack={back} title="You and your path">
+        <Muted>Step 1 of 2. Your name and the space you start in.</Muted>
         <Headline soft="You can switch from Home at any time without losing work." strong="Pick the space you want first." />
         <Field autoComplete="name" label="Your name" onChangeText={setDisplayName} value={displayName} />
         <Section title="Your first space">
@@ -317,7 +318,7 @@ export function OnboardingScreen({
         {path ? (
           <Card tone="tinted">
             {PATH_OPTIONS.find((option) => option.value === path)?.next.map((line) => (
-              <Muted key={line}>• {line}</Muted>
+              <Muted key={line}>{line}</Muted>
             ))}
           </Card>
         ) : null}
@@ -330,14 +331,13 @@ export function OnboardingScreen({
   const isCampus = path === 'campus';
   return (
     <Screen
-      eyebrow="Setup · 2 of 2"
       onBack={() => setStep('profile')}
       title={isCampus ? 'Your campus' : 'Your studies'}
     >
       <Muted>
         {isCampus
-          ? 'Choose the university whose campus you want to read. You can add courses later.'
-          : 'Only what Academia reads: your university, department and courses.'}
+          ? 'Step 2 of 2. Choose the university whose campus you want to read. You can add courses later.'
+          : 'Step 2 of 2. Only what Academia reads: your university, department and courses.'}
       </Muted>
       {state?.current_semester ? <Muted>Current semester: {state.current_semester.name}</Muted> : null}
 
@@ -381,7 +381,7 @@ export function OnboardingScreen({
             <Checkbox
               checked={picked.includes(course.id)}
               key={course.id}
-              label={`${course.code} · ${course.title}`}
+              label={`${course.code}: ${course.title}`}
               onChange={() =>
                 setPicked((current) =>
                   current.includes(course.id) ? current.filter((id) => id !== course.id) : [...current, course.id],

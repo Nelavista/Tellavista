@@ -75,8 +75,8 @@ export function DiscoverCard({ card }: { card: DiscoverCardOut }): JSX.Element {
             {card.title}
           </Link>
           <p className="nv-meta">
-            {card.organization} · {labelFor(card.category)}
-            {card.location ? ` · ${card.location}` : ''}
+            {card.organization}, {labelFor(card.category)}
+            {card.location ? `, ${card.location}` : ''}
           </p>
         </div>
         <div className="nv-row" style={{ gap: 'var(--nv-space-xs)' }}>
@@ -88,12 +88,12 @@ export function DiscoverCard({ card }: { card: DiscoverCardOut }): JSX.Element {
       <p className="nv-meta">
         {card.verification_status === 'verified' ? (
           <>
-            <BadgeCheck aria-hidden="true" size={14} /> Verified by Nelavista ·{' '}
+            <BadgeCheck aria-hidden="true" size={14} /> Verified by Nelavista.{' '}
           </>
         ) : null}
         {deadlineLine(card)}
-        {card.saved ? ' · Saved' : ''}
-        {card.applied ? ' · You applied' : ''}
+        {card.saved ? '. Saved' : ''}
+        {card.applied ? '. You applied' : ''}
       </p>
     </li>
   );
@@ -132,7 +132,7 @@ function Gate<T>({
   if (resource.status === 'off') {
     return (
       <div className="nv-stack">
-        <PageHeader eyebrow="Opportunities" title={title} />
+        <PageHeader title={title} />
         <Banner tone="info">
           <p>Discover is not switched on for this environment yet.</p>
         </Banner>
@@ -142,7 +142,7 @@ function Gate<T>({
   if (resource.status !== 'ready') {
     return (
       <div className="nv-stack">
-        <PageHeader eyebrow="Opportunities" title={title} />
+        <PageHeader title={title} />
         <ErrorState
           body={resource.message}
           action={
@@ -187,7 +187,6 @@ export function Discover(): JSX.Element {
         return (
           <div className="nv-stack">
             <PageHeader
-              eyebrow="Opportunities"
               title="Discover"
               description="Scholarships, fellowships, competitions and programmes our team has checked against the official source. You apply on the organiser's own site."
               actions={<DiscoverNav current="feed" />}
@@ -274,7 +273,6 @@ export function DiscoverMine(): JSX.Element {
       {(data) => (
         <div className="nv-stack">
           <PageHeader
-            eyebrow="Discover"
             title="Saved & applied"
             description="Your own list. “Applied” is your note to yourself; only the organiser can confirm an application."
             actions={<DiscoverNav current="mine" />}
@@ -310,7 +308,6 @@ export function DiscoverArchive(): JSX.Element {
       {(data) => (
         <div className="nv-stack">
           <PageHeader
-            eyebrow="Discover"
             title="Closed opportunities"
             description="Programmes whose deadline has passed. Many run every year, so this is a good place to plan ahead."
             actions={<DiscoverNav current="archive" />}

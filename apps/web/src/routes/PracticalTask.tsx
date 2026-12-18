@@ -73,7 +73,7 @@ export function PracticalTask(): JSX.Element {
   if (resource.status === 'off') {
     return (
       <div className="nv-stack">
-        <PageHeader eyebrow="Verification" title="Practical task" />
+        <PageHeader title="Practical task" />
         <Banner tone="info">
           <p>Verification is not switched on for this environment yet.</p>
         </Banner>
@@ -85,7 +85,7 @@ export function PracticalTask(): JSX.Element {
   if (resource.status !== 'ready') {
     return (
       <div className="nv-stack">
-        <PageHeader eyebrow="Verification" title="Practical task" />
+        <PageHeader title="Practical task" />
         <ErrorState
           body={resource.message}
           action={
@@ -106,7 +106,7 @@ export function PracticalTask(): JSX.Element {
   if (!task) {
     return (
       <div className="nv-stack">
-        <PageHeader eyebrow="Verification" title="Practical task" />
+        <PageHeader title="Practical task" />
         <EmptyState
           body="This task is not published, or it was withdrawn. Nothing you already submitted is lost."
           icon={ClipboardCheck}
@@ -151,7 +151,6 @@ export function PracticalTask(): JSX.Element {
       </p>
 
       <PageHeader
-        eyebrow="Practical task"
         title={task.title}
         description="Reviewed by a person against the rubric below."
         actions={
@@ -190,7 +189,7 @@ export function PracticalTask(): JSX.Element {
             {criteria.map((row) => (
               <li key={row.label}>
                 <strong>{row.label}</strong>
-                {row.detail ? <span className="nv-muted"> · {row.detail}</span> : null}
+                {row.detail ? <span className="nv-muted">: {row.detail}</span> : null}
               </li>
             ))}
           </ul>

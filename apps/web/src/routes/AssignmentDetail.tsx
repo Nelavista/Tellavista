@@ -75,7 +75,7 @@ export function AssignmentDetail(): JSX.Element {
   if (resource.status === 'off') {
     return (
       <div className="nv-stack">
-        <PageHeader eyebrow="Work" title="Assignment" />
+        <PageHeader title="Assignment" />
         <Banner tone="info">
           <p>Work is not switched on for this environment yet.</p>
         </Banner>
@@ -89,7 +89,7 @@ export function AssignmentDetail(): JSX.Element {
   if (resource.status !== 'ready') {
     return (
       <div className="nv-stack">
-        <PageHeader eyebrow="Work" title="Assignment" />
+        <PageHeader title="Assignment" />
         <ErrorState
           body={resource.message}
           action={
@@ -152,10 +152,9 @@ export function AssignmentDetail(): JSX.Element {
   return (
     <div className="nv-stack">
       <PageHeader
-        eyebrow="Work"
         title={assignment.title}
         description={`${assignment.project.title}${
-          assignment.due_at ? ` · due ${formatDateTime(assignment.due_at)}` : ' · no deadline set'
+          assignment.due_at ? `, due ${formatDateTime(assignment.due_at)}` : ', no deadline set'
         }`}
         actions={
           <Badge status={assignment.status} tone={statusTone(assignment.status)}>
@@ -225,7 +224,7 @@ export function AssignmentDetail(): JSX.Element {
           <p>{sent.message}</p>
           <p className="nv-muted">
             Status: {sent.status.replace(/_/g, ' ')}
-            {sent.submitted_at ? ` · ${formatDateTime(sent.submitted_at)}` : ''}. You will be told here when
+            {sent.submitted_at ? `, sent ${formatDateTime(sent.submitted_at)}` : ''}. You will be told here when
             it is reviewed.
           </p>
         </Banner>
@@ -247,7 +246,7 @@ export function AssignmentDetail(): JSX.Element {
 
       {assignment.last_submission ? (
         <p className="nv-muted">
-          Last sent {formatDateTime(assignment.last_submission.submitted_at) || 'just now'} ·{' '}
+          Last sent {formatDateTime(assignment.last_submission.submitted_at) || 'just now'}, status{' '}
           {assignment.last_submission.status.replace(/_/g, ' ')}
         </p>
       ) : null}

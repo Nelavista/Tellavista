@@ -38,7 +38,7 @@ export function CbtHistory(): JSX.Element {
   if (resource.status === 'off') {
     return (
       <div className="nv-stack">
-        <PageHeader eyebrow="Academia · CBT" title="CBT history" />
+        <PageHeader title="CBT history" />
         <EmptyState
           title="CBT history is not switched on here"
           body="This environment has the feature off. It is not a missing attempt record."
@@ -50,7 +50,7 @@ export function CbtHistory(): JSX.Element {
   if (resource.status === 'missing' || resource.status === 'error') {
     return (
       <div className="nv-stack">
-        <PageHeader eyebrow="Academia · CBT" title="CBT history" />
+        <PageHeader title="CBT history" />
         <ErrorState
           title="The attempt history did not load"
           body={resource.message}
@@ -80,7 +80,6 @@ export function CbtHistory(): JSX.Element {
   return (
     <div className="nv-stack nv-stack--loose">
       <PageHeader
-        eyebrow="Academia · CBT"
         title="CBT history"
         description="Every answered practice question, newest first, with your answer, the correct key and the explanation."
         actions={

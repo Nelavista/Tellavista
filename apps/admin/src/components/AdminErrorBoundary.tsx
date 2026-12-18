@@ -34,8 +34,7 @@ export class AdminErrorBoundary extends React.Component<{ children: React.ReactN
     return (
       <div className="nv-login">
         <div className="nv-card nv-login__card">
-          <p className="nv-eyebrow">Something broke</p>
-          <h1 className="nv-h1">This ops screen did not finish loading.</h1>
+          <h1 className="nv-h1">Something broke: this ops screen did not finish loading.</h1>
           <p>
             The failure has been logged with its route. Reload the screen to try again; if it keeps happening,
             use the audit trail to check whether the write before it completed.

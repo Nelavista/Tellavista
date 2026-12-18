@@ -431,7 +431,7 @@ Nelavista's subject is the *working record*: a student's learning, evidence, pai
 
 Project-specific rules that follow from the reference:
 
-- **Voice and type.** Instrument Serif for display and editorial statements; Instrument Sans for UI; IBM Plex Mono only where the content is genuinely record-like (codes, amounts, timestamps, step markers). Do not use mono for every small label.
+- **Voice and type.** Newsreader for display and editorial statements; Instrument Sans for UI; IBM Plex Mono only where the content is genuinely record-like (codes, amounts, timestamps, step markers). Do not use mono for every small label.
 - **Signature move.** One italic phrase inside the primary display headline (`Learn it. Prove it. *Get paid for it.*`). Do not repeat the italic treatment on every heading.
 - **One inverted panel per screen.** The dark (light theme) or light (dark theme) panel marks "what stays with you" on marketing and the primary next action on the dashboard.
 - **Numbers must be real.** KPI values and counts come from the API (`enrolments`, `current_semester`, `next_step`). Never invent figures, testimonials, or logos.

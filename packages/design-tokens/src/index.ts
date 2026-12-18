@@ -10,7 +10,7 @@
  */
 
 export const fonts = {
-  serif: "'Instrument Serif', 'Iowan Old Style', 'Palatino Linotype', Georgia, serif",
+  serif: "'Newsreader', 'Iowan Old Style', 'Palatino Linotype', Georgia, serif",
   sans: "'Instrument Sans', 'Segoe UI', system-ui, -apple-system, sans-serif",
   mono: "'IBM Plex Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace",
 } as const;
@@ -92,15 +92,16 @@ export const dark = {
   textMuted: '#8FA8C8',
   // 5.07:1 on accentSubtle (was 4.31, failing), 6.12:1 on bg.
   textSubtle: '#7890B0',
-  accent: '#6E8BFF',
-  accentStrong: '#8FA8FF',
+  // Calmer periwinkle (saturation 0.74, was 1.0): 8.56-10.32:1 on dark surfaces.
+  accent: '#A9B8F2',
+  accentStrong: '#CBD4F8',
   accentSubtle: '#101D3D',
   accentContrast: '#050810',
   success: '#2DD4BF',
   warning: '#F5B942',
   danger: '#FF6B6B',
   info: '#7CC7FF',
-  focusRing: '#8FA8FF',
+  focusRing: '#CBD4F8',
 } as const;
 
 export const light = {

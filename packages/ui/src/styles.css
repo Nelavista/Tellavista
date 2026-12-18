@@ -13,20 +13,22 @@
   src: url('./fonts/instrument-sans-latin.woff2') format('woff2');
 }
 
+/* Newsreader: an editorial serif drawn for reading on screens. Headings read
+   like a printed record a student can hand to an employer. Variable weight. */
 @font-face {
-  font-family: 'Instrument Serif';
+  font-family: 'Newsreader';
   font-style: normal;
-  font-weight: 400;
+  font-weight: 200 800;
   font-display: swap;
-  src: url('./fonts/instrument-serif-latin.woff2') format('woff2');
+  src: url('./fonts/newsreader-latin.woff2') format('woff2');
 }
 
 @font-face {
-  font-family: 'Instrument Serif';
+  font-family: 'Newsreader';
   font-style: italic;
-  font-weight: 400;
+  font-weight: 200 800;
   font-display: swap;
-  src: url('./fonts/instrument-serif-italic-latin.woff2') format('woff2');
+  src: url('./fonts/newsreader-italic-latin.woff2') format('woff2');
 }
 
 @font-face {
@@ -56,17 +58,17 @@
   --nv-text: #eef2f7;
   --nv-text-muted: #8fa8c8;
   --nv-text-subtle: #7890b0;
-  --nv-accent: #6e8bff;
-  --nv-accent-strong: #8fa8ff;
+  --nv-accent: #a9b8f2;
+  --nv-accent-strong: #cbd4f8;
   --nv-accent-subtle: #101d3d;
   --nv-accent-contrast: #050810;
   --nv-success: #2dd4bf;
   --nv-warning: #f5b942;
   --nv-danger: #ff6b6b;
   --nv-info: #7cc7ff;
-  --nv-focus-ring: #8fa8ff;
+  --nv-focus-ring: #cbd4f8;
   --nv-font: 'Instrument Sans', 'Segoe UI', system-ui, -apple-system, sans-serif;
-  --nv-font-serif: 'Instrument Serif', 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
+  --nv-font-serif: 'Newsreader', 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
   --nv-font-mono: 'IBM Plex Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
   --nv-text-xs: 12px;
   --nv-text-sm: 14px;

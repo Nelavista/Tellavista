@@ -37,7 +37,7 @@ export function SharedProfile(): JSX.Element {
   if (resource.status !== 'ready') {
     return (
       <div className="nv-stack" style={{ maxWidth: '42rem', margin: '0 auto' }}>
-        <PageHeader eyebrow="Shared profile" title="This link is not active" />
+        <PageHeader title="This link is not active" />
         <Banner tone="warning">
           <p>It may have expired or been revoked by the student. Ask them for a new link.</p>
         </Banner>
@@ -66,7 +66,6 @@ export function SharedProfile(): JSX.Element {
   return (
     <div className="nv-stack" style={{ maxWidth: '56rem', margin: '0 auto' }}>
       <PageHeader
-        eyebrow="Shared evidence profile"
         title={data.display_name ?? 'A Nelavista student'}
         description="Everything below is generated from verified work. Nothing on this page is self-reported."
         actions={<Badge tone="success">Verified record</Badge>}
@@ -101,9 +100,9 @@ export function SharedProfile(): JSX.Element {
       {data.academic ? (
         <Panel title="Academic" actions={<GraduationCap aria-hidden="true" size={16} />}>
           <p>
-            {data.academic.university ?? 'University not set'} ·{' '}
+            {data.academic.university ?? 'University not set'},{' '}
             {data.academic.department ?? 'Department not set'}
-            {data.academic.level ? ` · Level ${data.academic.level}` : ''}
+            {data.academic.level ? `, level ${data.academic.level}` : ''}
           </p>
         </Panel>
       ) : null}
@@ -113,10 +112,10 @@ export function SharedProfile(): JSX.Element {
           <div className="nv-row nv-row--between">
             <p>
               {data.quality.overall.reviews_count} review
-              {data.quality.overall.reviews_count === 1 ? '' : 's'} · {data.quality.overall.approvals}{' '}
+              {data.quality.overall.reviews_count === 1 ? '' : 's'}, {data.quality.overall.approvals}{' '}
               approved
               {data.quality.overall.average_score !== null
-                ? ` · ${data.quality.overall.average_score}% average`
+                ? `, ${data.quality.overall.average_score}% average`
                 : ''}
             </p>
             <Badge tone="info">From reviewed work</Badge>
@@ -131,8 +130,7 @@ export function SharedProfile(): JSX.Element {
               <li key={row.submission_id}>
                 <strong>{row.assignment}</strong>
                 <span className="nv-muted">
-                  {' '}
-                  · {row.project.title} · approved {when(row.approved_at)}
+                  , {row.project.title}, approved {when(row.approved_at)}
                 </span>
               </li>
             ))}
@@ -146,13 +144,13 @@ export function SharedProfile(): JSX.Element {
             {data.availability.hours_per_week !== null
               ? `${data.availability.hours_per_week} hours per week`
               : 'Hours not stated'}
-            {data.availability.available_from ? ` · from ${data.availability.available_from}` : ''}
+            {data.availability.available_from ? `, from ${data.availability.available_from}` : ''}
           </p>
           {data.availability.languages.length > 0 ? (
             <p className="nv-muted">
               {data.availability.languages
                 .map((language) => `${language.language} (${language.level})`)
-                .join(' · ')}
+                .join(', ')}
             </p>
           ) : null}
         </Panel>

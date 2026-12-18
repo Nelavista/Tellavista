@@ -44,7 +44,6 @@ export function Users(): JSX.Element {
   return (
     <div className="nv-stack">
       <PageHeader
-        eyebrow="Trust"
         title="Users"
         description="Look up an account to answer a support question. Changes to roles and money happen in their own screens, with their own audit rows."
       />
@@ -112,7 +111,7 @@ export function Users(): JSX.Element {
                       <td>
                         {row.name ?? row.username}
                         <div className="nv-muted">
-                          #{row.id} · {row.username}
+                          #{row.id}, {row.username}
                         </div>
                       </td>
                       <td>{row.email}</td>
@@ -155,7 +154,7 @@ export function Users(): JSX.Element {
             <div>
               <dt>Email</dt>
               <dd>
-                {detail.email} · #{detail.id}
+                {detail.email}, user #{detail.id}
               </dd>
             </div>
             <div>

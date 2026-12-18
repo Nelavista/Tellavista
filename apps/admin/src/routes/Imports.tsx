@@ -70,7 +70,6 @@ export function Imports(): JSX.Element {
   return (
     <div className="nv-stack">
       <PageHeader
-        eyebrow="Data"
         title="Import runs"
         description="Dry-run first. An apply writes rows and keeps this report as its receipt; nothing here reads the V1 database."
         actions={

@@ -47,7 +47,6 @@ export function Impact(): JSX.Element {
         <Reveal>
           <div className="nv-grid--2">
             <div className="nv-stack">
-              <p className="nv-eyebrow">Impact</p>
               <h1 className="nv-display" style={{ fontSize: 'clamp(2.6rem, 6vw, 4.8rem)' }}>
                 Make the work easier to trust.
               </h1>
@@ -70,7 +69,7 @@ export function Impact(): JSX.Element {
               </div>
             </div>
             <div className="nv-card nv-stack">
-              <p className="nv-eyebrow">What we can stand behind</p>
+              <h2 className="nv-h4">What we can stand behind</h2>
               <ul className="nv-list">
                 <li className="nv-row">
                   <Check aria-hidden="true" size={16} />
@@ -94,7 +93,6 @@ export function Impact(): JSX.Element {
         <Reveal>
           <div className="nv-section-head">
             <div>
-              <p className="nv-eyebrow">The working record</p>
               <h2 id="impact-figures">What the platform has recorded.</h2>
             </div>
             <p>
@@ -147,12 +145,12 @@ export function Impact(): JSX.Element {
             {data.paid_by_currency.length > 0 ? (
               <Reveal delay={0.08}>
                 <div className="nv-card nv-stack" style={{ marginTop: 'var(--nv-space-lg)' }}>
-                  <p className="nv-eyebrow">Paid to students</p>
+                  <h3 className="nv-h4">Paid to students</h3>
                   <ul className="nv-list">
                     {data.paid_by_currency.map((row) => (
                       <li key={row.currency}>
                         <span className="nv-h3">{formatMoney(row.amount_minor, row.currency)}</span>
-                        <span className="nv-meta"> · {row.currency}</span>
+                        <span className="nv-meta"> ({row.currency})</span>
                       </li>
                     ))}
                   </ul>
@@ -181,7 +179,6 @@ export function Impact(): JSX.Element {
         <Reveal>
           <div className="nv-section-head">
             <div>
-              <p className="nv-eyebrow">How impact shows up</p>
               <h2>The record is the outcome.</h2>
             </div>
             <p>

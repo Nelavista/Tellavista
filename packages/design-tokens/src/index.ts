@@ -21,8 +21,11 @@ export const typography = {
   monoFamily: fonts.mono,
   sizes: {
     xs: 12,
-    sm: 13,
-    md: 15,
+    sm: 14,
+    // Controls and dense UI text; 16 also stops iOS zooming into focused fields.
+    md: 16,
+    // Running text (house rules: body at least 16px, 17-18 preferred).
+    body: 17,
     lg: 18,
     xl: 22,
     xxl: 28,
@@ -83,9 +86,12 @@ export const dark = {
   surfaceSunken: '#03060D',
   border: '#1C2A3A',
   borderStrong: '#2B4055',
+  // Form-field outlines must reach 3:1 (WCAG 1.4.11): 3.18-3.57 on bg/surface/raised.
+  borderField: '#52698A',
   text: '#EEF2F7',
   textMuted: '#8FA8C8',
-  textSubtle: '#6B84A3',
+  // 5.07:1 on accentSubtle (was 4.31, failing), 6.12:1 on bg.
+  textSubtle: '#7890B0',
   accent: '#6E8BFF',
   accentStrong: '#8FA8FF',
   accentSubtle: '#101D3D',
@@ -106,9 +112,12 @@ export const light = {
   surfaceSunken: '#FBFCFE',
   border: '#DCE3EC',
   borderStrong: '#B9C6D8',
+  // 3.31-3.72:1 on bg/surface/raised.
+  borderField: '#768699',
   text: '#0B1A2F',
   textMuted: '#3F5470',
-  textSubtle: '#6B7F99',
+  // 4.83-5.64:1 on every light surface (was 3.51-4.10, failing).
+  textSubtle: '#56697F',
   accent: '#1535A8',
   accentStrong: '#0F2A86',
   accentSubtle: '#E8EDFF',

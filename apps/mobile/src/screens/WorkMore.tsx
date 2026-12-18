@@ -121,7 +121,7 @@ export function MessagesScreen({ assignmentId }: { assignmentId: number }): JSX.
         return (
           <Card key={message.id} tone={mine ? 'tinted' : 'default'}>
             <Muted>
-              {mine ? 'You' : 'Reviewer'} · {whenLabel(message.created_at)}
+              {mine ? 'You' : 'Reviewer'}, {whenLabel(message.created_at)}
             </Muted>
             <Body>{message.body}</Body>
           </Card>

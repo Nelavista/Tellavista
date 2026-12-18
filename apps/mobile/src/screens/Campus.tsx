@@ -253,7 +253,7 @@ export function CampusMapScreen({ universityId }: { universityId?: number }): JS
           />
           {selected ? (
             <Muted>
-              {selected.name} · {selected.location_count} {selected.location_count === 1 ? 'place' : 'places'}
+              {selected.name}, {selected.location_count} {selected.location_count === 1 ? 'place' : 'places'}
             </Muted>
           ) : null}
         </>

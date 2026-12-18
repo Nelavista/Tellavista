@@ -103,7 +103,7 @@ export function AfricanLanguages(): JSX.Element {
   if (skills.resource.status === 'off') {
     return (
       <div className="nv-stack">
-        <PageHeader eyebrow="Prove" title="African Languages Lab" />
+        <PageHeader title="African Languages Lab" />
         <Banner tone="info">
           <p>The skills journey is not switched on for this environment yet.</p>
         </Banner>
@@ -124,7 +124,7 @@ export function AfricanLanguages(): JSX.Element {
   if (skills.resource.status !== 'ready') {
     return (
       <div className="nv-stack">
-        <PageHeader eyebrow="Prove" title="African Languages Lab" />
+        <PageHeader title="African Languages Lab" />
         <ErrorState
           body={skills.resource.message}
           action={
@@ -144,7 +144,6 @@ export function AfricanLanguages(): JSX.Element {
   return (
     <div className="nv-stack nv-stack--loose">
       <PageHeader
-        eyebrow="Prove"
         title="African Languages Lab"
         description="Transcription, translation, speech and annotation work in African languages. Every skill ends in a scored assessment, so a language you work in can be proven, not just claimed."
         actions={
@@ -278,7 +277,7 @@ export function AfricanLanguages(): JSX.Element {
                     <p className="nv-meta">
                       {[skill.category, skill.language_label, (skill.levels ?? []).join(', ')]
                         .filter(Boolean)
-                        .join(' · ')}
+                        .join('; ')}
                     </p>
                   </div>
                   <Badge tone={skill.published_paths > 0 ? 'success' : 'neutral'}>

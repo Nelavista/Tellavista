@@ -34,8 +34,8 @@ export function Notifications({ navigate }: { navigate: (route: Route) => void }
               <H2>{row.title}</H2>
               <Body>{row.body}</Body>
               <Muted>
-                {row.kind} · {row.created_at.slice(0, 16).replace('T', ' ')}
-                {row.read_at === null ? ' · unread' : ''}
+                {row.kind}, {row.created_at.slice(0, 16).replace('T', ' ')}
+                {row.read_at === null ? ', unread' : ''}
               </Muted>
             </Card>
           ))}
@@ -136,7 +136,7 @@ export function Settings({
       <Card>
         <H2>{me.name ?? me.username}</H2>
         <Muted>
-          {me.email} · {me.email_verified ? 'confirmed' : 'not confirmed'}
+          {me.email}, {me.email_verified ? 'confirmed' : 'not confirmed'}
         </Muted>
         {me.email_verified ? null : (
           <Button

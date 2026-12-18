@@ -9,7 +9,6 @@ export function Contact(): JSX.Element {
     <section className="nv-container nv-section">
       <div className="nv-contact-grid">
         <div className="nv-stack">
-          <p className="nv-eyebrow">Contact</p>
           <h1 className="nv-display" style={{ fontSize: 'clamp(2.6rem, 6vw, 4.8rem)' }}>
             Tell us what is not working.
           </h1>

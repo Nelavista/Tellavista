@@ -59,7 +59,6 @@ export function Pricing(): JSX.Element {
       <section className="nv-container nv-section">
         <Reveal>
           <div className="nv-stack" style={{ maxWidth: '58rem' }}>
-            <p className="nv-eyebrow">Pricing</p>
             <h1 className="nv-display" style={{ fontSize: 'clamp(2.6rem, 6vw, 4.8rem)' }}>
               Pricing that follows the work.
             </h1>
@@ -108,7 +107,6 @@ export function Pricing(): JSX.Element {
         <div className="nv-grid--2">
           <Reveal>
             <div className="nv-stack">
-              <p className="nv-eyebrow">What a quote covers</p>
               <h2 className="nv-h2">The price is attached to the brief.</h2>
               <p className="nv-lede">
                 A managed brief is not a licence fee. The quote reflects the work Nelavista has to scope,
@@ -147,7 +145,6 @@ export function Pricing(): JSX.Element {
       <section className="nv-container nv-section--tight">
         <Reveal>
           <div className="nv-card nv-stack nv-stack--tight">
-            <p className="nv-eyebrow">Need a number?</p>
             <h2 className="nv-h2">Tell us the brief, not the headcount.</h2>
             <p className="nv-lede">
               Send the task, the volume, the deadline and the quality bar. We will reply with a scoped quote

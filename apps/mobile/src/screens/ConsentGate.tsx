@@ -59,7 +59,7 @@ export function ConsentGate({
   const labels = needs.map((item) => item.label).join(' and ');
 
   return (
-    <Screen eyebrow="Before you continue" title="Updated terms">
+    <Screen title="Updated terms">
       <Headline soft={`Version ${version} is now current.`} strong="We published a new version." />
       <Muted>Read the documents below and accept them to keep using Nelavista on this device.</Muted>
       <Card>

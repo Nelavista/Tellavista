@@ -39,7 +39,7 @@ export function Opportunities(): JSX.Element {
   if (resource.status === 'off') {
     return (
       <div className="nv-stack">
-        <PageHeader eyebrow="Work" title="Opportunities" />
+        <PageHeader title="Opportunities" />
         <Banner tone="info">
           <p>
             Opportunities are not switched on for this environment yet. Your learning and proof are
@@ -53,7 +53,7 @@ export function Opportunities(): JSX.Element {
   if (resource.status !== 'ready') {
     return (
       <div className="nv-stack">
-        <PageHeader eyebrow="Work" title="Opportunities" />
+        <PageHeader title="Opportunities" />
         <ErrorState
           body={resource.message}
           action={
@@ -72,7 +72,6 @@ export function Opportunities(): JSX.Element {
   return (
     <div className="nv-stack">
       <PageHeader
-        eyebrow="Work"
         title="Opportunities"
         description={
           rows.length === 0
@@ -115,7 +114,7 @@ export function Opportunities(): JSX.Element {
                     </Link>
                     <p className="nv-meta">
                       {row.type === 'managed' ? 'Managed by Nelavista' : 'External listing'}
-                      {row.client_name ? ` · ${row.client_name}` : ''} ·{' '}
+                      {row.client_name ? `, ${row.client_name}` : ''},{' '}
                       {rateLabel(row.currency, row.rate_minor)}
                     </p>
                   </div>
@@ -127,7 +126,7 @@ export function Opportunities(): JSX.Element {
                 {row.description ? <p className="nv-muted">{row.description}</p> : null}
 
                 {row.match.qualifies_because.length > 0 && row.match.eligible ? (
-                  <p className="nv-muted">Because: {row.match.qualifies_because.join(' · ')}</p>
+                  <p className="nv-muted">Because: {row.match.qualifies_because.join('; ')}</p>
                 ) : null}
 
                 {!row.match.eligible && row.match.next_steps.length > 0 ? (

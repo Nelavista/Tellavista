@@ -26,7 +26,7 @@ export function SkillDetail(): JSX.Element {
   if (resource.status !== 'ready') {
     return (
       <div className="nv-stack">
-        <PageHeader eyebrow="Skills" title="Skill" />
+        <PageHeader title="Skill" />
         {resource.status === 'off' ? (
           <Banner tone="info">
             <p>The skills journey is not switched on for this environment yet.</p>
@@ -53,7 +53,6 @@ export function SkillDetail(): JSX.Element {
   return (
     <div className="nv-stack">
       <PageHeader
-        eyebrow="Skill"
         title={skill.name}
         description={skill.description ?? undefined}
         actions={
@@ -87,8 +86,7 @@ export function SkillDetail(): JSX.Element {
                       {path.level}
                       {path.estimated_hours ? (
                         <span>
-                          {' '}
-                          · <Clock aria-hidden="true" size={12} /> about {path.estimated_hours} hour
+                          ,{' '}<Clock aria-hidden="true" size={12} /> about {path.estimated_hours} hour
                           {path.estimated_hours === 1 ? '' : 's'}
                         </span>
                       ) : null}

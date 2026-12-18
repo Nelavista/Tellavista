@@ -86,7 +86,6 @@ export function Features(): JSX.Element {
       <section className="nv-container nv-section">
         <Reveal>
           <div className="nv-stack" style={{ maxWidth: '54rem' }}>
-            <p className="nv-eyebrow">Features</p>
             <h1 className="nv-display" style={{ fontSize: 'clamp(2.6rem, 6vw, 4.8rem)' }}>
               One record for the whole journey.
             </h1>
@@ -101,11 +100,10 @@ export function Features(): JSX.Element {
       <section className="nv-container nv-section nv-section--tight">
         <Reveal>
           <div className="nv-feature-grid">
-            {FEATURES.map((feature, index) => {
+            {FEATURES.map((feature) => {
               const Icon = feature.icon;
               return (
                 <article className="nv-feature" key={feature.title}>
-                  <span className="nv-feature__number">{String(index + 1).padStart(2, '0')}</span>
                   <Icon aria-hidden="true" size={20} strokeWidth={1.6} />
                   <h2>{feature.title}</h2>
                   <p>{feature.body}</p>
@@ -136,7 +134,6 @@ export function Features(): JSX.Element {
         <Reveal>
           <div className="nv-grid--2">
             <div className="nv-stack">
-              <p className="nv-eyebrow">What makes it different</p>
               <h2 className="nv-h1">The evidence is the product.</h2>
               <p className="nv-lede">
                 A status with no evidence is a sticker. Every verified item in Nelavista keeps the
@@ -156,7 +153,7 @@ export function Features(): JSX.Element {
                 </div>
                 <div>
                   <p className="nv-h3">Data annotation</p>
-                  <p className="nv-muted">Practical task · 5 hours · reviewed</p>
+                  <p className="nv-muted">Practical task, 5 hours, reviewed</p>
                 </div>
                 <div className="nv-divider" />
                 <div className="nv-row nv-row--between">

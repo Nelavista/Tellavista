@@ -31,7 +31,7 @@ export function MyLearning(): JSX.Element {
   if (resource.status === 'off') {
     return (
       <div className="nv-stack">
-        <PageHeader eyebrow="Skills" title="My learning" />
+        <PageHeader title="My learning" />
         <Banner tone="info">
           <p>The skills journey is not switched on for this environment yet.</p>
         </Banner>
@@ -45,7 +45,7 @@ export function MyLearning(): JSX.Element {
   if (resource.status !== 'ready') {
     return (
       <div className="nv-stack">
-        <PageHeader eyebrow="Skills" title="My learning" />
+        <PageHeader title="My learning" />
         <ErrorState
           body={resource.message}
           action={
@@ -63,7 +63,6 @@ export function MyLearning(): JSX.Element {
   return (
     <div className="nv-stack">
       <PageHeader
-        eyebrow="Skills"
         title="My learning"
         description="Only paths you have opened appear here. Progress is saved per step, not per visit."
         actions={

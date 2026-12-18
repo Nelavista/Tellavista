@@ -20,7 +20,6 @@ export function Applications(): JSX.Element {
   return (
     <div className="nv-stack nv-stack--loose">
       <PageHeader
-        eyebrow="Work"
         title="My applications"
         description="Every application you have made, with its current status and the note the reviewer left."
         actions={

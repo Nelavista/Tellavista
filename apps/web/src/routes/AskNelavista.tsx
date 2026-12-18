@@ -114,7 +114,7 @@ export function AskNelavista(): JSX.Element {
   if (state.resource.status === 'off') {
     return (
       <div className="nv-stack">
-        <PageHeader eyebrow="Academia" title="Ask Nelavista" />
+        <PageHeader title="Ask Nelavista" />
         <Banner tone="info">
           <p>Academia is not switched on for this environment yet.</p>
         </Banner>
@@ -137,7 +137,7 @@ export function AskNelavista(): JSX.Element {
   if (state.resource.status !== 'ready') {
     return (
       <div className="nv-stack">
-        <PageHeader eyebrow="Academia" title="Ask Nelavista" />
+        <PageHeader title="Ask Nelavista" />
         <ErrorState
           body={state.resource.message}
           action={
@@ -153,7 +153,6 @@ export function AskNelavista(): JSX.Element {
   return (
     <div className="nv-stack">
       <PageHeader
-        eyebrow="Academia"
         title="Ask Nelavista"
         description="Answers come only from material in your enrolled courses. If it is not there, the answer says so instead of guessing."
         actions={
@@ -201,7 +200,7 @@ export function AskNelavista(): JSX.Element {
                               <Link to={`/academia/materials/${citation.material_id}`}>
                                 {citation.material_title}
                               </Link>
-                              <span className="nv-muted"> · {citation.course_code}</span>
+                              <span className="nv-muted"> ({citation.course_code})</span>
                             </li>
                           ))}
                         </ul>
@@ -312,7 +311,7 @@ export function AskNelavista(): JSX.Element {
                         {row.title ?? `Conversation #${row.id}`}
                         <ArrowRight aria-hidden="true" size={14} />
                       </button>
-                      {row.course ? <span className="nv-muted"> · {row.course.code}</span> : null}
+                      {row.course ? <span className="nv-muted"> ({row.course.code})</span> : null}
                     </li>
                   ))}
                 </ul>
@@ -320,8 +319,9 @@ export function AskNelavista(): JSX.Element {
             ) : null}
           </Panel>
 
-          <p className="nv-muted">
-            <Link to="/academia/materials">Open your materials</Link> · <Link to="/academia">Dashboard</Link>
+          <p className="nv-row nv-muted">
+            <Link to="/academia/materials">Open your materials</Link>
+            <Link to="/academia">Dashboard</Link>
           </p>
         </div>
       </div>

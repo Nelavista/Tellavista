@@ -82,7 +82,7 @@ export function Verification(): JSX.Element {
   if (badges.resource.status === 'off' || catalog.resource.status === 'off') {
     return (
       <div className="nv-stack">
-        <PageHeader eyebrow="Prove" title="Verification" />
+        <PageHeader title="Verification" />
         <Banner tone="info">
           <p>
             Verification is not switched on for this environment yet. Your account, courses and learning are
@@ -100,7 +100,7 @@ export function Verification(): JSX.Element {
     const failed = badges.resource.status !== 'ready' ? badges.resource : catalog.resource;
     return (
       <div className="nv-stack">
-        <PageHeader eyebrow="Prove" title="Verification" />
+        <PageHeader title="Verification" />
         <ErrorState
           body={'message' in failed ? failed.message : undefined}
           action={
@@ -139,7 +139,6 @@ export function Verification(): JSX.Element {
   return (
     <div className="nv-stack">
       <PageHeader
-        eyebrow="Prove"
         title="Verification"
         description="Proof comes from passing an assessment with known answers. Watching a lesson or pressing complete is never verification."
         actions={
@@ -168,9 +167,9 @@ export function Verification(): JSX.Element {
               return (
                 <li key={skill.skill_id}>
                   <strong>{skill.skill}</strong>: {statusCopy(skill.status).label}
-                  {skill.status_reason ? <span className="nv-muted"> · {skill.status_reason}</span> : null}
+                  {skill.status_reason ? <span className="nv-muted">: {skill.status_reason}</span> : null}
                   {skill.status_changed_at ? (
-                    <span className="nv-muted"> · {formatDateTime(skill.status_changed_at)}</span>
+                    <span className="nv-muted">, {formatDateTime(skill.status_changed_at)}</span>
                   ) : null}
                   {link ? (
                     <div className="nv-row">
@@ -322,7 +321,7 @@ export function Verification(): JSX.Element {
                     <ArrowRight aria-hidden="true" size={14} />
                   </Link>
                 </div>
-                <p className="nv-muted">Reviewed against a rubric · read the brief before you start</p>
+                <p className="nv-muted">Reviewed against a rubric. Read the brief before you start.</p>
               </li>
             ))}
           </ul>

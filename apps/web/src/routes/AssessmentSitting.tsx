@@ -236,7 +236,7 @@ function Result({ result }: { result: AttemptResultOut }): JSX.Element {
         <p>
           Score: {result.score}
           {result.pass_threshold !== null && result.pass_threshold !== undefined
-            ? ` · pass mark ${result.pass_threshold}%`
+            ? `, pass mark ${result.pass_threshold}%`
             : ''}
         </p>
         {result.expired ? (
@@ -348,7 +348,7 @@ export function AssessmentSitting(): JSX.Element {
   if (sitting.status === 'off') {
     return (
       <div className="nv-stack">
-        <PageHeader eyebrow="Verification" title="Assessment" />
+        <PageHeader title="Assessment" />
         <Banner tone="info">
           <p>Verification is not switched on for this environment yet.</p>
         </Banner>
@@ -362,7 +362,7 @@ export function AssessmentSitting(): JSX.Element {
   if (sitting.status === 'error') {
     return (
       <div className="nv-stack">
-        <PageHeader eyebrow="Verification" title="Assessment" />
+        <PageHeader title="Assessment" />
         <ErrorState body={sitting.message} />
         <p className="nv-muted">
           <Link to="/verification">Back to verification</Link>
@@ -413,11 +413,10 @@ export function AssessmentSitting(): JSX.Element {
       ) : (
         <>
           <PageHeader
-            eyebrow="Assessment"
             title="Assessment"
             description={`${attempt.tasks.length} task${
               attempt.tasks.length === 1 ? '' : 's'
-            } · expires ${formatDateTime(attempt.expires_at) || 'in 24 hours'}. Leaving this page does not lose the sitting: it resumes exactly these tasks.`}
+            }, expires ${formatDateTime(attempt.expires_at) || 'in 24 hours'}. Leaving this page does not lose the sitting: it resumes exactly these tasks.`}
             actions={
               <Badge tone="info">
                 <Clock aria-hidden="true" size={13} /> Timed

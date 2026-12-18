@@ -293,7 +293,6 @@ export function Gigs(): JSX.Element {
   return (
     <div className="nv-stack nv-stack--loose">
       <PageHeader
-        eyebrow="Opportunities"
         title="Gigs"
         description="Paid gigs a provider or partner offers and pays for. Students apply on the provider's page; Nelavista never handles the money. Manual and partner gigs need re-verifying every 14 days or they show as availability unknown."
         actions={
@@ -490,14 +489,14 @@ export function Gigs(): JSX.Element {
                 <div className="nv-row nv-row--between" style={{ alignItems: 'flex-start' }}>
                   <div style={{ minWidth: 0 }}>
                     <p className="nv-h4">
-                      #{gig.id} · {gig.title}
+                      #{gig.id} {gig.title}
                     </p>
                     <p className="nv-meta">
-                      {gig.organization} · via {gig.provider_name} ({gig.origin}) · {gig.pay_label}
-                      {gig.last_verified_at ? ` · checked ${when(gig.last_verified_at)}` : ' · never verified'}
+                      {gig.organization}, via {gig.provider_name} ({gig.origin}), {gig.pay_label},{' '}
+                      {gig.last_verified_at ? `checked ${when(gig.last_verified_at)}` : 'never verified'}
                     </p>
                     <p className="nv-meta">
-                      {gig.stats.views} views · {gig.stats.apply_clicks} apply-outs · {gig.stats.saved} saved ·{' '}
+                      {gig.stats.views} views, {gig.stats.apply_clicks} apply-outs, {gig.stats.saved} saved,{' '}
                       {gig.stats.applied} applied
                     </p>
                     {!gig.is_published && gig.publish_problems.length > 0 ? (

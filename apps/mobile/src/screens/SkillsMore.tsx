@@ -187,7 +187,7 @@ export function AttemptReviewScreen({ id }: { id: number }): JSX.Element {
                   {submitted ? <Muted>Submitted {submitted}</Muted> : null}
                 </Card>
 
-                <Section title={`Tasks · ${data.tasks.length}`}>
+                <Section title={`Tasks (${data.tasks.length})`}>
                   {data.tasks.length === 0 ? (
                     <Empty
                       title="Nothing to review"
@@ -254,7 +254,7 @@ export function PracticalListScreen(): JSX.Element {
             <ListRow
               key={task.id}
               title={task.title}
-              meta="Reviewed against a rubric · read the brief first"
+              meta="Reviewed against a rubric. Read the brief first."
               badge={<Badge label="Human review" tone="info" />}
               onPress={() => nav.navigate({ name: 'practical-task', slug: task.slug })}
             />

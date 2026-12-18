@@ -186,7 +186,7 @@ export function AppShell({ children }: { children: React.ReactNode }): JSX.Eleme
   const activeMobileTo = activeDestination(location.pathname, MOBILE);
 
   React.useEffect(() => {
-    document.title = `${titleFor(location.pathname)} · Nelavista`;
+    document.title = `${titleFor(location.pathname)} | Nelavista`;
     window.scrollTo(0, 0);
     if (firstRoute.current) {
       firstRoute.current = false;

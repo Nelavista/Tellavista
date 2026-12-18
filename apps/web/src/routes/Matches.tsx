@@ -38,7 +38,7 @@ function MatchRow({ match }: { match: MatchOut }): JSX.Element {
           </Link>
           <p className="nv-meta">
             {match.type === 'managed' ? 'Managed by Nelavista' : 'External listing'}
-            {match.client_name ? ` · ${match.client_name}` : ''} ·{' '}
+            {match.client_name ? `, ${match.client_name}` : ''},{' '}
             {rateLabel(match.currency, match.rate_minor)}
           </p>
         </div>
@@ -53,7 +53,7 @@ function MatchRow({ match }: { match: MatchOut }): JSX.Element {
       {match.blocked && match.blocked_reason ? <p className="nv-muted">{match.blocked_reason}</p> : null}
 
       {match.qualifies_because.length > 0 ? (
-        <p className="nv-muted">Because: {match.qualifies_because.join(' · ')}</p>
+        <p className="nv-muted">Because: {match.qualifies_because.join('; ')}</p>
       ) : null}
 
       {match.next_steps.length > 0 ? (
@@ -93,7 +93,7 @@ export function Matches(): JSX.Element {
   if (resource.status === 'off') {
     return (
       <div className="nv-stack">
-        <PageHeader eyebrow="Work" title="Matches" />
+        <PageHeader title="Matches" />
         <Banner tone="info">
           <p>Matching is not switched on for this environment yet. Your learning and proof are unaffected.</p>
         </Banner>
@@ -104,7 +104,7 @@ export function Matches(): JSX.Element {
   if (resource.status !== 'ready') {
     return (
       <div className="nv-stack">
-        <PageHeader eyebrow="Work" title="Matches" />
+        <PageHeader title="Matches" />
         <ErrorState
           body={resource.message}
           action={
@@ -124,7 +124,6 @@ export function Matches(): JSX.Element {
   return (
     <div className="nv-stack">
       <PageHeader
-        eyebrow="Work"
         title="Matches"
         description={
           matches.length === 0

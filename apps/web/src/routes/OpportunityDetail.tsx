@@ -37,7 +37,7 @@ export function OpportunityDetail(): JSX.Element {
   if (resource.status === 'off') {
     return (
       <div className="nv-stack">
-        <PageHeader eyebrow="Work" title="Opportunity" />
+        <PageHeader title="Opportunity" />
         <Banner tone="info">
           <p>Opportunities are not switched on for this environment yet.</p>
         </Banner>
@@ -51,7 +51,7 @@ export function OpportunityDetail(): JSX.Element {
   if (resource.status !== 'ready') {
     return (
       <div className="nv-stack">
-        <PageHeader eyebrow="Work" title="Opportunity" />
+        <PageHeader title="Opportunity" />
         <ErrorState
           body={resource.message}
           action={
@@ -88,9 +88,9 @@ export function OpportunityDetail(): JSX.Element {
   return (
     <div className="nv-stack">
       <PageHeader
-        eyebrow={opportunity.type === 'managed' ? 'Managed work' : 'External listing'}
         title={opportunity.title}
         description={[
+          opportunity.type === 'managed' ? 'Managed work' : 'External listing',
           opportunity.client_name,
           opportunity.headcount ? `${opportunity.headcount} place(s)` : null,
           opportunity.currency && opportunity.rate_minor != null
@@ -98,7 +98,7 @@ export function OpportunityDetail(): JSX.Element {
             : 'Rate shared on the brief',
         ]
           .filter(Boolean)
-          .join(' · ')}
+          .join(', ')}
         actions={
           <Badge
             status={opportunity.match.eligible ? 'verified' : 'at_risk'}
@@ -127,7 +127,7 @@ export function OpportunityDetail(): JSX.Element {
                       {check.met ? 'Met' : check.mandatory ? 'Missing' : 'Optional'}
                     </Badge>{' '}
                     <span>{check.description}</span>
-                    <span className="nv-muted"> · {check.detail}</span>
+                    <span className="nv-muted">: {check.detail}</span>
                   </div>
                 </div>
               </li>
@@ -199,11 +199,11 @@ export function OpportunityDetail(): JSX.Element {
               </ul>
             ) : null}
             {eligibility.resource.data.reasons.length > 0 ? (
-              <p className="nv-muted">Why: {eligibility.resource.data.reasons.join(' · ')}</p>
+              <p className="nv-muted">Why: {eligibility.resource.data.reasons.join('; ')}</p>
             ) : null}
             <p className="nv-meta">
               Contributor terms {eligibility.resource.data.contributor_terms_version}
-              {eligibility.resource.data.age !== null ? ` · age ${eligibility.resource.data.age}` : ''}
+              {eligibility.resource.data.age !== null ? `, age ${eligibility.resource.data.age}` : ''}
             </p>
           </div>
         ) : null}
@@ -259,8 +259,9 @@ export function OpportunityDetail(): JSX.Element {
         </Banner>
       )}
 
-      <p className="nv-muted">
-        <Link to="/verification">Prove a skill</Link> · <Link to="/work">Your work</Link> ·{' '}
+      <p className="nv-row nv-muted">
+        <Link to="/verification">Prove a skill</Link>
+        <Link to="/work">Your work</Link>
         <Link to="/opportunities">All opportunities</Link>
       </p>
     </div>

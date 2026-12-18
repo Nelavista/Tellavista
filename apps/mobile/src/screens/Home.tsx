@@ -51,7 +51,6 @@ export function Home({ me, navigate }: { me: MeOut; navigate: (route: Route) => 
 
   return (
     <Screen
-      eyebrow="Home"
       onRefresh={state.reload}
       right={<IconButton glyph="🔔" label="Notifications" onPress={() => navigate({ name: 'notifications' })} />}
       title={`Hello, ${firstName}`}
@@ -78,7 +77,7 @@ export function Home({ me, navigate }: { me: MeOut; navigate: (route: Route) => 
               <Card>
                 {ready.enrolments.map((row) => (
                   <Body key={row.enrolment_id}>
-                    {row.code} · {row.title}
+                    {row.code}: {row.title}
                   </Body>
                 ))}
                 {ready.current_semester ? <Muted>{ready.current_semester.name}</Muted> : null}

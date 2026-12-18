@@ -37,7 +37,6 @@ import {
   Divider,
   Empty,
   ErrorText,
-  Eyebrow,
   Field,
   H2,
   IconButton,
@@ -116,7 +115,7 @@ function CardRow({ card, onPress }: { card: DiscoverCardOut; onPress: () => void
     <ListRow
       title={card.title}
       subtitle={card.organization}
-      meta={`${humanize(card.category)} · ${deadlineText(card)}`}
+      meta={`${humanize(card.category)}. ${deadlineText(card)}`}
       badge={<CardBadges card={card} />}
       onPress={onPress}
     />
@@ -340,13 +339,13 @@ export function DiscoverDetailScreen({ slug }: { slug: string }): JSX.Element {
   async function share(): Promise<void> {
     const url = `${webBase}/opportunities/discover/${encodeURIComponent(opp.slug)}`;
     try {
-      await Share.share({ title: opp.title, message: `${opp.title} · ${opp.organization}\n${url}`, url });
+      await Share.share({ title: opp.title, message: `${opp.title}\n${opp.organization}\n${url}`, url });
     } catch {
       // Dismissing the share sheet is not an error worth showing.
     }
   }
 
-  const where = [opp.location, opp.delivery_format ? humanize(opp.delivery_format) : null].filter(Boolean).join(' · ');
+  const where = [opp.location, opp.delivery_format ? humanize(opp.delivery_format) : null].filter(Boolean).join(', ');
   const sections: Array<[string, string | null]> = [
     ['Overview', opp.description ?? null],
     ['Eligibility', opp.eligibility ?? null],
@@ -366,9 +365,10 @@ export function DiscoverDetailScreen({ slug }: { slug: string }): JSX.Element {
       right={<IconButton label="Share this opportunity" glyph="↗" onPress={() => void share()} />}
     >
       <Card>
-        <Eyebrow>{humanize(opp.category)}</Eyebrow>
         <H2>{opp.title}</H2>
-        <Muted>{opp.organization}</Muted>
+        <Muted>
+          {humanize(opp.category)} from {opp.organization}
+        </Muted>
         <Row>
           <CardBadges card={{ ...opp, saved: isSaved, applied: isApplied }} />
         </Row>

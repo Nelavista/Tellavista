@@ -64,9 +64,10 @@ export function Topic(): JSX.Element {
   return (
     <div className="nv-stack nv-stack--loose">
       <PageHeader
-        eyebrow={`${topic.course.code} · Topic ${topic.ordinal}`}
         title={topic.title}
-        description={topic.summary ?? `A topic in ${topic.course.title}.`}
+        description={`Topic ${topic.ordinal} of ${topic.course.code}, ${topic.course.title}.${
+          topic.summary ? ` ${topic.summary}` : ''
+        }`}
         actions={
           <div className="nv-row">
             <Link className="nv-button" to={`/academia/cbt?course=${topic.course.code}`}>

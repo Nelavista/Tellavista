@@ -99,7 +99,7 @@ export function Work(): JSX.Element {
   if (assignments.resource.status === 'off') {
     return (
       <div className="nv-stack">
-        <PageHeader eyebrow="Work" title="My work" />
+        <PageHeader title="My work" />
         <Banner tone="info">
           <p>Work is not switched on for this environment yet. Your learning and proof are unaffected.</p>
         </Banner>
@@ -118,7 +118,7 @@ export function Work(): JSX.Element {
     );
     return (
       <div className="nv-stack">
-        <PageHeader eyebrow="Work" title="My work" />
+        <PageHeader title="My work" />
         <ErrorState
           body={failed && 'message' in failed ? failed.message : undefined}
           action={
@@ -151,7 +151,6 @@ export function Work(): JSX.Element {
   return (
     <div className="nv-stack">
       <PageHeader
-        eyebrow="Work"
         title="My work"
         description={
           open.length === 0
@@ -203,7 +202,7 @@ export function Work(): JSX.Element {
                     <strong>{invite.project_title}</strong>
                     <p className="nv-meta">
                       {invite.cohort_name}
-                      {invite.capacity === null ? '' : ` · ${invite.capacity} seats`}
+                      {invite.capacity === null ? '' : `, ${invite.capacity} seats`}
                     </p>
                   </div>
                   <Badge tone="warning">Invited</Badge>
@@ -350,7 +349,7 @@ export function Work(): JSX.Element {
                   {consequences.map((row, index) => (
                     <li key={`${row.kind}-${index}`}>
                       <strong>{row.kind.replace(/_/g, ' ')}</strong>
-                      {row.reason ? <span className="nv-muted"> · {row.reason}</span> : null}
+                      {row.reason ? <span className="nv-muted">: {row.reason}</span> : null}
                     </li>
                   ))}
                 </ul>

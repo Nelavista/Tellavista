@@ -115,11 +115,9 @@ export function TalentScreen({ navigate }: { navigate: (route: Route) => void })
           {profile.remote.data.academic ? (
             <Card>
               <H2>Academic</H2>
-              <Body>
-                {profile.remote.data.academic.university ?? 'University not set'} ·{' '}
-                {profile.remote.data.academic.department ?? 'Department not set'}
-                {profile.remote.data.academic.level ? ` · Level ${profile.remote.data.academic.level}` : ''}
-              </Body>
+              <Body>University: {profile.remote.data.academic.university ?? 'not set'}</Body>
+              <Body>Department: {profile.remote.data.academic.department ?? 'not set'}</Body>
+              {profile.remote.data.academic.level ? <Body>Level: {profile.remote.data.academic.level}</Body> : null}
             </Card>
           ) : null}
 
@@ -128,10 +126,10 @@ export function TalentScreen({ navigate }: { navigate: (route: Route) => void })
               <H2>Quality</H2>
               <Body>
                 {profile.remote.data.quality.overall.reviews_count} review
-                {profile.remote.data.quality.overall.reviews_count === 1 ? '' : 's'} ·{' '}
+                {profile.remote.data.quality.overall.reviews_count === 1 ? '' : 's'},{' '}
                 {profile.remote.data.quality.overall.approvals} approved
                 {profile.remote.data.quality.overall.average_score !== null
-                  ? ` · ${profile.remote.data.quality.overall.average_score}% average`
+                  ? `, ${profile.remote.data.quality.overall.average_score}% average`
                   : ''}
               </Body>
               <Muted>
@@ -146,7 +144,7 @@ export function TalentScreen({ navigate }: { navigate: (route: Route) => void })
               <H2>Delivered work</H2>
               {profile.remote.data.work_history.map((row) => (
                 <Muted key={row.submission_id}>
-                  {row.assignment} · {row.project.title} · approved {when(row.approved_at)}
+                  {row.assignment} for {row.project.title}, approved {when(row.approved_at)}
                 </Muted>
               ))}
             </Card>
@@ -156,8 +154,8 @@ export function TalentScreen({ navigate }: { navigate: (route: Route) => void })
             <Card>
               <H2>Transcript</H2>
               <Body>
-                {profile.remote.data.transcript.counts.learned} learned ·{' '}
-                {profile.remote.data.transcript.counts.proved} proved ·{' '}
+                {profile.remote.data.transcript.counts.learned} learned,{' '}
+                {profile.remote.data.transcript.counts.proved} proved,{' '}
                 {profile.remote.data.transcript.counts.delivered} delivered
               </Body>
               <Button label="Open the full transcript" onPress={() => navigate({ name: 'transcript' })} tone="ghost" />
@@ -228,9 +226,8 @@ export function TalentScreen({ navigate }: { navigate: (route: Route) => void })
           ? shares.remote.data.shares.map((share) => (
               <Card key={share.id}>
                 <H2>{share.label ?? `Link #${share.id}`}</H2>
-                <Muted>
-                  {share.scopes.join(', ')} · expires {when(share.expires_at)}
-                </Muted>
+                <Muted>Shows: {share.scopes.join(', ')}</Muted>
+                <Muted>Expires: {when(share.expires_at)}</Muted>
                 {share.active ? (
                   <Button label="Revoke" onPress={() => void revoke(share.id)} tone="danger" />
                 ) : (
@@ -244,8 +241,10 @@ export function TalentScreen({ navigate }: { navigate: (route: Route) => void })
       <Card>
         <H2>Working with Nelavista</H2>
         <Muted>
-          Curriculum owner: {config.remote.status === 'ready' ? config.remote.data.curriculum_owner : 'Not set'} ·{' '}
-          {config.remote.status === 'ready' ? config.remote.data.curriculum_license : 'Not set'}
+          Curriculum owner: {config.remote.status === 'ready' ? config.remote.data.curriculum_owner : 'Not set'}
+        </Muted>
+        <Muted>
+          Curriculum licence: {config.remote.status === 'ready' ? config.remote.data.curriculum_license : 'Not set'}
         </Muted>
         <Muted>
           Paid work starts at {config.remote.status === 'ready' ? config.remote.data.min_student_age : 16}; under{' '}

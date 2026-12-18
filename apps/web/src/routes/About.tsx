@@ -30,7 +30,6 @@ export function About(): JSX.Element {
         <Reveal>
           <div className="nv-grid--2">
             <div className="nv-stack">
-              <p className="nv-eyebrow">About</p>
               <h1 className="nv-display" style={{ fontSize: 'clamp(2.6rem, 6vw, 4.8rem)' }}>
                 A record that travels with you.
               </h1>
@@ -50,7 +49,7 @@ export function About(): JSX.Element {
                 name="about-record"
               />
               <div className="nv-card nv-stack">
-                <p className="nv-eyebrow">What we are not</p>
+                <h2 className="nv-h4">What we are not</h2>
                 <ul className="nv-list">
                   <li className="nv-row">
                     <Check aria-hidden="true" size={16} />
@@ -79,7 +78,6 @@ export function About(): JSX.Element {
         <Reveal>
           <div className="nv-section-head">
             <div>
-              <p className="nv-eyebrow">Principles</p>
               <h2>What the product refuses to fake.</h2>
             </div>
             <p>

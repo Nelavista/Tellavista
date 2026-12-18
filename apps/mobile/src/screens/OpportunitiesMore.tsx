@@ -53,8 +53,9 @@ function MatchCard({ match, onOpen }: { match: MatchOut; onOpen: () => void }): 
       <H2>{match.title}</H2>
       <Muted>
         {match.type === 'managed' ? 'Managed by Nelavista' : 'External listing'}
-        {match.client_name ? ` · ${match.client_name}` : ''} · {rateLabel(match.currency, match.rate_minor)}
+        {match.client_name ? ` for ${match.client_name}` : ''}
       </Muted>
+      <Muted>{rateLabel(match.currency, match.rate_minor)}</Muted>
       <Row>
         <Badge label={`${match.score} fit`} />
         <Badge
@@ -63,7 +64,7 @@ function MatchCard({ match, onOpen }: { match: MatchOut; onOpen: () => void }): 
         />
       </Row>
       {match.blocked && match.blocked_reason ? <Muted>{match.blocked_reason}</Muted> : null}
-      {match.qualifies_because.length > 0 ? <Muted>Because: {match.qualifies_because.join(' · ')}</Muted> : null}
+      {match.qualifies_because.length > 0 ? <Muted>Because: {match.qualifies_because.join('; ')}</Muted> : null}
       {match.next_steps.length > 0 ? (
         <>
           <Muted>Closest next step:</Muted>
@@ -224,10 +225,11 @@ export function EligibilityScreen(): JSX.Element {
                     remote.data.blockers.length === 1 ? 'One rule is' : `${remote.data.blockers.length} rules are`
                   } still open before you can accept paid work.`}
             </Body>
+            <Muted>Contributor terms: version {remote.data.contributor_terms_version}</Muted>
+            <Muted>Your age: {remote.data.age != null ? remote.data.age : 'unknown'}</Muted>
             <Muted>
-              Contributor terms {remote.data.contributor_terms_version}
-              {remote.data.age != null ? ` · age ${remote.data.age}` : ' · age unknown'}
-              {` · paid work from ${remote.data.min_student_age}, guardian consent below ${remote.data.guardian_consent_below_age}`}
+              Paid work is open from age {remote.data.min_student_age}. Guardian consent is needed below age{' '}
+              {remote.data.guardian_consent_below_age}.
             </Muted>
           </Card>
 

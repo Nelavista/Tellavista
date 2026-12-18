@@ -190,7 +190,6 @@ export function Projects(): JSX.Element {
   return (
     <div className="nv-stack nv-stack--loose">
       <PageHeader
-        eyebrow="Work"
         title="Projects & cohorts"
         description="Invitations are how managed work starts. A replacement must already qualify; the list shows only students the engine considers eligible."
       />
@@ -295,12 +294,24 @@ export function Projects(): JSX.Element {
 
       {project ? (
         <Panel title={project.title}>
-          <p className="nv-muted">
-            {project.slug} · {project.status} ·{' '}
-            {Object.entries(project.assignment_counts)
-              .map(([key, value]) => `${key}: ${value}`)
-              .join(' · ') || 'no assignments'}
-          </p>
+          <dl className="nv-facts">
+            <div>
+              <dt>Slug</dt>
+              <dd>{project.slug}</dd>
+            </div>
+            <div>
+              <dt>Status</dt>
+              <dd>{project.status}</dd>
+            </div>
+            <div>
+              <dt>Assignments</dt>
+              <dd>
+                {Object.entries(project.assignment_counts)
+                  .map(([key, value]) => `${key}: ${value}`)
+                  .join(', ') || 'No assignments'}
+              </dd>
+            </div>
+          </dl>
 
           <div className="nv-row">
             <div>
@@ -553,7 +564,7 @@ export function Projects(): JSX.Element {
                           <div className="nv-muted">{row.email ?? ''}</div>
                         </td>
                         <td>{row.score}</td>
-                        <td>{row.qualifies_because.join(' · ') || 'Not set'}</td>
+                        <td>{row.qualifies_because.join('; ') || 'Not set'}</td>
                       </tr>
                     ))}
                   </tbody>

@@ -105,7 +105,6 @@ export function TalentRequests({ route }: { route: string }): JSX.Element {
   return (
     <div className="nv-stack">
       <PageHeader
-        eyebrow="Employers"
         title="Talent requests"
         description="Requests from the public hire form. Each one is also emailed to the team inbox; reply there, then record where the request stands here."
         actions={
@@ -273,7 +272,7 @@ function RequestDetail({ id, onChanged }: { id: number; onChanged: () => void })
   const row = detail.request;
   return (
     <Panel
-      title={`Request #${row.id} · ${row.company}`}
+      title={`Request #${row.id}: ${row.company}`}
       actions={
         <a className="nv-button nv-button--ghost nv-button--sm" href="#/talent-requests">
           Close
@@ -293,8 +292,8 @@ function RequestDetail({ id, onChanged }: { id: number; onChanged: () => void })
           <div>
             <dt>Contact</dt>
             <dd>
-              {row.contact_name} · <a href={`mailto:${row.email}`}>{row.email}</a>
-              {row.phone ? ` · ${row.phone}` : ''}
+              {row.contact_name}, <a href={`mailto:${row.email}`}>{row.email}</a>
+              {row.phone ? `, ${row.phone}` : ''}
             </dd>
           </div>
           <div>
@@ -376,11 +375,10 @@ function RequestDetail({ id, onChanged }: { id: number; onChanged: () => void })
             return (
               <li key={entry.id}>
                 <strong>{ACTION_LABEL[entry.action] ?? entry.action}</strong>
-                {context.from && context.to ? ` · ${context.from} → ${context.to}` : ''}
+                {context.from && context.to ? `: ${context.from} → ${context.to}` : ''}
                 <span className="nv-meta">
                   {' '}
-                  · {when(entry.created_at)}
-                  {entry.actor_user_id ? ` · staff #${entry.actor_user_id}` : ' · public form'}
+                  ({when(entry.created_at)}, {entry.actor_user_id ? `staff #${entry.actor_user_id}` : 'public form'})
                 </span>
               </li>
             );

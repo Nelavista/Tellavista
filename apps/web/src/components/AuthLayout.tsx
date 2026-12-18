@@ -47,7 +47,6 @@ export function AuthLayout({
 
       <aside className="nv-auth__aside" aria-label="Why Nelavista">
         <div className="nv-stack nv-stack--loose">
-          <p className="nv-eyebrow">The working record</p>
           <p className="nv-auth__quote">Learn it. Prove it. Get paid for it.</p>
           <p className="nv-muted" style={{ maxWidth: '34ch' }}>
             One account for your courses, verified skills, paid work and the evidence an employer can actually

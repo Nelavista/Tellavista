@@ -27,7 +27,6 @@ import {
   Chips,
   Empty,
   ErrorText,
-  Eyebrow,
   Field,
   H2,
   IconButton,
@@ -114,7 +113,7 @@ function payLine(gig: GigCardOut): string {
 }
 
 function whereLine(gig: GigCardOut): string {
-  return [humanize(gig.location_type), gig.location].filter(Boolean).join(' · ');
+  return [humanize(gig.location_type), gig.location].filter(Boolean).join(', ');
 }
 
 function GigBadges({ gig }: { gig: GigCardOut }): JSX.Element | null {
@@ -130,8 +129,8 @@ function GigRow({ gig, onPress }: { gig: GigCardOut; onPress: () => void }): JSX
   return (
     <ListRow
       title={gig.title}
-      subtitle={`${gig.organization} · ${payLine(gig)}`}
-      meta={`${whereLine(gig)} · Listed by ${gig.provider.name}`}
+      subtitle={`${gig.organization}\n${payLine(gig)}`}
+      meta={`${whereLine(gig)}, listed by ${gig.provider.name}`}
       badge={<GigBadges gig={gig} />}
       onPress={onPress}
     />
@@ -324,7 +323,7 @@ export function GigScreen({ slug }: { slug: string }): JSX.Element {
   async function share(): Promise<void> {
     const url = `${webBase}/opportunities/gigs/${encodeURIComponent(gig.slug)}`;
     try {
-      await Share.share({ title: gig.title, message: `${gig.title} · ${gig.organization} · ${payLine(gig)}\n${url}`, url });
+      await Share.share({ title: gig.title, message: `${gig.title}\n${gig.organization}\n${payLine(gig)}\n${url}`, url });
     } catch {
       // Dismissing the share sheet is not an error worth showing.
     }
@@ -347,10 +346,9 @@ export function GigScreen({ slug }: { slug: string }): JSX.Element {
       right={<IconButton label="Share this gig" glyph="↗" onPress={() => void share()} />}
     >
       <Card>
-        <Eyebrow>{humanize(gig.category)}</Eyebrow>
         <H2>{gig.title}</H2>
         <Muted>
-          {gig.organization} · Listed by {provider}
+          {humanize(gig.category)} gig at {gig.organization}, listed by {provider}
         </Muted>
         <Row>
           <GigBadges gig={{ ...gig, saved: isSaved, applied: isApplied }} />

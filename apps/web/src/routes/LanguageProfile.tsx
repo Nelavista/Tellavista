@@ -143,7 +143,7 @@ export function LanguageProfile(): JSX.Element {
   if (resource.status === 'off') {
     return (
       <div className="nv-stack">
-        <PageHeader eyebrow="Prove" title="Language profile" />
+        <PageHeader title="Language profile" />
         <Banner tone="info">
           <p>The skills journey is not switched on for this environment yet.</p>
         </Banner>
@@ -154,7 +154,7 @@ export function LanguageProfile(): JSX.Element {
   if (resource.status !== 'ready') {
     return (
       <div className="nv-stack">
-        <PageHeader eyebrow="Prove" title="Language profile" />
+        <PageHeader title="Language profile" />
         <ErrorState
           body={resource.message}
           action={
@@ -175,7 +175,6 @@ export function LanguageProfile(): JSX.Element {
   return (
     <div className="nv-stack nv-stack--loose">
       <PageHeader
-        eyebrow="Prove"
         title="Language profile"
         description="Tell us what you can do in each language. Claims stay claims; only a passed assessment makes a capability verified."
         actions={

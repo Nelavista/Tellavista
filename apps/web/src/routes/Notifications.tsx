@@ -35,7 +35,6 @@ export function Notifications(): JSX.Element {
   return (
     <div className="nv-stack nv-stack--loose">
       <PageHeader
-        eyebrow="Account"
         title="Notifications"
         description="Review, payouts, deadlines and verification decisions. Unread items stay at the top of the record."
         actions={

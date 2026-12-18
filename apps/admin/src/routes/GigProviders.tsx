@@ -218,7 +218,6 @@ export function GigProviders(): JSX.Element {
   return (
     <div className="nv-stack nv-stack--loose">
       <PageHeader
-        eyebrow="Opportunities"
         title="Gig providers"
         description="Only providers whose terms allow showing their listings are synced, and only once the terms basis is recorded and confirmed. Manual and partner providers (Nelavista, Naijalancers) have no sync: ops adds their gigs."
         actions={
@@ -430,10 +429,16 @@ export function GigProviders(): JSX.Element {
                       {p.name} <span className="nv-meta">({p.slug})</span>
                     </p>
                     <p className="nv-meta">
-                      {p.kind} · {p.adapter} · {p.gig_count} gig(s)
-                      {p.syncable ? ` · every ${p.sync_frequency_minutes} min` : ' · manual, no sync'}
-                      {p.last_sync_at ? ` · last sync ${when(p.last_sync_at)}` : ''}
-                      {p.credentials_env ? ` · key ${p.credentials_present ? 'present' : 'MISSING'}` : ''}
+                      {[
+                        p.kind,
+                        p.adapter,
+                        `${p.gig_count} gig(s)`,
+                        p.syncable ? `syncs every ${p.sync_frequency_minutes} min` : 'manual, no sync',
+                        p.last_sync_at ? `last sync ${when(p.last_sync_at)}` : '',
+                        p.credentials_env ? `key ${p.credentials_present ? 'present' : 'MISSING'}` : '',
+                      ]
+                        .filter(Boolean)
+                        .join(', ')}
                     </p>
                     {p.last_error ? <p className="nv-muted">Last error: {p.last_error}</p> : null}
                     {p.problems.length > 0 ? (
@@ -513,8 +518,8 @@ export function GigProviders(): JSX.Element {
                       {run.notes ? <p className="nv-meta">{run.notes}</p> : null}
                     </td>
                     <td className="nv-meta">
-                      fetched {run.fetched} · new {run.created} · updated {run.updated} · closed {run.closed} ·
-                      skipped {run.skipped} · dup {run.duplicates} · errors {run.errors}
+                      fetched {run.fetched}, new {run.created}, updated {run.updated}, closed {run.closed},
+                      skipped {run.skipped}, dup {run.duplicates}, errors {run.errors}
                     </td>
                   </tr>
                 ))}

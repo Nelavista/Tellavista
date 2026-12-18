@@ -122,7 +122,6 @@ export function Platform(): JSX.Element {
   return (
     <div className="nv-stack nv-stack--loose">
       <PageHeader
-        eyebrow="Platform"
         title="Platform settings"
         description="Currency, payout approval, age rules, contributor terms and curriculum ownership. Changes apply immediately and are audited with their before and after values."
       />

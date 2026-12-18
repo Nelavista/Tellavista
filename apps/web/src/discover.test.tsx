@@ -147,7 +147,7 @@ describe('Discover', () => {
     await act(async () => {
       save?.click();
     });
-    await waitFor(() => expect(container.textContent).toContain('Saved — remove'));
+    await waitFor(() => expect(container.textContent).toContain('Remove from saved'));
     expect(calls).toContainEqual(['POST', expect.stringContaining('/discover/hult-prize/save')]);
 
     const form = container.querySelector('form');

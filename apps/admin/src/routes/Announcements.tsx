@@ -144,7 +144,6 @@ export function Announcements(): JSX.Element {
   return (
     <div className="nv-stack nv-stack--loose">
       <PageHeader
-        eyebrow="Communications"
         title="Announcements"
         description="A message is a draft until you publish it. Publishing is the only step that shows it in the product or emails the list, and it happens once."
       />
@@ -255,15 +254,18 @@ export function Announcements(): JSX.Element {
                 <div className="nv-row nv-row--between" style={{ alignItems: 'flex-start' }}>
                   <div style={{ minWidth: 0 }}>
                     <p className="nv-h4">
-                      #{row.id} · {row.title}
+                      #{row.id} {row.title}
                     </p>
                     <p className="nv-muted">{row.body.slice(0, 160) || 'No message body yet.'}</p>
                     <p className="nv-meta">
-                      {row.audience} · {row.channel}
-                      {row.published_at ? ` · published ${when(row.published_at)}` : ' · draft'}
-                      {row.email_sent_at
-                        ? ` · ${row.email_recipient_count} email(s) queued`
-                        : ''}
+                      {[
+                        row.audience,
+                        row.channel,
+                        row.published_at ? `published ${when(row.published_at)}` : 'draft',
+                        row.email_sent_at ? `${row.email_recipient_count} email(s) queued` : '',
+                      ]
+                        .filter(Boolean)
+                        .join(', ')}
                     </p>
                   </div>
                   <Badge tone={statusTone[row.status as keyof typeof statusTone] ?? 'neutral'}>

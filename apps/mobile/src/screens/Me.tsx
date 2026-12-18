@@ -64,7 +64,7 @@ const CONSENT_LABEL: Record<string, string> = {
 
 function appVersionLabel(): string {
   const extra = (Constants.expoConfig?.extra ?? {}) as Record<string, string>;
-  const variant = extra.appVariant && extra.appVariant !== 'production' ? ` · ${extra.appVariant}` : '';
+  const variant = extra.appVariant && extra.appVariant !== 'production' ? ` (${extra.appVariant})` : '';
   return `Nelavista ${Constants.expoConfig?.version ?? ''}${variant}`;
 }
 
@@ -79,7 +79,7 @@ function openWeb(path: string): void {
 export function MeScreen({ me }: { me: MeOut }): JSX.Element {
   const nav = useNav();
   return (
-    <Screen eyebrow="Me" title={me.name ?? me.username}>
+    <Screen title={me.name ?? me.username}>
       <Card tone="inverted">
         <Headline soft={me.email_verified ? 'Confirmed' : 'Not confirmed yet'} strong={me.email} />
         <Muted>@{me.username}</Muted>
@@ -314,7 +314,7 @@ export function ConsentsScreen(): JSX.Element {
                   {index > 0 ? <Divider /> : null}
                   <H2>{humanize(row.kind)}</H2>
                   <Muted>
-                    Version {row.document_version} · {row.created_at.slice(0, 10)}
+                    Version {row.document_version}, {row.created_at.slice(0, 10)}
                   </Muted>
                   <Badge label={row.granted ? 'Accepted' : 'Withdrawn'} tone={row.granted ? 'ok' : 'warn'} />
                 </React.Fragment>
@@ -365,7 +365,7 @@ export function PushDevicesScreen(): JSX.Element {
             <Card key={device.id}>
               <H2>{device.platform === 'ios' ? 'iPhone' : device.platform === 'android' ? 'Android phone' : 'Browser'}</H2>
               <Muted>
-                {device.last_seen_at ? `Last seen ${device.last_seen_at.slice(0, 10)}` : 'Not seen yet'} · …
+                {device.last_seen_at ? `Last seen ${device.last_seen_at.slice(0, 10)}` : 'Not seen yet'}, token ending{' '}
                 {device.token.slice(-6)}
               </Muted>
               <Button label="Remove" onPress={() => remove(device.id)} tone="danger" />

@@ -46,7 +46,7 @@ export function Skills(): JSX.Element {
   if (resource.status === 'off') {
     return (
       <div className="nv-stack">
-        <PageHeader eyebrow="Prove" title="Skills" />
+        <PageHeader title="Skills" />
         <Banner tone="info">
           <p>
             The skills journey is not switched on for this environment yet. Your account and courses are
@@ -63,7 +63,7 @@ export function Skills(): JSX.Element {
   if (resource.status !== 'ready') {
     return (
       <div className="nv-stack">
-        <PageHeader eyebrow="Prove" title="Skills" />
+        <PageHeader title="Skills" />
         <ErrorState
           body={resource.message}
           action={
@@ -108,7 +108,6 @@ export function Skills(): JSX.Element {
   return (
     <div className="nv-stack">
       <PageHeader
-        eyebrow="Prove"
         title="Skills"
         description="Learn it, practise it, then prove it. A finished lesson is progress, never proof."
         actions={

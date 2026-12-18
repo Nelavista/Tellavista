@@ -247,7 +247,7 @@ export function Campus(): JSX.Element {
   if (universities.status === 'error') {
     return (
       <div className="nv-stack">
-        <PageHeader eyebrow="Campus" title="Campus" />
+        <PageHeader title="Campus" />
         <ErrorState
           body={universities.message}
           action={
@@ -276,7 +276,6 @@ export function Campus(): JSX.Element {
   return (
     <div className="nv-stack">
       <PageHeader
-        eyebrow="Campus"
         title="Campus map"
         description="Choose a university to find faculties, libraries, hostels and more on its campus."
         actions={ownName ? <Badge tone="info">{ownName}</Badge> : null}

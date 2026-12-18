@@ -17,32 +17,28 @@ import { Reveal } from '../components/Reveal';
 
 const PROOF = [
   {
-    number: '01',
     title: 'Learn',
     body: 'Course materials, CBT practice and short skill lessons in one place. Ask Nelavista when a topic will not sit still.',
   },
   {
-    number: '02',
     title: 'Prove',
     body: 'Assessments, practical tasks and evidence. Your transcript records what you did, when, and what it was checked against.',
   },
   {
-    number: '03',
     title: 'Work',
     body: 'Eligible opportunities with the reason you qualify, the rate, the deadline and the work order in the same record.',
   },
   {
-    number: '04',
     title: 'Get paid',
     body: 'A ledger you can read: line items, quality decisions, payout status and the receipt. No mystery balance.',
   },
 ];
 
 const RECORD = [
-  { label: 'Verified skill', value: 'Data annotation', meta: 'Evidence attached · 12 Oct' },
-  { label: 'Work order', value: 'Annotation pilot', meta: '5 hours · USD 15.00' },
-  { label: 'Quality check', value: 'Passed', meta: 'Reviewed by ops · 14 Oct' },
-  { label: 'Payout', value: 'Paid', meta: 'Line item · USD 15.00' },
+  { label: 'Verified skill', value: 'Data annotation', meta: 'Evidence attached on 12 Oct' },
+  { label: 'Work order', value: 'Annotation pilot', meta: '5 hours for USD 15.00' },
+  { label: 'Quality check', value: 'Passed', meta: 'Reviewed by ops on 14 Oct' },
+  { label: 'Payout', value: 'Paid', meta: 'Line item of USD 15.00' },
 ];
 
 const FAULTS = [
@@ -76,7 +72,6 @@ export function Landing(): JSX.Element {
       <section className="nv-container nv-landing-hero">
         <div className="nv-hero nv-hero--landing">
           <Reveal className="nv-hero__copy">
-            <p className="nv-eyebrow">The working record</p>
             <h1 className="nv-display">
               Learn it.
               <br />
@@ -183,10 +178,8 @@ export function Landing(): JSX.Element {
         </div>
         <ol className="nv-chain">
           {PROOF.map((step) => (
-            <li className="nv-chain__step" key={step.number}>
-              <span className="nv-chain__node" aria-hidden="true">
-                {step.number}
-              </span>
+            <li className="nv-chain__step" key={step.title}>
+              <span className="nv-chain__node" aria-hidden="true" />
               <h3>{step.title}</h3>
               <p>{step.body}</p>
             </li>

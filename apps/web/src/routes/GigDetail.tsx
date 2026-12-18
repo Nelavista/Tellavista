@@ -46,7 +46,7 @@ export function GigDetail(): JSX.Element {
   if (resource.status !== 'ready') {
     return (
       <div className="nv-stack">
-        <PageHeader eyebrow="Gig" title="Gig" />
+        <PageHeader title="Gig" />
         {resource.status === 'off' ? (
           <Banner tone="info">
             <p>Gigs are not switched on for this environment yet.</p>
@@ -107,7 +107,6 @@ export function GigDetail(): JSX.Element {
   return (
     <div className="nv-stack">
       <PageHeader
-        eyebrow={`Gig · via ${via}`}
         title={gig.title}
         description={gigMeta(gig)}
         actions={<Badge tone={AVAILABILITY_TONE[gig.availability] ?? 'neutral'}>{gig.availability_label}</Badge>}
@@ -182,8 +181,9 @@ export function GigDetail(): JSX.Element {
         </p>
       </Panel>
 
-      <p className="nv-muted">
-        <Link to="/opportunities/gigs">All gigs</Link> · <Link to="/opportunities">Managed work</Link>
+      <p className="nv-row nv-muted">
+        <Link to="/opportunities/gigs">All gigs</Link>
+        <Link to="/opportunities">Managed work</Link>
       </p>
     </div>
   );

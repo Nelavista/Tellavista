@@ -244,7 +244,6 @@ export function Content(): JSX.Element {
   return (
     <div className="nv-stack nv-stack--loose">
       <PageHeader
-        eyebrow="Content"
         title="Content"
         description="Drafts are invisible to students. Publish a lesson or path when it is ready; publishing a task template creates a new version."
       />
@@ -273,7 +272,7 @@ export function Content(): JSX.Element {
             </select>
           </div>
           {validators.resource.status === 'ready' ? (
-            <p className="nv-muted">Validators: {validators.resource.data.validators.join(' · ')}</p>
+            <p className="nv-muted">Validators: {validators.resource.data.validators.join(', ')}</p>
           ) : null}
         </div>
         {!skillId ? <p className="nv-muted">Choose a skill before creating content.</p> : null}
@@ -371,7 +370,7 @@ export function Content(): JSX.Element {
                     <td>
                       {row.title}
                       <div className="nv-muted">
-                        {row.slug} · #{row.id}
+                        {row.slug}, #{row.id}
                       </div>
                     </td>
                     <td>
@@ -513,7 +512,7 @@ export function Content(): JSX.Element {
                     <td>
                       {row.title}
                       <div className="nv-muted">
-                        {row.slug} · #{row.id}
+                        {row.slug}, #{row.id}
                       </div>
                     </td>
                     <td>
@@ -754,7 +753,7 @@ export function Content(): JSX.Element {
                     <td>
                       {row.name}
                       <div className="nv-muted">
-                        {row.slug} · #{row.id}
+                        {row.slug}, #{row.id}
                       </div>
                     </td>
                     <td>{row.validator}</td>

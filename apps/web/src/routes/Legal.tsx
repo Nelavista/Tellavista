@@ -38,11 +38,10 @@ function LegalLayout({ kind, children }: { kind: LegalKind; children: React.Reac
 export function Privacy(): JSX.Element {
   return (
     <LegalLayout kind="privacy">
-      <p className="nv-eyebrow">Privacy notice</p>
       <h1 className="nv-display" style={{ fontSize: 'clamp(2.4rem, 5vw, 4rem)' }}>
         Your data, in plain language.
       </h1>
-      <p className="nv-meta">Version {TERMS_VERSION}</p>
+      <p className="nv-meta">Privacy notice, version {TERMS_VERSION}</p>
       <p>
         This notice explains what Nelavista collects, why we collect it, who can see it and the controls you
         have. It applies to the Nelavista web app, the student account and the operations tools used to run
@@ -130,11 +129,10 @@ export function Privacy(): JSX.Element {
 export function Terms(): JSX.Element {
   return (
     <LegalLayout kind="terms">
-      <p className="nv-eyebrow">Terms of service</p>
       <h1 className="nv-display" style={{ fontSize: 'clamp(2.4rem, 5vw, 4rem)' }}>
         The rules of the record.
       </h1>
-      <p className="nv-meta">Version {TERMS_VERSION}</p>
+      <p className="nv-meta">Terms of service, version {TERMS_VERSION}</p>
       <p>
         These terms are the agreement between you and Nelavista for using the service. By creating an account,
         signing in or using the service, you accept them. If you do not accept them, do not use the service.
@@ -231,11 +229,10 @@ export function Terms(): JSX.Element {
 export function ContributorTerms(): JSX.Element {
   return (
     <LegalLayout kind="contributor-terms">
-      <p className="nv-eyebrow">Contributor terms</p>
       <h1 className="nv-display" style={{ fontSize: 'clamp(2.4rem, 5vw, 4rem)' }}>
         If you contribute work.
       </h1>
-      <p className="nv-meta">Version {TERMS_VERSION}</p>
+      <p className="nv-meta">Contributor terms, version {TERMS_VERSION}</p>
       <p>
         These terms apply when you accept paid work or contribute course material, questions, examples or
         other content through Nelavista. They sit alongside the terms of service.

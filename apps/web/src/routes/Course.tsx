@@ -128,9 +128,8 @@ function CourseDetailView({ courseId }: { courseId: number }): JSX.Element {
   return (
     <div className="nv-stack nv-stack--loose">
       <PageHeader
-        eyebrow={`${course.code} · ${course.level}`}
         title={course.title}
-        description={`${course.university} · ${course.faculty} · ${course.department}`}
+        description={`${course.code}, level ${course.level}. ${course.university}, ${course.faculty}, ${course.department}.`}
         actions={
           <div className="nv-row">
             <Link className="nv-button" to={`/academia/cbt?course=${course.code}`}>

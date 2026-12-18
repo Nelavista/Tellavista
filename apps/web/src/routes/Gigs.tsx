@@ -40,9 +40,9 @@ function GigRow({ gig }: { gig: GigCardOut }): JSX.Element {
       {gig.summary ? <p className="nv-muted">{gig.summary}</p> : null}
       <p className="nv-meta">
         via {gig.provider.attribution_text ?? gig.provider.name}
-        {gig.deadline ? ` · apply by ${gig.deadline}` : ''}
-        {gig.saved ? ' · saved' : ''}
-        {gig.applied ? ' · you applied' : ''}
+        {gig.deadline ? `, apply by ${gig.deadline}` : ''}
+        {gig.saved ? ', saved' : ''}
+        {gig.applied ? ', you applied' : ''}
       </p>
     </li>
   );
@@ -76,7 +76,6 @@ export function Gigs(): JSX.Element {
 
   const header = (
     <PageHeader
-      eyebrow="Opportunities"
       title="Gigs"
       description="Paid gigs from providers and partners we have checked. You apply on their site and they pay you directly. Nelavista does not handle the money."
       actions={
@@ -204,8 +203,7 @@ export function Gigs(): JSX.Element {
               <li key={gig.id}>
                 <Link to={`/opportunities/gigs/${gig.slug}`}>{gig.title}</Link>
                 <span className="nv-meta">
-                  {' '}
-                  · {gig.organization} · {gig.availability_label}
+                  , {gig.organization}, {gig.availability_label}
                 </span>
               </li>
             ))}

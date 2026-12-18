@@ -137,7 +137,7 @@ export function Shell({
   const activeTo = activeDestination(route);
 
   React.useEffect(() => {
-    document.title = `${titleFor(route)} · Nelavista ops`;
+    document.title = `${titleFor(route)} - Nelavista ops`;
     window.scrollTo(0, 0);
     if (firstRoute.current) {
       firstRoute.current = false;

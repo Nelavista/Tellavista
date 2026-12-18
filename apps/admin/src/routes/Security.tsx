@@ -41,7 +41,6 @@ export function Security(): JSX.Element {
   return (
     <div className="nv-stack">
       <PageHeader
-        eyebrow="Security"
         title="Security"
         description={`Signed in as ${me?.email ?? 'unknown'} (${me?.role ?? 'no role'}).`}
         actions={

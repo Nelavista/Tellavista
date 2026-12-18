@@ -111,7 +111,7 @@ export function Lab({ navigate }: { navigate: (route: Route) => void }): JSX.Ele
             <Pressable key={skill.id} onPress={() => navigate({ name: 'skill', slug: skill.slug })}>
               <Body>
                 {index + 1}. {skill.name}
-                {skill.language_label ? ` · ${skill.language_label}` : ''}
+                {skill.language_label ? ` (${skill.language_label})` : ''}
               </Body>
             </Pressable>
           ))}
@@ -129,11 +129,9 @@ export function Lab({ navigate }: { navigate: (route: Route) => void }): JSX.Ele
         <Pressable key={skill.id} onPress={() => navigate({ name: 'skill', slug: skill.slug })}>
           <Card>
             <H2>{skill.name}</H2>
-            <Muted>
-              {[skill.category, skill.language_label, (skill.levels ?? []).join(', ')]
-                .filter(Boolean)
-                .join(' · ')}
-            </Muted>
+            {skill.category ? <Muted>Category: {skill.category}</Muted> : null}
+            {skill.language_label ? <Muted>Language: {skill.language_label}</Muted> : null}
+            {(skill.levels ?? []).length > 0 ? <Muted>Levels: {(skill.levels ?? []).join(', ')}</Muted> : null}
             {skill.description ? <Muted>{skill.description}</Muted> : null}
             <Muted>
               {skill.published_paths} published path{skill.published_paths === 1 ? '' : 's'}

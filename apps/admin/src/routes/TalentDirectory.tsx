@@ -65,7 +65,6 @@ export function TalentDirectory(): JSX.Element {
   return (
     <div className="nv-stack">
       <PageHeader
-        eyebrow="Trust"
         title="Talent directory"
         description="Students who opted into employer or public visibility. Filters run on the API, so the list you see is the list a share link can support."
       />
@@ -160,7 +159,7 @@ export function TalentDirectory(): JSX.Element {
                         <div className="nv-muted">#{row.id}</div>
                       </td>
                       <td>
-                        {[row.university, row.department, row.level].filter(Boolean).join(' · ') ||
+                        {[row.university, row.department, row.level].filter(Boolean).join(', ') ||
                           'Not set'}
                       </td>
                       <td>

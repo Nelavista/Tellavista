@@ -41,7 +41,6 @@ export function Faq(): JSX.Element {
     <section className="nv-container nv-section">
       <div className="nv-grid--2">
         <div className="nv-stack">
-          <p className="nv-eyebrow">FAQ</p>
           <h1 className="nv-display" style={{ fontSize: 'clamp(2.6rem, 6vw, 4.8rem)' }}>
             The short answers.
           </h1>

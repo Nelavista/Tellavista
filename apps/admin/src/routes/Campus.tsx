@@ -421,7 +421,6 @@ export function Campus(): JSX.Element {
   return (
     <div className="nv-stack">
       <PageHeader
-        eyebrow="Configure"
         title="Campus"
         description="Choose a university, set where its campus map opens, then publish its places and information."
       />

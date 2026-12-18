@@ -52,9 +52,10 @@
   --nv-surface-sunken: #03060d;
   --nv-border: #1c2a3a;
   --nv-border-strong: #2b4055;
+  --nv-border-field: #52698a;
   --nv-text: #eef2f7;
   --nv-text-muted: #8fa8c8;
-  --nv-text-subtle: #6b84a3;
+  --nv-text-subtle: #7890b0;
   --nv-accent: #6e8bff;
   --nv-accent-strong: #8fa8ff;
   --nv-accent-subtle: #101d3d;
@@ -68,8 +69,9 @@
   --nv-font-serif: 'Instrument Serif', 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
   --nv-font-mono: 'IBM Plex Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
   --nv-text-xs: 12px;
-  --nv-text-sm: 13px;
-  --nv-text-md: 15px;
+  --nv-text-sm: 14px;
+  --nv-text-md: 16px;
+  --nv-text-body: 17px;
   --nv-text-lg: 18px;
   --nv-text-xl: 22px;
   --nv-text-xxl: 28px;
@@ -140,7 +142,7 @@ body {
   background: var(--nv-bg);
   color: var(--nv-text);
   font-family: var(--nv-font);
-  font-size: var(--nv-text-md);
+  font-size: var(--nv-text-body);
   line-height: var(--nv-leading-body);
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
@@ -407,20 +409,6 @@ pre {
   letter-spacing: 0.02em;
 }
 
-.nv-eyebrow,
-.nv-kicker {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--nv-space-sm);
-  color: var(--nv-text-muted);
-  font-family: var(--nv-font-mono);
-  font-size: var(--nv-text-xs);
-  font-weight: 500;
-  letter-spacing: var(--nv-tracking-wider);
-  line-height: 1.4;
-  text-transform: uppercase;
-}
-
 .nv-mono {
   font-family: var(--nv-font-mono);
   font-variant-numeric: tabular-nums;
@@ -643,7 +631,7 @@ pre {
 .nv-textarea {
   width: 100%;
   min-height: var(--nv-touch);
-  border: 1px solid var(--nv-border);
+  border: 1px solid var(--nv-border-field);
   border-radius: var(--nv-radius-sm);
   background: var(--nv-surface);
   color: var(--nv-text);
@@ -865,8 +853,6 @@ pre {
   color: var(--nv-text-muted);
   font-family: var(--nv-font-mono);
   font-size: var(--nv-text-xs);
-  letter-spacing: var(--nv-tracking-wide);
-  text-transform: uppercase;
 }
 
 .nv-facts {
@@ -880,8 +866,6 @@ pre {
   color: var(--nv-text-muted);
   font-family: var(--nv-font-mono);
   font-size: var(--nv-text-xs);
-  letter-spacing: var(--nv-tracking-wide);
-  text-transform: uppercase;
 }
 
 .nv-facts dd {
@@ -937,12 +921,10 @@ pre {
   border-bottom: 1px solid var(--nv-border);
   color: var(--nv-text-muted);
   font-family: var(--nv-font-mono);
-  font-size: var(--nv-text-xs);
+  font-size: var(--nv-text-sm);
   font-weight: 500;
-  letter-spacing: var(--nv-tracking-wide);
   padding: var(--nv-space-md) var(--nv-space-lg);
   text-align: left;
-  text-transform: uppercase;
   white-space: nowrap;
 }
 
@@ -985,12 +967,10 @@ pre {
   border-radius: var(--nv-radius-pill);
   color: var(--nv-text-muted);
   font-family: var(--nv-font-mono);
-  font-size: 0.68rem;
+  font-size: var(--nv-text-xs);
   font-weight: 500;
-  letter-spacing: 0.06em;
   line-height: 1.2;
   padding: 0.22rem 0.5rem;
-  text-transform: uppercase;
   white-space: nowrap;
 }
 
@@ -1164,19 +1144,17 @@ pre {
   display: block;
   height: 0.85rem;
   border-radius: var(--nv-radius-xs);
-  background: linear-gradient(
-    90deg,
-    var(--nv-surface-raised) 0%,
-    var(--nv-border) 50%,
-    var(--nv-surface-raised) 100%
-  );
-  background-size: 200% 100%;
-  animation: nv-shimmer 1.2s linear infinite;
+  /* Flat placeholder that fades in once: no gradient, no endless shimmer. */
+  background: var(--nv-surface-raised);
+  animation: nv-skeleton-in 300ms var(--nv-ease-out, ease-out) both;
 }
 
-@keyframes nv-shimmer {
+@keyframes nv-skeleton-in {
+  from {
+    opacity: 0;
+  }
   to {
-    background-position: -200% 0;
+    opacity: 1;
   }
 }
 
@@ -1332,10 +1310,8 @@ pre {
   margin-top: var(--nv-space-lg);
   color: var(--nv-text-subtle);
   font-family: var(--nv-font-mono);
-  font-size: 0.65rem;
-  letter-spacing: var(--nv-tracking-wider);
+  font-size: var(--nv-text-xs);
   padding: 0 var(--nv-space-sm);
-  text-transform: uppercase;
 }
 
 .nv-sidebar__group:first-child {
@@ -1542,11 +1518,9 @@ pre {
 .nv-footer-col h3 {
   color: var(--nv-text);
   font-family: var(--nv-font-mono);
-  font-size: 0.68rem;
+  font-size: var(--nv-text-xs);
   font-weight: 500;
-  letter-spacing: var(--nv-tracking-wider);
   margin-bottom: var(--nv-space-xs);
-  text-transform: uppercase;
 }
 
 .nv-footer-col a,
@@ -2184,6 +2158,7 @@ pre {
     --nv-text-subtle: #c9d7e8 !important;
     --nv-border: #7b93b0 !important;
     --nv-border-strong: #b8cae0 !important;
+    --nv-border-field: #b8cae0 !important;
     --nv-accent: #b4c4ff !important;
     --nv-accent-strong: #d6dfff !important;
     --nv-accent-subtle: #1b2d5c !important;
@@ -2201,6 +2176,7 @@ pre {
     --nv-text-subtle: #33475f !important;
     --nv-border: #5b6d84 !important;
     --nv-border-strong: #2f4055 !important;
+    --nv-border-field: #2f4055 !important;
     --nv-accent: #0b2270 !important;
     --nv-accent-strong: #071848 !important;
     --nv-accent-subtle: #dbe3ff !important;

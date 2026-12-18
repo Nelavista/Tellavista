@@ -120,8 +120,8 @@ colour. It remains only as the `info` semantic, never as the action colour.
 | `text` | `#EEF2F7` | Primary text |
 | `textMuted` | `#8FA8C8` | Secondary text |
 | `textSubtle` | `#6B84A3` | Metadata, placeholders |
-| `accent` | `#6E8BFF` | Primary action, active nav, focus |
-| `accentStrong` | `#8FA8FF` | Pressed/hover |
+| `accent` | `#A9B8F2` | Primary action, active nav, focus |
+| `accentStrong` | `#CBD4F8` | Pressed/hover |
 | `accentContrast` | `#050810` | Text on accent |
 | `success` | `#2DD4BF` | Verified, paid, approved |
 | `warning` | `#F5B942` | At risk, needs attention |
@@ -187,7 +187,7 @@ never used as the only signal: every status has a word and, where useful, an ico
 
 | Role | Family | Why |
 |---|---|---|
-| Display / editorial | **Instrument Serif** (400, italic) | Gives public pages a prospectus voice and a human edge without looking like a startup template. |
+| Display / editorial | **Newsreader** (variable, italic) | An editorial serif drawn for screens: headings read like a printed record a student can show an employer. Replaced Instrument Serif (2026-12-18, house rules). |
 | UI / body | **Instrument Sans** (400–700, variable) | Compact, legible at 13–16px, good in dense tables; pairs with the serif without matching it. |
 | Data / metadata | **IBM Plex Mono** (400–600) | Course codes, dates, rates, status stamps, ledger values, keyboard hints. Tabular numerals. |
 
@@ -217,7 +217,7 @@ A 1.25 ratio, not a collection of arbitrary sizes:
 | `3xl` | 39px / 2.4375rem | 1.1 | Public section headings |
 | `4xl` | 49px / 3.0625rem | 1.05 | Public hero |
 
-- Display headings use Instrument Serif, `font-weight: 400`, tight tracking
+- Display headings use Newsreader, `font-weight: 400`, tight tracking
   (`-0.02em`). Italic is reserved for one emphasized phrase, not whole headings.
 - UI headings use Instrument Sans 600/700.
 - Body copy is 16px on public and reading surfaces; app body is 14–16px; admin
@@ -550,7 +550,7 @@ the platform on the V1 brand palette:
    receipt).
 2. **Theme model:** light + dark, using the Nelavista blue and white brand palette.
 3. **Accent:** Nelavista blue `#1535A8`; white surfaces; no orange brand accent.
-4. **Type:** Instrument Serif + Instrument Sans + IBM Plex Mono.
+4. **Type:** Newsreader + Instrument Sans + IBM Plex Mono.
 5. **Density:** public editorial, app compact, admin dense.
 6. **Motion:** Motion for route/disclosure/drawer only; CSS for micro-interactions.
 7. **Imagery:** editorial blue/white block-print illustrations for mood, real

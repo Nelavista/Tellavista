@@ -84,7 +84,7 @@ source the code reads.
 | `surface` / `surfaceRaised` / `surfaceSunken` | `#0A0F1A` / `#0F1825` / `#03060D` | `#F7F9FC` / `#EEF2F7` / `#FBFCFE` | Panels, menus, wells |
 | `border` / `borderStrong` | `#1C2A3A` / `#2B4055` | `#DCE3EC` / `#B9C6D8` | Hairlines and control boundaries |
 | `text` / `textMuted` / `textSubtle` | `#EEF2F7` / `#8FA8C8` / `#6B84A3` | `#0B1A2F` / `#3F5470` / `#6B7F99` | Body, secondary, metadata |
-| `accent` / `accentStrong` / `accentContrast` | `#6E8BFF` / `#8FA8FF` / `#050810` | `#1535A8` / `#0F2A86` / `#FFFFFF` | Action, active nav, focus |
+| `accent` / `accentStrong` / `accentContrast` | `#A9B8F2` / `#CBD4F8` / `#050810` | `#1535A8` / `#0F2A86` / `#FFFFFF` | Action, active nav, focus |
 | `success` / `warning` / `danger` / `info` | `#2DD4BF` / `#F5B942` / `#FF6B6B` / `#7CC7FF` | `#13805F` / `#9A6400` / `#B42318` / `#1D5F9E` | Status only |
 
 **Rules for extending tokens:**
@@ -107,7 +107,7 @@ Three self-hosted, subset families ship with the shared UI package:
 
 | Role | Family | Use |
 |---|---|---|
-| Display / editorial | **Instrument Serif** (400, italic) | Public headings and one emphasized phrase; never whole paragraphs |
+| Display / editorial | **Newsreader** (variable 200-800, italic) | Public headings and one emphasized phrase; never whole paragraphs |
 | UI / body | **Instrument Sans** (400-700) | App UI, forms, public body, dense tables |
 | Data / metadata | **IBM Plex Mono** (400-600) | Course codes, dates, rates, stamps, ledger values, keyboard hints |
 
@@ -719,7 +719,7 @@ most.
 | Admin | Grouped shell, Overview, Audit, Waitlist, Campus, Imports, Users, Opportunities, Projects, Review, Money, Content, Platform, Security and a real 404; all use the shared primitives, and Campus has a live read | Add bulk actions, a purpose-built aggregate overview endpoint and richer application lifecycle states; these are improvements, not launch blockers |
 | States | New screens implement loading, empty, error and success; feature-off is a distinct state | Audit the older admin screens against the state checklist; add partial/stale/offline where they can occur |
 | Themes | Light and dark are both designed; public routes default to light, signed-in routes to dark; the toggle persists | Verify every screen in both themes, forced colors and 200% zoom |
-| Typography | Instrument Sans, Instrument Serif and IBM Plex Mono are self-hosted and subset | Keep the fallback metrics and preloads correct |
+| Typography | Instrument Sans, Newsreader and IBM Plex Mono are self-hosted and subset | Keep the fallback metrics and preloads correct |
 | Motion | Shared durations/easing and Motion route transitions; reduced-motion rules exist | Test every animation with `prefers-reduced-motion` |
 | Tests | Web route/suite tests, the public-route suite and the admin sign-in plus unknown-hash 404 tests pass | Add a theme-persistence test; add Testing Library and axe with the first component test |
 | Accessibility | Skip links, landmarks, shared focus styles, labelled forms, route-change focus and document titles in both shells | Sentence-case table headers and a full keyboard/zoom pass |

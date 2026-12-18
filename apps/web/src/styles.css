@@ -348,7 +348,7 @@ body {
   border: 1px solid var(--nv-border-strong);
   border-radius: var(--nv-radius-pill);
   background: var(--nv-bg);
-  color: var(--nv-accent);
+  color: var(--nv-text-muted);
   font-family: var(--nv-font-mono);
   font-size: var(--nv-text-xs);
 }
@@ -394,7 +394,7 @@ body {
   justify-content: center;
   border: 1px solid var(--nv-border);
   border-radius: var(--nv-radius-pill);
-  color: var(--nv-accent);
+  color: var(--nv-text-muted);
 }
 
 .nv-paths h3 {
@@ -705,7 +705,7 @@ body {
 .nv-faq summary::after {
   content: '+';
   float: right;
-  color: var(--nv-accent);
+  color: var(--nv-text-muted);
   font-family: var(--nv-font-mono);
 }
 
@@ -748,7 +748,7 @@ body {
 }
 
 .nv-404__code {
-  color: var(--nv-accent);
+  color: var(--nv-text);
   font-family: var(--nv-font-mono);
   font-size: var(--nv-text-sm);
   letter-spacing: var(--nv-tracking-wider);
@@ -1011,7 +1011,7 @@ body {
   justify-content: center;
   border: 1px solid var(--nv-border);
   border-radius: var(--nv-radius-sm);
-  color: var(--nv-accent);
+  color: var(--nv-text-muted);
 }
 
 .nv-price-card__amount {
@@ -1043,7 +1043,7 @@ body {
 .nv-price-card__list svg {
   flex: none;
   margin-top: 0.15rem;
-  color: var(--nv-accent);
+  color: var(--nv-text-muted);
 }
 
 .nv-state-layout {

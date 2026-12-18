@@ -45,12 +45,20 @@ jobs:
       - name: Typecheck
         run: pnpm --filter @nelavista/web --filter @nelavista/admin --filter @nelavista/mobile typecheck
       - name: Test
-        run: pnpm --filter @nelavista/web test
+        run: pnpm --filter @nelavista/web --filter @nelavista/admin test
       - name: Mobile unit tests
         # Pure shell rules (navigation, links, offline queue, re-consent, forms).
         run: pnpm --filter @nelavista/mobile test
       - name: Build
         run: pnpm --filter @nelavista/web --filter @nelavista/admin build
+      - name: Display font preloaded
+        # House rules: the display face is preloaded. The link is added after
+        # bundling (vite.config.ts), so check the built pages, not the source.
+        run: |
+          for app in web admin; do
+            grep -Eq '<link rel="preload" href="/assets/newsreader-latin-[^"]+\.woff2" as="font" type="font/woff2" crossorigin' apps/$app/dist/index.html \
+              || { echo "::error::apps/$app/dist/index.html does not preload Newsreader"; exit 1; }
+          done
       - name: Web first-load budget
         # B12: the budget is measured and enforced, and lazy route chunks are not
         # counted against the first load.

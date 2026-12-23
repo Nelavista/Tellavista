@@ -565,7 +565,16 @@ Manual and account steps are not here: see `docs/mobile/BUILD-ORDER.md` and
   reference records; duplicate detection; the 8 new verified listings. One
   migration plus model, schemas, service, API, admin form, web and mobile cards,
   seed and tests. Size M–L. Row added to `docs/v2-ui/V1-DELTA-AUDIT.md`.
-- [ ] **M8 — Export V1's newer data.** `tools/export_v1.py` (last changed
+- [x] **M8 — Export V1's newer data.** *Done 2026-12-23 (branch
+  `feat/export-v1-newer-data`):* `tools/export_v1.py` now also exports Discover
+  listings, students' Discover saves and "I applied" records, gig providers, gigs
+  with their saves and applications, talent requests and campus maps;
+  `app/services/imports/v1_newer.py` imports them in the same run. Listings, gigs
+  and talent requests follow V1 edits (newest wins); providers and map points are
+  only created; saves and applications are never removed. V1's funding fields
+  (PR #44) are in the file but not imported until M7. V1 campus photos and gig raw
+  payloads are not carried. Tests: `test_export_v1_newer.py`,
+  `test_imports_newer.py`. Original finding: `tools/export_v1.py` (last changed
   2026-11-08) does not export student opportunities with their saved and applied
   state, gigs, talent requests or campus map locations, and the V2 importer does not
   accept them. Without this they are lost at the switch. Size M.

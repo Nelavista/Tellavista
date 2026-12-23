@@ -49,8 +49,9 @@ from app.models.skills import (
     SkillCategory,
 )
 from app.models.verification import Assessment, AssessmentTask
+from app.services.imports.v1_newer import NEWER_SECTIONS
 
-SECTIONS: tuple[str, ...] = ("users", "taxonomy", "materials", "questions", "skills")
+BASE_SECTIONS: tuple[str, ...] = ("users", "taxonomy", "materials", "questions", "skills")
 
 
 @dataclass
@@ -69,6 +70,9 @@ class SectionCounts:
             "skipped": self.skipped,
             "errors": self.errors[:50],
         }
+
+
+SECTIONS: tuple[str, ...] = BASE_SECTIONS + tuple(name for name, _ in NEWER_SECTIONS)
 
 
 def load_export(path: str | Path) -> dict:
@@ -469,6 +473,15 @@ def run_import(
             ("skills", skills),
         ):
             checksums[section] = checksum(rows)
+        # Sections V1 gained later (M8). An export written before them has none of
+        # these keys; such a section is left out of the report rather than shown as 0.
+        newer = [
+            (section, handler, data.get(section) or [])
+            for section, handler in NEWER_SECTIONS
+            if section in data
+        ]
+        for section, _handler, rows in newer:
+            checksums[section] = checksum(rows)
 
         user_counts = SectionCounts()
         _import_users(db, users, user_counts)
@@ -489,6 +502,11 @@ def run_import(
         skill_counts = SectionCounts()
         _import_skills(db, skills, skill_counts)
         counts["skills"] = skill_counts.as_dict()
+
+        for section, handler, rows in newer:
+            section_counts = SectionCounts()
+            handler(db, rows, section_counts)
+            counts[section] = section_counts.as_dict()
 
         errors = [
             f"{section}: {message}"
@@ -532,6 +550,8 @@ def reconciliation(run: ImportRun, v1_counts: dict[str, int] | None = None) -> d
         "balanced": True,
     }
     for section in SECTIONS:
+        if section not in imported and section not in BASE_SECTIONS:
+            continue
         section_counts = imported.get(section) or {}
         expected = (v1_counts or {}).get(section)
         actual = section_counts.get("created", 0) + section_counts.get("updated", 0)

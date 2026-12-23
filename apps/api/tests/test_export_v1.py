@@ -399,7 +399,19 @@ def test_export_matches_the_importer_shape(tmp_path) -> None:
         "materials": 5,
         "questions": 1,
         "skills": 1,
+        # This V1 predates Discover, Gigs, talent requests and campus maps (M8):
+        # their sections export empty, each with a warning naming the missing table.
+        "discover": 0,
+        "discover_saves": 0,
+        "discover_applications": 0,
+        "gig_providers": 0,
+        "gigs": 0,
+        "gig_saves": 0,
+        "gig_applications": 0,
+        "talent_requests": 0,
+        "campus_maps": 0,
     }
+    assert any("'student_opportunities' does not exist" in w for w in data["meta"]["warnings"])
     assert data["users"][0]["email"] == "ada@example.test"
     assert data["users"][0]["password_hash"].startswith("pbkdf2:")
 

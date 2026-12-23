@@ -111,4 +111,62 @@ describe('Admin Discover', () => {
     await waitFor(() => expect(container.textContent).toContain('Not published: verify it first.'));
     expect(calls).toContainEqual(['POST', expect.stringContaining('/ops/discover/4/action')]);
   });
+
+  it('offers the funding fields and warns of a possible duplicate', async () => {
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async (input: RequestInfo | URL) => {
+        const url = String(input);
+        if (url.includes('/ops/discover/reports')) return jsonResponse(200, { reports: [] });
+        if (url.includes('/ops/discover/taxonomy')) {
+          return jsonResponse(200, {
+            categories: ['fellowship'],
+            disciplines: ['all'],
+            levels: [],
+            location_scopes: ['nigeria'],
+            delivery_formats: ['online'],
+            report_reasons: ['expired'],
+            actions: ['publish'],
+            funding_types: [{ key: 'safe', label: 'SAFE', funding_class: 'dilutive' }],
+            funding_classes: { dilutive: 'Takes equity' },
+            currencies: ['NGN', 'USD'],
+          });
+        }
+        return jsonResponse(200, {
+          opportunities: [
+            {
+              ...ROW,
+              funding_type: 'safe',
+              funding_currency: 'USD',
+              keep_when_closed: false,
+              possible_duplicate: {
+                id: 2,
+                slug: 'org-old',
+                title: 'Draft Fellowship 2026',
+                organization: 'Org',
+                is_archived: true,
+              },
+            },
+          ],
+          open_report_count: 0,
+        });
+      }),
+    );
+
+    const container = document.createElement('div');
+    document.body.appendChild(container);
+    root = createRoot(container);
+    act(() => root?.render(<Discover />));
+
+    await waitFor(() => expect(container.textContent).toContain('Draft Fellowship'));
+    const edit = Array.from(container.querySelectorAll('button')).find((b) => b.textContent?.trim() === 'Edit');
+    await act(async () => {
+      edit?.click();
+    });
+    await waitFor(() => expect(container.textContent).toContain('Possible duplicate of #2'));
+    const select = container.querySelector<HTMLSelectElement>('#discover-funding_type');
+    expect(select?.value).toBe('safe');
+    expect(container.textContent).toContain('SAFE (Takes equity)');
+    expect(container.textContent).toContain('Keep as a closed record');
+  });
 });

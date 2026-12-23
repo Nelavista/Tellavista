@@ -559,7 +559,21 @@ Manual and account steps are not here: see `docs/mobile/BUILD-ORDER.md` and
 
 ### Coding owed before the V2 website replaces V1
 
-- [ ] **M7 — Port V1 PR #44, funding on Discover** (`472c895` on `main`): funding
+- [x] **M7 — Port V1 PR #44, funding on Discover.** *Done 2026-12-23 (branch
+  `feat/discover-funding`):* migration `20261223_1000` adds funding type, amounts,
+  currency and note, `deadline_time` and `keep_when_closed`; `catalog.funding_for`
+  derives the class (no equity and no repayment / takes equity / must be repaid)
+  and formats the amount on the server, so web and mobile read the same words;
+  `?funding=any|non_dilutive|dilutive|debt` filters the feed; closing soon starts
+  at 14 days and the closing time closes a listing on its deadline day; a closed
+  listing marked "Keep as a closed record" may be published into Closed
+  programmes; `find_duplicate` warns ops (create/edit) and makes the seed skip a
+  likely duplicate; the seed gains `--new-only` and V1's 16 reviewed listings (8
+  new, Hult Prize with its funding); the M8 importer now imports the funding
+  fields. Admin form, web and mobile cards, detail pages and filters updated.
+  Tests: `test_discover_funding.py`, web and admin Discover tests. Not ported
+  (V2 Discover never had them): V1's featured section, "not open" search matches
+  and `application_mode`/embed fields. Original finding (`472c895` on `main`): funding
   type, amount range, currency and note; equity/repayment labels and a funding
   filter; `deadline_time` with closing-soon at 14 days; `keep_when_closed`
   reference records; duplicate detection; the 8 new verified listings. One
@@ -572,7 +586,7 @@ Manual and account steps are not here: see `docs/mobile/BUILD-ORDER.md` and
   `app/services/imports/v1_newer.py` imports them in the same run. Listings, gigs
   and talent requests follow V1 edits (newest wins); providers and map points are
   only created; saves and applications are never removed. V1's funding fields
-  (PR #44) are in the file but not imported until M7. V1 campus photos and gig raw
+  (PR #44) are imported since M7. V1 campus photos and gig raw
   payloads are not carried. Tests: `test_export_v1_newer.py`,
   `test_imports_newer.py`. Original finding: `tools/export_v1.py` (last changed
   2026-11-08) does not export student opportunities with their saved and applied

@@ -129,6 +129,7 @@ def test_newer_sections_are_imported(db: Session) -> None:
     assert tef.extra_categories == ["business"]
     assert tef.application_url == "https://tef.test/apply"
     assert tef.source_url is None  # an unsafe link is refused, as in the admin form
+    assert tef.funding_type == "grant"  # V1 PR #44 fields come across (M7)
     unverified = db.scalar(
         select(StudentOpportunity).where(StudentOpportunity.slug == "unverified-but-published")
     )

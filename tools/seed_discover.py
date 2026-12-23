@@ -3,11 +3,13 @@
     $env:APP_ENV = "prod"
     $env:DATABASE_URL = "<PROD external Postgres URL>"
     $env:PRODGUARD_ALLOW = "1"
-    apps\\api\\.venv\\Scripts\\python.exe -m tools.seed_discover [--overwrite]
+    apps\\api\\.venv\\Scripts\\python.exe -m tools.seed_discover [--new-only | --overwrite]
 
 Reads `apps/api/app/seed/student_opportunities.json`. Idempotent: upserts by slug,
 and leaves alone any row ops has since edited in the console unless `--overwrite`
-is passed. Only entries with `verified_on`, a source URL and an application URL are
+is passed; `--new-only` adds missing listings and leaves every existing row as it
+is. A new entry that looks like an existing listing (same application link, or same
+title apart from the year) is skipped. Only entries with `verified_on`, a source URL and an application URL are
 verified, and only those that pass every publish check are published.
 """
 from __future__ import annotations
@@ -29,11 +31,16 @@ def main(argv: list[str] | None = None) -> int:
         "--overwrite", action="store_true", help="Also update rows ops edited since."
     )
     parser.add_argument(
+        "--new-only", action="store_true", help="Only add listings that are missing."
+    )
+    parser.add_argument(
         "--i-know-this-is-production",
         action="store_true",
         help=argparse.SUPPRESS,
     )
     args = parser.parse_args(argv)
+    if args.new_only and args.overwrite:
+        parser.error("--new-only and --overwrite contradict each other")
 
     guard("seed_discover")
 
@@ -41,7 +48,9 @@ def main(argv: list[str] | None = None) -> int:
     from app.seed import student_opportunities
 
     with SessionLocal() as db:
-        counts = student_opportunities.run(db, overwrite=args.overwrite)
+        counts = student_opportunities.run(
+            db, overwrite=args.overwrite, new_only=args.new_only
+        )
         db.commit()
 
     print("seed_discover complete:")

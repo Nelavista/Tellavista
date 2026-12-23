@@ -71,7 +71,9 @@ def _add(db, **kw) -> StudentOpportunity:
     ("offset", "key"),
     [
         (30, "open"),
-        (8, "open"),
+        (15, "open"),
+        # V1 PR #44 starts the countdown at 14 days (was 7).
+        (14, "closing_soon"),
         (7, "closing_soon"),
         (1, "closing_soon"),
         (0, "closing_soon"),

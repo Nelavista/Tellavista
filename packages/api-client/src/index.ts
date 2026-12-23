@@ -57,6 +57,7 @@ export type {
   DiscoverAppliedOut,
   DiscoverCardOut,
   DiscoverDetailOut,
+  DiscoverFundingOut,
   DiscoverListOut,
   DiscoverMineOut,
   DiscoverReportOut,

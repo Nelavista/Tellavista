@@ -22,6 +22,7 @@ from __future__ import annotations
 from datetime import date, datetime
 
 from sqlalchemy import (
+    BigInteger,
     Boolean,
     Date,
     DateTime,
@@ -94,6 +95,24 @@ class StudentOpportunity(Base, TimestampMixin):
     manually_closed: Mapped[bool] = mapped_column(
         Boolean, default=False, server_default="false", nullable=False
     )
+    # "HH:MM" in WAT. Empty: open through the whole deadline day.
+    deadline_time: Mapped[str | None] = mapped_column(String(5))
+    # A major programme listed for reference after it closed (it may run again). It
+    # may be published while closed, straight into the closed programmes list, and
+    # never shows as open.
+    keep_when_closed: Mapped[bool] = mapped_column(
+        Boolean, default=False, server_default="false", nullable=False
+    )
+
+    # Money. The type decides the class (no equity and no repayment / takes equity /
+    # must be repaid; `catalog.FUNDING_TYPES`), so a listing can't contradict itself.
+    # Amounts are whole units of `funding_currency`: what ONE applicant can receive,
+    # not the pool.
+    funding_type: Mapped[str | None] = mapped_column(String(30))
+    funding_amount_min: Mapped[int | None] = mapped_column(BigInteger)
+    funding_amount_max: Mapped[int | None] = mapped_column(BigInteger)
+    funding_currency: Mapped[str | None] = mapped_column(String(3))
+    funding_note: Mapped[str | None] = mapped_column(String(200))
 
     application_url: Mapped[str | None] = mapped_column(String(500))
     official_website: Mapped[str | None] = mapped_column(String(500))

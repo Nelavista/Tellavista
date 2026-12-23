@@ -2,8 +2,8 @@
  * Discover: verified student opportunities (scholarships, fellowships,
  * competitions...). Three screens share one card:
  *
- * * `Discover`        — the live feed, filtered by `?category=`, `?q=`, `?status=`
- *                       and `?saved=true` (the URL is the state, so a link such as
+ * * `Discover`        — the live feed, filtered by `?category=`, `?q=`, `?status=`,
+ *                       `?funding=` and `?saved=true` (the URL is the state, so a link such as
  *                       the landing's Entrepreneurship card lands pre-filtered);
  * * `DiscoverMine`    — what the student saved and said they applied to;
  * * `DiscoverArchive` — closed listings, kept so a student can plan for next year.
@@ -29,7 +29,7 @@ import { BadgeCheck, Compass } from 'lucide-react';
 import * as React from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 
-import { formatDiscoverDate, labelFor } from '../lib/discover';
+import { FUNDING_FILTERS, daysLeftLabel, formatDeadline, fundingHeadline, labelFor } from '../lib/discover';
 import { type Resource, useApiResource } from '../lib/resource';
 
 function DiscoverNav({ current }: { current: 'feed' | 'mine' | 'archive' }): JSX.Element {
@@ -56,12 +56,14 @@ function DiscoverNav({ current }: { current: 'feed' | 'mine' | 'archive' }): JSX
 
 function statusBadge(card: DiscoverCardOut): JSX.Element {
   if (card.status === 'closed') return <Badge tone="neutral">Closed</Badge>;
-  if (card.status === 'closing_soon') return <Badge tone="warning">Closing soon</Badge>;
+  if (card.status === 'closing_soon') {
+    return <Badge tone="warning">{daysLeftLabel(card.days_left) ?? 'Closing soon'}</Badge>;
+  }
   return <Badge tone="success">Open</Badge>;
 }
 
 function deadlineLine(card: DiscoverCardOut): string {
-  if (card.deadline) return `Deadline: ${formatDiscoverDate(card.deadline)}`;
+  if (card.deadline) return `Deadline: ${formatDeadline(card.deadline, card.deadline_time)}`;
   if (card.is_rolling) return 'No closing date published';
   return 'Deadline not stated by the organiser';
 }
@@ -85,6 +87,11 @@ export function DiscoverCard({ card }: { card: DiscoverCardOut }): JSX.Element {
         </div>
       </div>
       {card.summary ? <p className="nv-muted">{card.summary}</p> : null}
+      {card.funding ? (
+        <p className="nv-meta">
+          <strong>{fundingHeadline(card.funding)}</strong>. {card.funding.class_label}.
+        </p>
+      ) : null}
       <p className="nv-meta">
         {card.verification_status === 'verified' ? (
           <>
@@ -162,6 +169,7 @@ export function Discover(): JSX.Element {
   const category = params.get('category') ?? '';
   const q = params.get('q') ?? '';
   const status = params.get('status') ?? '';
+  const funding = params.get('funding') ?? '';
   const saved = params.get('saved') === 'true';
   const [draft, setDraft] = React.useState(q);
 
@@ -169,6 +177,7 @@ export function Discover(): JSX.Element {
   if (category) query.set('category', category);
   if (q) query.set('q', q);
   if (status === 'open' || status === 'closing_soon') query.set('status', status);
+  if (FUNDING_FILTERS.some((option) => option.value === funding)) query.set('funding', funding);
   if (saved) query.set('saved', 'true');
   const qs = query.toString();
   const { resource, reload } = useApiResource<DiscoverListOut>(`/discover${qs ? `?${qs}` : ''}`);
@@ -221,9 +230,15 @@ export function Discover(): JSX.Element {
                 onChange={(event) => update('status', event.target.value)}
                 options={[
                   { value: '', label: 'Any open' },
-                  { value: 'closing_soon', label: 'Closing within 7 days' },
-                  { value: 'open', label: 'More than 7 days left' },
+                  { value: 'closing_soon', label: 'Closing within 14 days' },
+                  { value: 'open', label: 'More than 14 days left' },
                 ]}
+              />
+              <Select
+                label="Funding"
+                value={funding}
+                onChange={(event) => update('funding', event.target.value)}
+                options={[{ value: '', label: 'Any' }, ...FUNDING_FILTERS]}
               />
               <Checkbox
                 checked={saved}

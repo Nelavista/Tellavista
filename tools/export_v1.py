@@ -636,8 +636,7 @@ def _export_discover(
                 "created_by_email": emails.get(row.get("created_by_id")),
                 "created_at": _iso(row.get("created_at")),
                 "updated_at": _iso(row.get("updated_at")),
-                # V1 PR #44 fields V2 does not store yet (M7). Exported now so the
-                # file is complete; the importer ignores them until M7 adds columns.
+                # V1 PR #44: closing time, kept closed records and funding (M7).
                 "deadline_time": row.get("deadline_time"),
                 "keep_when_closed": _bool(row.get("keep_when_closed")),
                 "funding_type": row.get("funding_type"),

@@ -10,6 +10,10 @@ anything. It never imports V1's Flask app and never writes to V1.
 The output is consumed by Admin -> Imports (dry run first) or by
 ``app.services.imports.v1.run_import``.
 
+Sections: users, taxonomy, materials, questions and skills, and (since M8,
+2026-12-23) Discover listings with saves and applications, gig providers, gigs with
+saves and applications, talent requests and campus maps.
+
 If a table is missing, that section is exported empty and the reason is listed in
 ``meta.warnings`` so the operator can see it before applying.
 """
@@ -48,7 +52,28 @@ TABLES = (
     "skill_courses",
     "course_modules",
     "lessons",
+    # Added on V1 after the first export was written (M8): Discover, Gigs, talent
+    # requests and campus maps. An older V1 without them exports those sections empty.
+    "student_opportunities",
+    "student_opportunity_saves",
+    "student_opportunity_applications",
+    "gig_providers",
+    "gigs",
+    "gig_saves",
+    "gig_applications",
+    "talent_requests",
+    "campuses",
+    "campus_locations",
 )
+
+# V1 talent-request statuses that V2 does not have, mapped to V2's nearest step.
+_TALENT_STATUS = {
+    "new": "new",
+    "contacted": "contacted",
+    "shortlisting": "qualified",
+    "shortlist_sent": "qualified",
+    "closed": "closed",
+}
 
 _LETTERS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
 # V1's seeded material PDFs live under app/static/materials and are not part of
@@ -520,6 +545,353 @@ def _export_skills(
     return export
 
 
+# --- newer V1 data (M8): Discover, Gigs, talent requests, campus maps ----------
+#
+# Rows that point at a student carry the student's email, not V1's user id: the
+# importer finds the V2 account by email, exactly as the users section creates it.
+# A save or application by a student who is not exported (deleted, no email) is
+# dropped here with a warning, so the importer never sees an unplaceable row.
+
+
+def _iso(value: Any) -> str | None:
+    """A date or datetime as ISO 8601; V1 stores naive UTC datetimes."""
+    if value is None or value == "":
+        return None
+    if hasattr(value, "isoformat"):
+        return value.isoformat()
+    return str(value)
+
+
+def _json_list(raw: Any) -> list[str]:
+    """V1 keeps list columns as JSON text; a bad value is an empty list, not a crash."""
+    if raw is None or raw == "":
+        return []
+    value = raw
+    if isinstance(raw, str):
+        try:
+            value = json.loads(raw)
+        except ValueError:
+            return []
+    if not isinstance(value, list):
+        return []
+    return [str(item) for item in value if str(item).strip()]
+
+
+def _bool(value: Any) -> bool:
+    return _on(value)
+
+
+def _export_discover(
+    opportunities: list[dict], emails: dict[Any, str], warnings: list[str]
+) -> list[dict]:
+    rows: list[dict] = []
+    for row in opportunities:
+        slug = str(_get(row, "slug", "")).strip()
+        title = str(_get(row, "title", "")).strip()
+        if not slug or not title:
+            warnings.append(f"student opportunity {row.get('id')} has no slug or title; skipped")
+            continue
+        category = str(_get(row, "category", "other")) or "other"
+        rows.append(
+            {
+                "slug": slug,
+                "title": title,
+                "organization": str(_get(row, "organization", "")).strip(),
+                "summary": row.get("summary"),
+                "description": row.get("description"),
+                "eligibility": row.get("eligibility"),
+                "benefits": row.get("benefits"),
+                "requirements": row.get("requirements"),
+                "application_steps": row.get("application_steps"),
+                "eligible_summary": row.get("eligible_summary"),
+                "category": category,
+                "extra_categories": [
+                    c for c in _json_list(row.get("categories_json")) if c != category
+                ],
+                "disciplines": _json_list(row.get("disciplines_json")),
+                "levels": _json_list(row.get("levels_json")),
+                "tags": _json_list(row.get("tags_json")),
+                "location_scope": str(_get(row, "location_scope", "nigeria")) or "nigeria",
+                "location": row.get("location"),
+                "delivery_format": row.get("delivery_format"),
+                "opens_at": _iso(row.get("opens_at")),
+                "deadline": _iso(row.get("deadline")),
+                "is_rolling": _bool(row.get("is_rolling")),
+                "deadline_note": row.get("deadline_note"),
+                "manually_closed": _bool(row.get("manually_closed")),
+                "application_url": row.get("application_url"),
+                "official_website": row.get("official_website"),
+                "source_url": row.get("source_url"),
+                "is_partner": _bool(row.get("is_partner")),
+                "partner_note": row.get("partner_note"),
+                "verification_status": str(_get(row, "verification_status", "unverified")),
+                "verified_at": _iso(row.get("verified_at")),
+                "verified_by_email": emails.get(row.get("verified_by_id")),
+                "last_checked_at": _iso(row.get("last_checked_at")),
+                "verification_notes": row.get("verification_notes"),
+                "is_published": _bool(row.get("is_published")),
+                "featured": _bool(row.get("featured")),
+                "is_archived": _bool(row.get("is_archived")),
+                "published_at": _iso(row.get("published_at")),
+                "created_by_email": emails.get(row.get("created_by_id")),
+                "created_at": _iso(row.get("created_at")),
+                "updated_at": _iso(row.get("updated_at")),
+                # V1 PR #44 fields V2 does not store yet (M7). Exported now so the
+                # file is complete; the importer ignores them until M7 adds columns.
+                "deadline_time": row.get("deadline_time"),
+                "keep_when_closed": _bool(row.get("keep_when_closed")),
+                "funding_type": row.get("funding_type"),
+                "funding_amount_min": row.get("funding_amount_min"),
+                "funding_amount_max": row.get("funding_amount_max"),
+                "funding_currency": row.get("funding_currency"),
+                "funding_note": row.get("funding_note"),
+            }
+        )
+    return rows
+
+
+def _export_links(
+    rows_in: list[dict],
+    *,
+    parent_slugs: dict[Any, str],
+    parent_key: str,
+    slug_key: str,
+    time_key: str,
+    emails: dict[Any, str],
+    label: str,
+    warnings: list[str],
+    extra: tuple[str, ...] = (),
+) -> list[dict]:
+    """Saves and "I applied" records, keyed by student email and listing slug."""
+    rows: list[dict] = []
+    dropped = 0
+    for row in rows_in:
+        email = emails.get(row.get("user_id"))
+        slug = parent_slugs.get(row.get(parent_key))
+        if not email or not slug:
+            dropped += 1
+            continue
+        item = {"user_email": email, slug_key: slug, time_key: _iso(row.get(time_key))}
+        for key in extra:
+            item[key] = row.get(key)
+        rows.append(item)
+    if dropped:
+        warnings.append(
+            f"{dropped} {label} belong to a student or listing that is not exported; skipped"
+        )
+    return rows
+
+
+def _export_gig_providers(providers: list[dict]) -> list[dict]:
+    rows: list[dict] = []
+    for row in providers:
+        slug = str(_get(row, "slug", "")).strip()
+        if not slug:
+            continue
+        config = row.get("config_json")
+        if isinstance(config, str):
+            try:
+                config = json.loads(config or "{}")
+            except ValueError:
+                config = {}
+        rows.append(
+            {
+                "slug": slug,
+                "name": str(_get(row, "name", slug)),
+                "kind": str(_get(row, "kind", "api")),
+                "adapter": str(_get(row, "adapter", "manual")),
+                "api_base_url": row.get("api_base_url"),
+                "auth_method": str(_get(row, "auth_method", "none")),
+                "auth_param": row.get("auth_param"),
+                # The NAME of an environment variable, never a key.
+                "credentials_env": row.get("credentials_env"),
+                "config": config if isinstance(config, dict) else {},
+                "website_url": row.get("website_url"),
+                "terms_url": row.get("terms_url"),
+                "redistribution_basis": row.get("redistribution_basis"),
+                "redistribution_confirmed": _bool(row.get("redistribution_confirmed")),
+                "attribution_text": row.get("attribution_text"),
+                "enabled": _bool(row.get("enabled")),
+                "auto_publish": _bool(row.get("auto_publish")),
+                "sync_frequency_minutes": _get(row, "sync_frequency_minutes", 360),
+                "stale_after_hours": _get(row, "stale_after_hours", 72),
+            }
+        )
+    return rows
+
+
+def _export_gigs(
+    gigs: list[dict],
+    provider_slugs: dict[Any, str],
+    emails: dict[Any, str],
+    warnings: list[str],
+) -> list[dict]:
+    slug_by_id = {row.get("id"): row.get("slug") for row in gigs}
+    rows: list[dict] = []
+    for row in gigs:
+        slug = str(_get(row, "slug", "")).strip()
+        provider = provider_slugs.get(row.get("provider_id"))
+        if not slug or not provider:
+            warnings.append(f"gig {row.get('id')} has no slug or provider; skipped")
+            continue
+        rows.append(
+            {
+                "slug": slug,
+                "provider_slug": provider,
+                "source_gig_id": row.get("source_gig_id"),
+                "origin": str(_get(row, "origin", "external")),
+                "title": str(_get(row, "title", "")).strip(),
+                "organization": str(_get(row, "organization", "")).strip(),
+                "organization_logo_url": row.get("organization_logo_url"),
+                "summary": row.get("summary"),
+                "description": row.get("description"),
+                "requirements": row.get("requirements"),
+                "eligibility": row.get("eligibility"),
+                "category": str(_get(row, "category", "other")) or "other",
+                "skills": _json_list(row.get("skills_json")),
+                "pay_min": row.get("pay_min"),
+                "pay_max": row.get("pay_max"),
+                "currency": row.get("currency"),
+                "pay_type": str(_get(row, "pay_type", "not_stated")),
+                "pay_text": row.get("pay_text"),
+                "work_type": row.get("work_type"),
+                "location_type": str(_get(row, "location_type", "remote")),
+                "location": row.get("location"),
+                "application_url": row.get("application_url"),
+                "source_url": row.get("source_url"),
+                "external_reference": row.get("external_reference"),
+                "posted_at": _iso(row.get("posted_at")),
+                "deadline": _iso(row.get("deadline")),
+                "source_status": str(_get(row, "source_status", "UNKNOWN")),
+                "status_override": row.get("status_override"),
+                "last_verified_at": _iso(row.get("last_verified_at")),
+                "last_synced_at": _iso(row.get("last_synced_at")),
+                "last_seen_at": _iso(row.get("last_seen_at")),
+                "closed_at": _iso(row.get("closed_at")),
+                "dedupe_key": row.get("dedupe_key"),
+                "duplicate_of_slug": slug_by_id.get(row.get("duplicate_of_id")),
+                "locked_fields": _json_list(row.get("locked_fields_json")),
+                "is_published": _bool(row.get("is_published")),
+                "featured": _bool(row.get("featured")),
+                "is_archived": _bool(row.get("is_archived")),
+                "removed_reason": row.get("removed_reason"),
+                "verified_by_email": emails.get(row.get("verified_by_id")),
+                "created_by_email": emails.get(row.get("created_by_id")),
+                "published_at": _iso(row.get("published_at")),
+                "created_at": _iso(row.get("created_at")),
+                "updated_at": _iso(row.get("updated_at")),
+            }
+        )
+    return rows
+
+
+def _talent_details(row: dict) -> str:
+    """V2's request has fewer fields than V1's. Keep every V1 answer in the details,
+    so ops reading the request in V2 sees what the employer actually wrote."""
+    body = str(_get(row, "details", "")).strip()
+    extras = [
+        ("What they need", row.get("need_summary")),
+        ("Contact's job title", row.get("job_title")),
+        ("Company website", row.get("company_website")),
+        ("Country", row.get("country")),
+        ("Category", row.get("category")),
+        ("Engagement", row.get("engagement_type")),
+        ("Time zone", row.get("timezone")),
+        ("Started from profile", row.get("profile_ref")),
+    ]
+    lines = [f"{label}: {str(value).strip()}" for label, value in extras if str(value or "").strip()]
+    if not lines:
+        return body
+    block = "From the V1 request form:\n" + "\n".join(lines)
+    return f"{body}\n\n{block}" if body else block
+
+
+def _export_talent_requests(requests: list[dict], warnings: list[str]) -> list[dict]:
+    rows: list[dict] = []
+    for row in requests:
+        email = str(_get(row, "work_email", "")).strip().lower()
+        if "@" not in email:
+            warnings.append(f"talent request {row.get('id')} has no usable email; skipped")
+            continue
+        status = str(_get(row, "status", "new"))
+        mapped = _TALENT_STATUS.get(status, "new")
+        if mapped != status:
+            warnings.append(f"talent request {row.get('id')}: V1 status {status!r} imported as {mapped!r}")
+        rows.append(
+            {
+                "v1_id": row.get("id"),
+                "company": str(_get(row, "company_name", "")).strip(),
+                "contact_name": str(_get(row, "contact_name", "")).strip(),
+                "email": email,
+                "role": str(_get(row, "need_summary", "")).strip(),
+                "skills": row.get("skills"),
+                "headcount": row.get("headcount"),
+                "timeline": row.get("start_window"),
+                "budget": row.get("budget_range"),
+                "details": _talent_details(row),
+                "status": mapped,
+                "notes": row.get("admin_notes"),
+                "created_at": _iso(row.get("created_at")),
+                "updated_at": _iso(row.get("updated_at")),
+            }
+        )
+    return rows
+
+
+def _export_campus_maps(
+    campuses: list[dict],
+    locations: list[dict],
+    universities: dict[Any, dict],
+    warnings: list[str],
+) -> list[dict]:
+    by_campus: dict[Any, list[dict]] = {}
+    for row in locations:
+        by_campus.setdefault(row.get("campus_id"), []).append(row)
+    images = 0
+    rows: list[dict] = []
+    for campus in campuses:
+        uni = universities.get(campus.get("university_id"))
+        if not uni:
+            warnings.append(f"campus {campus.get('id')} has no university; skipped")
+            continue
+        name = str(_get(uni, "name", "")).strip()
+        places = []
+        for place in sorted(by_campus.get(campus.get("id"), []), key=lambda r: r.get("id") or 0):
+            title = str(_get(place, "name", "")).strip()
+            lat, lng = place.get("latitude"), place.get("longitude")
+            if not title or lat is None or lng is None:
+                warnings.append(f"campus location {place.get('id')} has no name or position; skipped")
+                continue
+            if place.get("image_path"):
+                images += 1
+            places.append(
+                {
+                    "name": title,
+                    "category": place.get("category"),
+                    "description": place.get("description"),
+                    "latitude": float(lat),
+                    "longitude": float(lng),
+                    "is_active": not _off(place.get("is_active")),
+                }
+            )
+        rows.append(
+            {
+                "university": name,
+                "university_slug": str(_get(uni, "slug", "")) or _slug(name),
+                "campus": str(_get(campus, "name", "Main Campus")),
+                "latitude": campus.get("latitude"),
+                "longitude": campus.get("longitude"),
+                "locations": places,
+            }
+        )
+    if images:
+        warnings.append(
+            f"{images} campus locations have a photo on V1; V2 map points have no photo, "
+            "so the photos are not exported"
+        )
+    return rows
+
+
 def build_export(conn, warnings: list[str]) -> dict:
     tables = _tables(conn, warnings)
     users = _rows(conn, tables["user"])
@@ -547,8 +919,18 @@ def build_export(conn, warnings: list[str]) -> dict:
     fac_by_id = {row.get("id"): row for row in faculties}
     uni_by_id = {row.get("id"): row for row in universities}
 
+    exported_users = _export_users(users, warnings)
+    emails = {row["id"]: row["email"] for row in exported_users if row.get("id") is not None}
+
+    opportunities = _rows(conn, tables["student_opportunities"])
+    opportunity_slugs = {row.get("id"): row.get("slug") for row in opportunities if row.get("slug")}
+    providers = _rows(conn, tables["gig_providers"])
+    provider_slugs = {row.get("id"): row.get("slug") for row in providers if row.get("slug")}
+    gigs = _rows(conn, tables["gigs"])
+    gig_slugs = {row.get("id"): row.get("slug") for row in gigs if row.get("slug")}
+
     data = {
-        "users": _export_users(users, warnings),
+        "users": exported_users,
         "taxonomy": _export_taxonomy(universities, faculties, departments, courses, warnings),
         "materials": _export_materials(
             materials,
@@ -571,17 +953,65 @@ def build_export(conn, warnings: list[str]) -> dict:
         "skills": _export_skills(
             categories, skills, paths, steps, skill_courses, modules, lessons, warnings
         ),
+        "discover": _export_discover(opportunities, emails, warnings),
+        "discover_saves": _export_links(
+            _rows(conn, tables["student_opportunity_saves"]),
+            parent_slugs=opportunity_slugs,
+            parent_key="opportunity_id",
+            slug_key="opportunity_slug",
+            time_key="created_at",
+            emails=emails,
+            label="Discover saves",
+            warnings=warnings,
+        ),
+        "discover_applications": _export_links(
+            _rows(conn, tables["student_opportunity_applications"]),
+            parent_slugs=opportunity_slugs,
+            parent_key="opportunity_id",
+            slug_key="opportunity_slug",
+            time_key="applied_at",
+            emails=emails,
+            label="Discover applications",
+            warnings=warnings,
+            extra=("source",),
+        ),
+        "gig_providers": _export_gig_providers(providers),
+        "gigs": _export_gigs(gigs, provider_slugs, emails, warnings),
+        "gig_saves": _export_links(
+            _rows(conn, tables["gig_saves"]),
+            parent_slugs=gig_slugs,
+            parent_key="gig_id",
+            slug_key="gig_slug",
+            time_key="created_at",
+            emails=emails,
+            label="gig saves",
+            warnings=warnings,
+        ),
+        "gig_applications": _export_links(
+            _rows(conn, tables["gig_applications"]),
+            parent_slugs=gig_slugs,
+            parent_key="gig_id",
+            slug_key="gig_slug",
+            time_key="applied_at",
+            emails=emails,
+            label="gig applications",
+            warnings=warnings,
+            extra=("source",),
+        ),
+        "talent_requests": _export_talent_requests(
+            _rows(conn, tables["talent_requests"]), warnings
+        ),
+        "campus_maps": _export_campus_maps(
+            _rows(conn, tables["campuses"]),
+            _rows(conn, tables["campus_locations"]),
+            uni_by_id,
+            warnings,
+        ),
     }
     data["meta"] = {
         "source": "v1",
         "exported_at": datetime.now(UTC).isoformat(),
-        "counts": {
-            "users": len(data["users"]),
-            "taxonomy": len(data["taxonomy"]),
-            "materials": len(data["materials"]),
-            "questions": len(data["questions"]),
-            "skills": len(data["skills"]),
-        },
+        "counts": {section: len(rows) for section, rows in data.items()},
         "warnings": warnings,
     }
     return data

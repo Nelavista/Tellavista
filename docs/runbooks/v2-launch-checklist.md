@@ -61,8 +61,8 @@ taxonomy after the V2 parity review. V2 now has all of it (`docs/v2-ui/PARITY.md
 1.2, `docs/build/REMAINING_WORK.md` I1-I8); the only open item is career-track
 progress, which needs a product decision because no per-student track progress is
 stored. Record that decision before merge. *2026-12-17:* the merge is blocked again
-until V1 PR #44 is ported and the V1 export covers Discover, Gigs, talent requests
-and campus locations (`docs/build/REMAINING_WORK.md` M7, M8).
+until V1 PR #44 is ported (`docs/build/REMAINING_WORK.md` M7). The V1 export
+covers Discover, Gigs, talent requests and campus maps since 2026-12-23 (M8).
 
 ---
 
@@ -295,7 +295,9 @@ apps\api\.venv\Scripts\python.exe -m tools.export_v1 --out v1-export.json
 ```
 
 The exporter only reads V1. It prints counts for users, taxonomy, materials,
-questions and skills. Open the JSON and check those numbers look like your site.
+questions and skills, and for Discover listings, saves and applications, gig
+providers, gigs, gig saves and applications, talent requests and campus maps. Open
+the JSON and check those numbers look like your site.
 
 V1 keeps taking new signups and uploads until the domain moves. If you verify V2
 on Render before cutover day, run 5.1 and 5.2 again on cutover day so those late
@@ -318,7 +320,14 @@ content, but V1 accounts will not carry over.
 
 The import is idempotent: running it again updates or skips, it does not duplicate.
 It brings across people, taxonomy, approved materials, CBT questions and skill
-lesson text. V1 enrolments, learning progress, challenges, project submissions and
+lesson text, plus Discover listings with students' saves and "I applied" records,
+gig providers and gigs with theirs, talent requests (each marked
+`[V1 request N]` in its internal notes) and campus map points. A listing, gig or
+talent request edited on V1 after an earlier import is updated in V2; one edited
+in V2 more recently is left alone. Gig providers and map points are only created,
+never overwritten. Discover listings published on V1 without being verified come
+across unpublished (V2 shows only verified listings); the report lists them. V1
+campus photos do not come across. V1 enrolments, learning progress, challenges, project submissions and
 lesson videos/resources do not come across; students confirm their course during
 onboarding. V1 accounts that only used Google have no password and can set one
 with **Forgot your password?** on the V2 login page.

@@ -23,7 +23,7 @@ only there).
 | 7.3 CI drift check | (V2 gap) | Done: `pnpm check:mobile-drift` |
 | 7.4 Newsletter double opt-in | (V2 gap) | Done on `develop` (ac899fe) |
 | Mobile app coming soon | 0446e62 (V1) | Done on `develop` (5721ce3) |
-| **Discover funding (V1 PR #44)** | 472c895, merged 4a675af (2026-12-15) | **Not ported.** Funding type/amount/currency/note, equity and repayment labels, funding filter, `deadline_time` and 14-day closing soon, `keep_when_closed`, duplicate detection, 8 new listings; V1 migration `b91f4d7c2e65`. Owed before the V2 website switch: `docs/build/REMAINING_WORK.md` M7 |
+| **Discover funding (V1 PR #44)** | 472c895, merged 4a675af (2026-12-15) | Done 2026-12-23 (V2 migration `20261223_1000`): funding type/amount/currency/note, equity and repayment labels, funding filter, `deadline_time` and 14-day closing soon, `keep_when_closed`, duplicate detection, the 8 new listings. `docs/build/REMAINING_WORK.md` M7 |
 | V1 data export of these features | (V2 gap) | Done 2026-12-23: `tools/export_v1.py` exports Discover (with saves and applications), Gigs (providers, gigs, saves, applications), talent requests and campus maps; `app/services/imports/v1_newer.py` imports them. M8 |
 | Not ported | a202e63 skill redesign (V1 styling), 85151d4 gitleaks, 8577aea Railway Dockerfile | V2 has its own design, CI and infra |
 

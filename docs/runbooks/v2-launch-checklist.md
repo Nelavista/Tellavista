@@ -46,8 +46,9 @@ notice.
 > **Not before the website switch.** `main` is the live V1 site. On 2026-12-17
 > `main` had 54 commits `develop` lacks, including V1's live Railway `Dockerfile`
 > and PR #44 (funding on Discover). Merging `develop` now could roll V1 back.
-> First port PR #44 and extend the V1 export (`docs/build/REMAINING_WORK.md`
-> M7, M8), then merge `main` into `develop`, then do this step.
+> PR #44 is ported and the V1 export extended (`docs/build/REMAINING_WORK.md`
+> M7, M8, both done 2026-12-23); next merge `main` into `develop`, then do this
+> step.
 
 I open the PR, CI runs, and you approve the `production` environment if GitHub asks.
 Merge with a merge commit. Render deploys `main`; `develop` stops being the source
@@ -60,9 +61,9 @@ Languages Lab, language profile, structured scored tasks, `/impact` and the FUTA
 taxonomy after the V2 parity review. V2 now has all of it (`docs/v2-ui/PARITY.md`
 1.2, `docs/build/REMAINING_WORK.md` I1-I8); the only open item is career-track
 progress, which needs a product decision because no per-student track progress is
-stored. Record that decision before merge. *2026-12-17:* the merge is blocked again
-until V1 PR #44 is ported (`docs/build/REMAINING_WORK.md` M7). The V1 export
-covers Discover, Gigs, talent requests and campus maps since 2026-12-23 (M8).
+stored. Record that decision before merge. *2026-12-23:* V1 PR #44 (funding on
+Discover) is ported (M7) and the V1 export covers Discover, Gigs, talent requests
+and campus maps (M8).
 
 ---
 

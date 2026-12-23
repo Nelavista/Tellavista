@@ -92,8 +92,41 @@ STATUS_OPEN = "open"
 STATUS_CLOSING_SOON = "closing_soon"
 STATUS_CLOSED = "closed"
 
-CLOSING_SOON_DAYS = 7
+# V1 PR #44 moved the countdown from 7 to 14 days.
+CLOSING_SOON_DAYS = 14
 RECHECK_AFTER_DAYS = 14
+
+# Funding. Each type belongs to exactly one class, and the class answers the two
+# questions students ask: does it take equity, and does it have to be paid back?
+# (key, label, class), in the order the admin form offers them.
+FUNDING_TYPES: tuple[tuple[str, str, str], ...] = (
+    ("grant", "Grant", "non_dilutive"),
+    ("government_grant", "Government grant", "non_dilutive"),
+    ("cash_prize", "Cash prize", "non_dilutive"),
+    ("equity_free", "Equity-free funding", "non_dilutive"),
+    ("fellowship_funding", "Fellowship funding", "non_dilutive"),
+    ("equity_investment", "Equity investment", "dilutive"),
+    ("safe", "SAFE", "dilutive"),
+    ("convertible_note", "Convertible note", "dilutive"),
+    ("loan", "Loan", "debt"),
+    ("repayable", "Repayable financing", "debt"),
+)
+FUNDING_TYPE_LABELS: dict[str, str] = {key: label for key, label, _ in FUNDING_TYPES}
+FUNDING_TYPE_CLASS: dict[str, str] = {key: cls for key, _, cls in FUNDING_TYPES}
+# label: what students read. search: extra words the search box should match.
+FUNDING_CLASSES: dict[str, dict[str, str]] = {
+    "non_dilutive": {
+        "label": "No equity, no repayment",
+        "search": "equity-free equity free non-dilutive",
+    },
+    "dilutive": {"label": "Takes equity", "search": "dilutive"},
+    "debt": {"label": "Must be repaid", "search": "debt"},
+}
+# The student filter: "any" is every listing that offers money.
+FUNDING_FILTERS: tuple[str, ...] = ("any", "non_dilutive", "dilutive", "debt")
+CURRENCIES: dict[str, str] = {"NGN": "₦", "USD": "US$", "EUR": "€", "GBP": "£"}
+MAX_FUNDING_AMOUNT = 10**15
+CLOSING_TIME_RE = re.compile(r"([01]\d|2[0-3]):[0-5]\d")
 
 OPS_ACTIONS: tuple[str, ...] = (
     "verify",
@@ -136,9 +169,25 @@ def today_wat() -> date:
     return (datetime.now(UTC) + WAT).date()
 
 
-def compute_status(opp: StudentOpportunity, today: date | None = None) -> str:
+def now_wat(now: datetime | None = None) -> datetime:
+    return (as_utc(now) or datetime.now(UTC)) + WAT
+
+
+def _past_closing_time(opp: StudentOpportunity, today: date, now: datetime | None) -> bool:
+    """On the deadline day itself: has the organiser's closing time (WAT) gone by?"""
+    if not opp.deadline_time or opp.deadline != today:
+        return False
+    current = now_wat(now)
+    return current.date() == today and current.strftime("%H:%M") > opp.deadline_time
+
+
+def compute_status(
+    opp: StudentOpportunity, today: date | None = None, now: datetime | None = None
+) -> str:
     """upcoming | open | closing_soon | closed, purely from dates plus the manual close
-    and archive, so a programme can never keep showing as open after its deadline."""
+    and archive, so a programme can never keep showing as open after its deadline.
+    The deadline day itself still counts as open (WAT), until the organiser's closing
+    time if one is recorded."""
     today = today or today_wat()
     if opp.manually_closed or opp.is_archived:
         return STATUS_CLOSED
@@ -146,7 +195,7 @@ def compute_status(opp: StudentOpportunity, today: date | None = None) -> str:
         return STATUS_UPCOMING
     if opp.deadline:
         days_left = (opp.deadline - today).days
-        if days_left < 0:
+        if days_left < 0 or _past_closing_time(opp, today, now):
             return STATUS_CLOSED
         if days_left <= CLOSING_SOON_DAYS:
             return STATUS_CLOSING_SOON
@@ -158,6 +207,67 @@ def public_status(opp: StudentOpportunity, today: date | None = None) -> str:
     listing never reaches the feed, but its detail page still reads as open."""
     status = compute_status(opp, today)
     return STATUS_OPEN if status == STATUS_UPCOMING else status
+
+
+def days_left(opp: StudentOpportunity, today: date | None = None) -> int | None:
+    """Whole days until the deadline while it is still open; None otherwise."""
+    if not opp.deadline or compute_status(opp, today) not in (STATUS_OPEN, STATUS_CLOSING_SOON):
+        return None
+    return (opp.deadline - (today or today_wat())).days
+
+
+# ---------------------------------------------------------------- funding
+
+
+def format_money(amount: int, currency: str | None) -> str:
+    """5_000_000 NGN -> "₦5 million"; 2_500 USD -> "US$2,500"."""
+    symbol = CURRENCIES.get(currency or "", f"{currency} " if currency else "")
+    for size, word in ((1_000_000_000, "billion"), (1_000_000, "million")):
+        if amount >= size and amount % (size // 100) == 0:
+            number = f"{amount / size:.2f}".rstrip("0").rstrip(".")
+            return f"{symbol}{number} {word}"
+    return f"{symbol}{amount:,}"
+
+
+def funding_for(opp: StudentOpportunity) -> dict[str, Any] | None:
+    """What a student needs to know about the money, or None when the listing offers
+    none: the amount ("Up to ₦50 million"), the type, and whether it costs equity or
+    has to be repaid."""
+    if opp.funding_type not in FUNDING_TYPE_CLASS:
+        return None
+    cls = FUNDING_TYPE_CLASS[opp.funding_type]
+    low, high, cur = opp.funding_amount_min, opp.funding_amount_max, opp.funding_currency
+    if high and low and low != high:
+        amount = f"{format_money(low, cur)} to {format_money(high, cur)}"
+    elif high and low:
+        amount = format_money(high, cur)
+    elif high:
+        amount = f"Up to {format_money(high, cur)}"
+    elif low:
+        amount = f"From {format_money(low, cur)}"
+    else:
+        amount = None
+    return {
+        "type": opp.funding_type,
+        "type_label": FUNDING_TYPE_LABELS[opp.funding_type],
+        "funding_class": cls,
+        "class_label": FUNDING_CLASSES[cls]["label"],
+        "amount_text": amount,
+        "amount_min": low,
+        "amount_max": high,
+        "currency": cur,
+        "note": opp.funding_note,
+        "equity_required": cls == "dilutive",
+        "repayment_required": cls == "debt",
+    }
+
+
+def matches_funding(opp: StudentOpportunity, funding: str | None) -> bool:
+    """`any`: offers money of any kind; a class key: offers money of that class."""
+    if not funding:
+        return True
+    cls = FUNDING_TYPE_CLASS.get(opp.funding_type or "")
+    return bool(cls) and (funding == "any" or cls == funding)
 
 
 def is_active(opp: StudentOpportunity, today: date | None = None) -> bool:
@@ -234,6 +344,16 @@ def _haystack(opp: StudentOpportunity) -> str:
     parts += opp.categories
     parts += list(opp.disciplines or [])
     parts += list(opp.tags or [])
+    funding = funding_for(opp)
+    if funding:
+        parts += [
+            funding["amount_text"],
+            funding["type_label"],
+            funding["class_label"],
+            funding["note"],
+            "funding",
+            FUNDING_CLASSES[funding["funding_class"]]["search"],
+        ]
     return " ".join(p for p in parts if p).lower().replace("_", " ")
 
 
@@ -289,6 +409,7 @@ def list_discover(
     status: str | None = None,
     verified: bool | None = None,
     saved: bool | None = None,
+    funding: str | None = None,
     today: date | None = None,
 ) -> tuple[list[StudentOpportunity], list[str]]:
     """The live feed: visible and open or closing soon. Returns (rows, categories),
@@ -304,6 +425,8 @@ def list_discover(
         rows = [o for o in rows if compute_status(o, today) == status]
     if verified:
         rows = [o for o in rows if o.is_verified]
+    if funding:
+        rows = [o for o in rows if matches_funding(o, funding)]
     if saved:
         saved_ids, _ = user_state(db, user, [o.id for o in rows])
         rows = [o for o in rows if o.id in saved_ids]
@@ -428,6 +551,9 @@ def card(
         "deadline": opp.deadline,
         "is_rolling": opp.is_rolling,
         "deadline_note": opp.deadline_note,
+        "deadline_time": opp.deadline_time,
+        "days_left": days_left(opp, today),
+        "funding": funding_for(opp),
         "status": public_status(opp, today),
         "verification_status": opp.verification_status,
         "is_partner": opp.is_partner,
@@ -577,6 +703,15 @@ def apply_fields(
         opp.deadline = _parse_date(data.get("deadline"), "Deadline", errors)
     if has("is_rolling"):
         opp.is_rolling = bool(data.get("is_rolling"))
+    if has("deadline_time"):
+        closing_time = _clean(data.get("deadline_time"))
+        if closing_time and not CLOSING_TIME_RE.fullmatch(closing_time):
+            errors.append("Closing time must be HH:MM (24-hour, WAT).")
+            closing_time = None
+        opp.deadline_time = closing_time
+    if has("keep_when_closed"):
+        opp.keep_when_closed = bool(data.get("keep_when_closed"))
+    _apply_funding(opp, data, errors, has)
     if opp.opens_at and opp.deadline and opp.opens_at > opp.deadline:
         errors.append("Opening date is after the deadline.")
 
@@ -610,7 +745,10 @@ def apply_fields(
 
 
 def publish_problems(opp: StudentOpportunity, today: date | None = None) -> list[str]:
-    """Why this listing cannot be shown to students yet (empty = publishable)."""
+    """Why this listing cannot be shown to students yet (empty = publishable).
+
+    A closed listing marked `keep_when_closed` may be published: it goes straight to
+    the closed programmes list, for reference, and never shows as open."""
     problems: list[str] = []
     if opp.verification_status != VERIFICATION_VERIFIED:
         problems.append("Mark it verified after checking the official source.")
@@ -618,15 +756,102 @@ def publish_problems(opp: StudentOpportunity, today: date | None = None) -> list
         problems.append("Add the source URL you verified it from.")
     if not opp.application_url:
         problems.append("Add the official application URL.")
-    if not opp.deadline and not opp.is_rolling:
+    closed = compute_status(opp, today) == STATUS_CLOSED
+    kept = closed and opp.keep_when_closed and not opp.is_archived
+    if not opp.deadline and not opp.is_rolling and not kept:
         problems.append(
             'Set the deadline, or tick "No closing date published" if the official page gives none.'
         )
-    if compute_status(opp, today) == STATUS_CLOSED:
-        problems.append("It is closed. Closed programmes are never published as open.")
+    if closed and not kept:
+        problems.append(
+            "It is closed. Closed programmes are never published as open. To list it for "
+            'reference under Closed programmes, tick "Keep as a closed record".'
+        )
     if opp.is_archived:
         problems.append("It is archived.")
     return problems
+
+
+def _parse_amount(value: Any, label: str, errors: list[str]) -> int | None:
+    text = re.sub(r"[,\s]", "", "" if value is None else str(value))
+    if not text:
+        return None
+    if not text.isdigit() or int(text) == 0 or int(text) > MAX_FUNDING_AMOUNT:
+        errors.append(f"{label} must be a whole number, e.g. 50000000.")
+        return None
+    return int(text)
+
+
+def _apply_funding(
+    opp: StudentOpportunity,
+    data: Mapping[str, Any],
+    errors: list[str],
+    has: Any,
+) -> None:
+    if has("funding_type"):
+        ftype = _clean(data.get("funding_type"))
+        if ftype and ftype not in FUNDING_TYPE_CLASS:
+            errors.append(f"Unknown funding type: {ftype}.")
+            ftype = None
+        opp.funding_type = ftype
+    if has("funding_amount_min"):
+        opp.funding_amount_min = _parse_amount(data.get("funding_amount_min"), "Minimum amount", errors)
+    if has("funding_amount_max"):
+        opp.funding_amount_max = _parse_amount(data.get("funding_amount_max"), "Maximum amount", errors)
+    if has("funding_currency"):
+        currency = (_clean(data.get("funding_currency")) or "").upper()
+        if currency and currency not in CURRENCIES:
+            errors.append(f"Unknown currency: {currency}.")
+        opp.funding_currency = currency if currency in CURRENCIES else None
+    if has("funding_note"):
+        opp.funding_note = _clean(data.get("funding_note"), 200)
+
+    has_amount = bool(opp.funding_amount_min or opp.funding_amount_max)
+    if has_amount and not opp.funding_type:
+        errors.append(
+            "Pick the funding type, so students can see whether it takes equity or must be repaid."
+        )
+    if has_amount and not opp.funding_currency:
+        errors.append("Pick the currency for the funding amount.")
+    if (
+        opp.funding_amount_min
+        and opp.funding_amount_max
+        and opp.funding_amount_min > opp.funding_amount_max
+    ):
+        errors.append("Minimum amount is more than the maximum.")
+
+
+_TITLE_NOISE = {
+    "the", "a", "of", "for", "and", "programme", "program", "application",
+    "applications", "cohort", "edition", "x",
+}
+
+
+def _title_key(title: str | None) -> frozenset[str]:
+    words = re.sub(r"[^a-z0-9 ]+", " ", (title or "").lower()).split()
+    return frozenset(w for w in words if w not in _TITLE_NOISE and not w.isdigit())
+
+
+def find_duplicate(db: Session, opp: StudentOpportunity) -> StudentOpportunity | None:
+    """Another listing that looks like the same programme: the same application link,
+    or the same title apart from the year, cohort number and filler words. Archived
+    ones count too, so a programme is brought back by updating its record rather than
+    adding a second one."""
+    url = (opp.application_url or "").rstrip("/").lower()
+    key = _title_key(opp.title)
+    with db.no_autoflush:
+        stmt = select(StudentOpportunity)
+        if opp.id is not None:
+            stmt = stmt.where(StudentOpportunity.id != opp.id)
+        others = db.scalars(stmt).all()
+    for other in others:
+        if other is opp:
+            continue
+        if url and (other.application_url or "").rstrip("/").lower() == url:
+            return other
+        if key and _title_key(other.title) == key:
+            return other
+    return None
 
 
 def verify_problems(opp: StudentOpportunity) -> list[str]:

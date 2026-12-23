@@ -1,11 +1,13 @@
 {
-  "_readme": "Reviewed student opportunities for app/seed/student_opportunities.py (run with tools/seed_discover.py). Only add an entry after reading the official page. Set verified_on to the date you checked it; never guess a URL or deadline. Entries without verified_on import as unverified drafts students never see. Research log: docs/opportunities_research_2026-11-16.md",
+  "_readme": "Reviewed student opportunities for app/seed/student_opportunities.py (run with tools/seed_discover.py). Only add an entry after reading the official page. Set verified_on to the date you checked it; never guess a URL or deadline. Entries without verified_on import as unverified drafts students never see. Research log: docs/opportunities_research_2026-11-16.md Funding batch (V1 PR #44, 2026-12-15): docs/opportunities_research_2026-12-15.md on main. Funding amounts are what ONE applicant can receive, not the pool; deadline_time is HH:MM in WAT.",
   "opportunities": [
     {
       "title": "EF Hult Prize 2027: Team Registration",
       "organization": "Hult Prize Foundation",
       "category": "competition",
-      "categories": ["entrepreneurship"],
+      "categories": [
+        "entrepreneurship"
+      ],
       "summary": "Global student startup competition. Teams pitch a for-profit business that supports a UN SDG; the winning team receives US$1M in seed funding.",
       "eligible_summary": "Teams of 2–4 university students, 18+",
       "description": "The EF Hult Prize is a year-long global competition for student startups. Teams build a for-profit, for-good business idea and compete through qualifying rounds, nationals, a digital incubator and a global accelerator, ending in the Global Finals.\n\nThe official site lists the stages as: Qualifiers (September–February), Nationals (April–May), Digital Incubator (June–July), Global Accelerator (August) and Global Finals (September).",
@@ -13,8 +15,17 @@
       "benefits": "The winning team receives US$1 million in seed funding (the Hult Prize Foundation takes an equity stake, typically 10%, and the prize is tied to milestones).\nParticipants also get access to mentorship, educational opportunities, perks, scholarship opportunities, investment connections and a global network. The Global Accelerator is a month of mentorship at Ashridge House, London.\nThere is no entry fee, but travel, meals and accommodation are the participant's own cost.",
       "requirements": "- A team name and contact details for every team member\n- Your startup name, country and the SDG you address\n- For the qualifying round: a 4-minute pitch video (YouTube link), a pitch deck (PDF) and a startup one-pager (PDF, on Hult Prize's template), all in English\n- Proof of student status if requested",
       "application_steps": "Form a team of 2–4 eligible students\nDevelop a for-profit, for-good business idea that tackles a UN SDG\nRegister your team on the official Hult Prize registration form\nCompete through your campus event if your university hosts one, or through the Open Application if not\nSubmit your pitch video, pitch deck and one-pager",
-      "disciplines": ["all"],
-      "tags": ["startup", "entrepreneurship", "SDG", "pitch", "social impact", "business"],
+      "disciplines": [
+        "all"
+      ],
+      "tags": [
+        "startup",
+        "entrepreneurship",
+        "SDG",
+        "pitch",
+        "social impact",
+        "business"
+      ],
       "location_scope": "global",
       "location": "Global, including Nigeria",
       "delivery_format": "hybrid",
@@ -26,7 +37,11 @@
       "verified_on": "2026-11-16",
       "verification_notes": "Read hultprize.org /register, /, /competition, /how-it-works, /terms-conditions, /competition/qualifiers on 2026-11-16. The register form is live and states the age cutoff as Feb 28th, 2027 (the 2026-27 cycle). No registration deadline is stated. The terms page still cites a Feb 28, 2025 age date (stale). Re-check by end of Feb 2027.",
       "publish": true,
-      "featured": true
+      "featured": true,
+      "funding_type": "equity_investment",
+      "funding_amount_max": 1000000,
+      "funding_currency": "USD",
+      "funding_note": "Winning team only. The Hult Prize Foundation takes an equity stake, typically 10%, and the money is tied to milestones."
     },
     {
       "title": "CFA Institute Research Challenge 2026/2027 (Nigeria)",
@@ -39,8 +54,19 @@
       "benefits": "Hands-on mentoring and intensive training in financial analysis and ethics, mentorship from industry experts, BootCamp training, and a pathway to global recognition through the sub-regional, regional and global rounds.",
       "requirements": "- A university team of four students (two males, two females)\n- A faculty adviser\n- Team details for the official registration form",
       "application_steps": "Form a team of four students (two males, two females) at your university with a faculty adviser\nSubmit your team details on CFA Society Nigeria's official form\nAttend BootCamp training and research the assigned company\nWrite the research report and present it to the judges",
-      "disciplines": ["finance", "accounting", "economics", "business"],
-      "tags": ["finance", "investment", "equity research", "CFA", "valuation"],
+      "disciplines": [
+        "finance",
+        "accounting",
+        "economics",
+        "business"
+      ],
+      "tags": [
+        "finance",
+        "investment",
+        "equity research",
+        "CFA",
+        "valuation"
+      ],
       "location_scope": "nigeria",
       "location": "Nigeria (national round)",
       "is_rolling": true,
@@ -63,8 +89,17 @@
       "benefits": "Per Cowrywise: access to Cowrywise events, relevant skills, career support, a certificate of participation, Cowrywise-branded merchandise, entrepreneurial support, a community, paid internship opportunities and scholarship opportunities.",
       "requirements": "Your name, email, phone number, level, faculty, department and school.",
       "application_steps": "Open the official Cowrywise Ambassadors registration form\nFill in your details, level, faculty, department and school\nSubmit the form and watch your email for next steps",
-      "disciplines": ["all"],
-      "tags": ["finance", "fintech", "marketing", "investment", "savings", "community"],
+      "disciplines": [
+        "all"
+      ],
+      "tags": [
+        "finance",
+        "fintech",
+        "marketing",
+        "investment",
+        "savings",
+        "community"
+      ],
       "location_scope": "nigeria",
       "location": "Campuses across Nigeria",
       "is_rolling": true,
@@ -87,8 +122,17 @@
       "benefits": "Per ALAT: learning resources, career opportunities and a strong network.",
       "requirements": "Your basic information (including a WhatsApp-enabled +234 phone number and date of birth), school details, your reach and influence on campus, and your motivation.",
       "application_steps": "Open the official ALAT Campus Ambassadors page and tap \"Register Here\"\nComplete the four sections: Basic Information, School Details, Reach & Influence, Motivation & Execution\nSubmit and watch your email/WhatsApp for next steps",
-      "disciplines": ["all"],
-      "tags": ["banking", "fintech", "digital banking", "marketing", "community", "Wema"],
+      "disciplines": [
+        "all"
+      ],
+      "tags": [
+        "banking",
+        "fintech",
+        "digital banking",
+        "marketing",
+        "community",
+        "Wema"
+      ],
       "location_scope": "nigeria",
       "location": "Campuses across Nigeria",
       "is_rolling": true,
@@ -109,8 +153,21 @@
       "eligibility": "- Undergraduate students only (university, polytechnic and other tertiary institutions)\n- Team Track: 10 students per team; investment clubs may register up to two teams; universities without an endorsed investment club may register one team\n- Individual Track: open to all undergraduates",
       "benefits": "Prizes and national recognition (amounts not stated), leaderboard recognition. It's a simulation, so no real money is invested.",
       "application_steps": "Register for the challenge\nReceive onboarding and platform access\nReceive your investment scenario\nAttend the official onboarding session\nBuild and manage your portfolio and compete in your category",
-      "disciplines": ["finance", "accounting", "economics", "business", "mathematics", "statistics"],
-      "tags": ["finance", "investment", "portfolio", "CFA", "trading simulation"],
+      "disciplines": [
+        "finance",
+        "accounting",
+        "economics",
+        "business",
+        "mathematics",
+        "statistics"
+      ],
+      "tags": [
+        "finance",
+        "investment",
+        "portfolio",
+        "CFA",
+        "trading simulation"
+      ],
       "location_scope": "nigeria",
       "application_url": "https://docs.google.com/forms/d/e/1FAIpQLSeMGCbkXbxHg7be2vve0IrxgO6NW3T4TztMZPh1z7vSJM-AHQ/viewform?usp=dialog",
       "official_website": "https://cfasociety.org/nigeria",
@@ -124,8 +181,19 @@
       "category": "competition",
       "summary": "University teams analyse an ethics case study and present recommendations to a panel of CFA charterholders.",
       "eligible_summary": "University student teams",
-      "disciplines": ["finance", "accounting", "economics", "business", "law"],
-      "tags": ["ethics", "finance", "CFA", "case study"],
+      "disciplines": [
+        "finance",
+        "accounting",
+        "economics",
+        "business",
+        "law"
+      ],
+      "tags": [
+        "ethics",
+        "finance",
+        "CFA",
+        "case study"
+      ],
       "location_scope": "nigeria",
       "application_url": "https://docs.google.com/forms/d/e/1FAIpQLSf2AtMYwfSbW2WlUoLLYZb9lKn278lRTvRenDbnZBZFPJ_66Q/viewform?usp=dialog",
       "official_website": "https://cfasociety.org/nigeria",
@@ -140,8 +208,14 @@
       "summary": "₦200k awarded yearly to each winner, plus mentorship and community, for Cowrywise ambassadors in Nigerian tertiary institutions.",
       "eligible_summary": "Full-time undergraduates, any course",
       "eligibility": "- Students of Nigerian tertiary institutions (federal, state or private)\n- Full-time undergraduates in any course of study\n- Committed to leadership, personal growth and academic excellence\n- Willing to be a Cowrywise Ambassador",
-      "disciplines": ["all"],
-      "tags": ["finance", "fintech", "scholarship"],
+      "disciplines": [
+        "all"
+      ],
+      "tags": [
+        "finance",
+        "fintech",
+        "scholarship"
+      ],
       "location_scope": "nigeria",
       "application_url": "https://ambassadors.cowrywise.com/scholarship/register",
       "official_website": "https://ambassadors.cowrywise.com/",
@@ -153,17 +227,384 @@
       "title": "AIESEC Global Volunteer",
       "organization": "AIESEC",
       "category": "volunteering",
-      "categories": ["exchange"],
+      "categories": [
+        "exchange"
+      ],
       "summary": "Short-term volunteering projects abroad with AIESEC, across about 60 countries and territories.",
       "eligible_summary": "Young people (check AIESEC's criteria)",
-      "disciplines": ["all"],
-      "tags": ["volunteering", "exchange", "travel", "SDG"],
+      "disciplines": [
+        "all"
+      ],
+      "tags": [
+        "volunteering",
+        "exchange",
+        "travel",
+        "SDG"
+      ],
       "location_scope": "global",
       "application_url": "https://aiesec.org/global-volunteer",
       "official_website": "https://aiesec.org/",
       "source_url": "https://aiesec.org/global-volunteer",
       "verification_notes": "DRAFT, not verified. aiesec.org on 2026-11-16 states no age range, fees or Nigeria-specific details (life/health insurance is mandatory; costs are explained later). The AIESEC in Nigeria site wasn't found. Confirm eligibility and fees with AIESEC in Nigeria before publishing.",
       "publish": false
+    },
+    {
+      "title": "Microsoft Imagine Cup 2027",
+      "organization": "Microsoft",
+      "category": "competition",
+      "categories": [
+        "grant",
+        "entrepreneurship"
+      ],
+      "summary": "Microsoft's global startup competition for early-stage software startups. Student founders have their own category, with a US$25,000 prize.",
+      "eligible_summary": "Registered software startups, founders 18+",
+      "description": "Imagine Cup is Microsoft's startup competition for early-stage companies building software on Microsoft Azure. It isn't only for students any more, but there is a Student Startup category.\n\nChoose your category carefully, because you can enter only one:\n- Student Startup: every founder must be an enrolled student. The prize is US$25,000 plus US$250,000 in Azure credits, and that is the most an entry in this category can win.\n- Any other category (Developer Tools, Retail, Healthcare & Life Sciences, Cybersecurity, Financial Services, Deep Tech + Physical AI): student founders may enter these too, and they compete for the top prizes of US$250,000, US$50,000 and US$25,000.",
+      "eligibility": "- Your startup must be a legal entity founded on or after November 2, 2024\n- Founders must be at least 18\n- It must be a private, for-profit startup building a software product that has not raised Series C or later\n- It must be headquartered in a country where Azure services are available, and not under comprehensive US sanctions. Nigeria isn't among the excluded countries the rules name\n- Student Startup category only: all founders must be enrolled at an accredited institution at some point between September 30, 2026 and May 31, 2027\n- Past Imagine Cup winners can't enter",
+      "benefits": "First prize: US$250,000 cash and US$1,000,000 in Azure credits\nSecond prize: US$50,000 cash and US$350,000 in Azure credits\nThird prize: US$25,000 cash and US$350,000 in Azure credits\nStudent Prize (Student Startup category): US$25,000 cash and US$250,000 in Azure credits\nEligible participants can also earn Azure credits through Microsoft for Startups. Credits have no cash value.",
+      "requirements": "- A registered company, and a founder or officer who can sign for it\n- A Microsoft Azure subscription ID\n- A product using at least 10 Azure services, with at least US$1 of usage on each, by the deadline\n- Company, founder and product details, plus the materials the application asks for",
+      "application_steps": "Create an account on the official Imagine Cup 2027 platform\nWait for the email confirming your startup is eligible (up to 24 hours on US business days)\nJoin Microsoft for Startups with your participant code and get an Azure subscription ID\nPick one category and complete the entry\nSubmit before the deadline. You can't edit an entry after submitting",
+      "disciplines": [
+        "all"
+      ],
+      "tags": [
+        "startup",
+        "AI",
+        "software",
+        "tech",
+        "cloud",
+        "Azure",
+        "Microsoft",
+        "student startup",
+        "innovation"
+      ],
+      "location_scope": "global",
+      "location": "Global",
+      "delivery_format": "online",
+      "deadline": "2027-02-28",
+      "deadline_note": "11:59 pm CST on February 28, which is 6:59 am WAT on March 1. Start early: your account must be approved first.",
+      "funding_type": "cash_prize",
+      "funding_amount_min": 25000,
+      "funding_amount_max": 250000,
+      "funding_currency": "USD",
+      "funding_note": "US$250,000 is the overall first prize. Entries in the Student Startup category can win US$25,000 at most.",
+      "application_url": "https://2027.imaginecup.com/",
+      "official_website": "https://imaginecup.microsoft.com/",
+      "source_url": "https://imaginecup.microsoft.com/en-us/support/faq",
+      "verified_on": "2026-12-15",
+      "verification_notes": "Read the Official Rules PDF (last updated Nov 4, 2026), the FAQ and 2027.imaginecup.com on 2026-12-15. Rules s.9 and s.13: Student Startup entries can't win First/Second/Third Prize. No fee and no equity terms are stated. Nigeria isn't named either way.",
+      "publish": true,
+      "featured": true
+    },
+    {
+      "title": "GETAccelerated Cohort 5: DeepTech for Impact",
+      "organization": "Grooming Endowment Trust",
+      "category": "grant",
+      "categories": [
+        "entrepreneurship"
+      ],
+      "summary": "Six-month programme for five Nigerian deep-tech ventures. Each gets a ₦1 million grant and can compete for ₦30 million and ₦20 million awards.",
+      "eligible_summary": "Nigerian deep-tech ventures with a prototype",
+      "description": "GETAccelerated is Grooming Endowment Trust's programme for early-stage startups. Cohort 5 backs five ventures building on real science or engineering, with funding, mentorship, laboratories and prototyping facilities.\n\nFocus areas: advanced AI and computing, robotics and automation, climate and energy, biotechnology and health, agriculture and food, advanced materials and manufacturing, and electronics, IoT and embedded systems.",
+      "eligibility": "- A Nigerian-founded or Nigeria-based venture that will deliver value in Nigeria\n- Clear scientific, engineering or technological differentiation\n- At least a proof of concept, experimental prototype or equivalent technical validation\n- At least one founder or core team member with relevant technical expertise\n- You own, or have legitimate access to, the technology\n- You can take part from January to April 2027",
+      "benefits": "₦1 million non-dilutive bootcamp grant for each of the 5 selected ventures\nTwo competitive showcase awards of ₦30 million and ₦20 million\nTechnical and commercial mentorship\nAccess to specialist laboratories, prototyping facilities and technical talent\nMarket access, industry partnerships and investment-readiness support",
+      "requirements": "- Details of your venture, team and technology\n- Evidence of your proof of concept or prototype\nApplying is free.",
+      "application_steps": "Open the official Cohort 5 application form\nComplete every section, including your technology and impact case\nSubmit before the deadline\nIf selected, attend the residential bootcamp (planned for late January or early February 2027)",
+      "disciplines": [
+        "all"
+      ],
+      "tags": [
+        "startup",
+        "deep tech",
+        "AI",
+        "robotics",
+        "hardware",
+        "energy",
+        "biotech",
+        "agritech",
+        "innovation",
+        "tech"
+      ],
+      "location_scope": "nigeria",
+      "location": "Nigeria, with a residential bootcamp",
+      "delivery_format": "hybrid",
+      "deadline": "2027-01-17",
+      "deadline_time": "23:59",
+      "funding_type": "grant",
+      "funding_amount_min": 1000000,
+      "funding_amount_max": 31000000,
+      "funding_currency": "NGN",
+      "funding_note": "₦55 million pool for 5 ventures: ₦1 million each, plus one ₦30 million and one ₦20 million competitive award.",
+      "application_url": "https://docs.google.com/forms/d/e/1FAIpQLSeHODkHUxbdpQ1uJHLzavz8lYPr9NfsiL7Y5UmFc-5n2Fm5Cw/viewform",
+      "official_website": "https://www.groomingendowment.org/",
+      "source_url": "https://getgrantprogram.groomingendowment.org/acceleratedEvents",
+      "verified_on": "2026-12-15",
+      "verification_notes": "GET's own site lists Cohort 5 (opens Dec 09, 2026) and links Apply via bit.ly/GETAcc5. Read the form 'Application Form: GETAccelerated Cohort 5' on 2026-12-15: deadline 17 January 2027, 11:59 PM WAT; free to apply. GET's site shows the end date as 'Jan 17, 2026', a typo: the form and Radio Nigeria (2026-12-12) both say 2027. Maximum shown = 1m + 30m for one venture.",
+      "publish": true,
+      "featured": true
+    },
+    {
+      "title": "Allianz MoveNow Social Innovation Challenge 2026",
+      "organization": "Social Shifters and Allianz",
+      "category": "grant",
+      "categories": [
+        "competition",
+        "entrepreneurship"
+      ],
+      "summary": "Grants of US$5,000 and US$10,000 for youth-led startups and projects in digital finance, health equality and climate resilience.",
+      "eligible_summary": "Founders aged 18–30, registered or not",
+      "description": "The MoveNow Social Innovation Challenge funds youth-led startups and projects that tackle a clear social or environmental problem. Solutions for and from underserved communities are prioritised.\n\nThere are three award categories:\n- Financial confidence in the digital economy\n- Closing the health gap: equality in health ecosystems\n- Community-led climate resilience",
+      "eligibility": "- Founders and every listed team member must be aged 18–30\n- Young people must hold at least 51% of the startup, or be most of the decision-makers in an unregistered group\n- You don't need to be registered. A registered startup must be no more than 5 years old; an unregistered group needs at least 6 months of consistent work to show\n- You must have moved beyond the idea stage\n- Your project must align with at least one UN Sustainable Development Goal\n- Open to most countries. The excluded countries are Russia, Belarus, Syria, North Korea, Iran, Cuba and Venezuela, so Nigerians can apply\n- One project per entrant. Solo founders can enter",
+      "benefits": "In each of the three categories: one grant of US$10,000 and four grants of US$5,000 (US$90,000 in total)\nFree founder support and learning materials\nAn Allianz business mentor for finalists",
+      "requirements": "- A completed submission on the official portal\n- Evidence of progress, such as activities, pilots or work with your community\nEntry is free.",
+      "application_steps": "Register on the official submissions portal\nChoose the award category that fits your project\nComplete your submission and show the progress you've made\nSubmit before 6:00 pm WAT on December 18. Late entries aren't accepted",
+      "disciplines": [
+        "all"
+      ],
+      "tags": [
+        "startup",
+        "social impact",
+        "SDG",
+        "climate",
+        "health",
+        "fintech",
+        "finance",
+        "youth",
+        "innovation",
+        "Allianz"
+      ],
+      "location_scope": "global",
+      "location": "Most countries, including Nigeria",
+      "delivery_format": "online",
+      "opens_at": "2026-10-07",
+      "deadline": "2026-12-18",
+      "deadline_time": "18:00",
+      "deadline_note": "The official time is 5:00 pm UTC. No extensions.",
+      "funding_type": "grant",
+      "funding_amount_min": 5000,
+      "funding_amount_max": 10000,
+      "funding_currency": "USD",
+      "funding_note": "15 grants in total: three of US$10,000 and twelve of US$5,000.",
+      "application_url": "https://globalinnovationchallenge.awardsplatform.com/",
+      "official_website": "https://www.socialshifters.co/",
+      "source_url": "https://www.socialshifters.co/allianz-movenow-social-innovation-challenge/",
+      "verified_on": "2026-12-15",
+      "verification_notes": "Read the official challenge page, Guidelines PDF and FAQ PDF on 2026-12-15. The FAQ lists the only excluded countries; Nigeria isn't one. Guidelines s.3.1: no entry fee; s.4.5: no extensions.",
+      "publish": true,
+      "featured": true
+    },
+    {
+      "title": "TEF Entrepreneurship Programme 2027",
+      "organization": "Tony Elumelu Foundation",
+      "category": "entrepreneurship",
+      "categories": [
+        "grant"
+      ],
+      "summary": "US$5,000 non-refundable seed capital, training and mentorship for African entrepreneurs. Applications open on January 1.",
+      "eligible_summary": "Africans 18+ with an idea or a business under 5 years",
+      "description": "The Tony Elumelu Foundation's yearly programme trains, mentors and funds African entrepreneurs. You can apply with only a business idea.\n\nSelection runs in stages: application, due diligence, shortlist, training, business plan and pitch, then seed capital. Only participants who complete the required stages receive the money.",
+      "eligibility": "- African, aged 18 or above\n- You have a business idea, or a business no older than 5 years\n- You live in Africa and will run the business in Africa\n- You haven't benefitted from a TEF programme before\n- One application per person in the same window",
+      "benefits": "US$5,000 non-refundable seed capital for participants who complete the programme requirements\nBusiness training and coaching\nA mentor\nMembership of the TEF alumni network",
+      "requirements": "- A valid government-issued ID showing your photo and date of birth\n- A clear headshot\n- Your name on TEFConnect must match your ID exactly\n- Later, if selected: a business plan, financial projections and a 2–3 minute pitch video",
+      "application_steps": "Get your ID and headshot ready, and write out your business idea clearly\nFrom January 1, register on TEFConnect\nComplete the four sections: personal information, business idea, business assessment test and declaration\nSubmit well before March 1",
+      "disciplines": [
+        "all"
+      ],
+      "tags": [
+        "startup",
+        "entrepreneurship",
+        "seed capital",
+        "TEF",
+        "business",
+        "Africa"
+      ],
+      "location_scope": "africa",
+      "location": "Africa, including Nigeria",
+      "delivery_format": "online",
+      "opens_at": "2027-01-01",
+      "deadline": "2027-03-01",
+      "deadline_note": "TEF says its portal opens every year on January 1 and closes on March 1 at midnight. Don't leave it to the last day.",
+      "funding_type": "equity_free",
+      "funding_amount_min": 5000,
+      "funding_amount_max": 5000,
+      "funding_currency": "USD",
+      "funding_note": "Paid only after you complete the training and business plan stages.",
+      "application_url": "https://www.tefconnect.com/",
+      "official_website": "https://www.tonyelumelufoundation.org/",
+      "source_url": "https://www.tonyelumelufoundation.org/tef-entrepreneurship-programme",
+      "verified_on": "2026-12-15",
+      "verification_notes": "Read TEF's programme page on 2026-12-15 (titled TEF2027, 'Get Ready to Apply to #TEF2027'). It gives the yearly window (1 January to 1 March), eligibility and '$5,000 non-refundable seed capital'. TEF hasn't separately published the 2027 closing date: re-check on 2027-01-01. Not marked as a partner; see docs/partnerships.md.",
+      "publish": true,
+      "featured": true
+    },
+    {
+      "title": "XPRIZE Accelerate Learning",
+      "organization": "XPRIZE Foundation",
+      "category": "competition",
+      "categories": [
+        "grant",
+        "challenge"
+      ],
+      "summary": "Two-year global competition for solutions that help first-graders in Sub-Saharan Africa or India master reading and maths.",
+      "eligible_summary": "Individuals, startups, nonprofits, universities",
+      "description": "XPRIZE Accelerate Learning is a US$6 million competition to help children master foundational literacy and numeracy faster and more cheaply. Solutions are tested with real schools in Sub-Saharan Africa or India, so expect a long, demanding commitment. Winners are due to be announced in 2029.\n\nThere are two tracks, and you can enter one or both:\n- Core Track: a gain of at least 25 percentage points for under US$10 per child a year, at school-district scale. Deadline March 15, 2027.\n- Last Mile Moonshot Track: a gain of at least 50 percentage points for under US$40 per child a year, in underserved communities. Deadline February 15, 2027.",
+      "eligibility": "- Anyone can enter whatever their nationality, unless prohibited by US law (sanctions)\n- You can enter as an individual without a registered company. A team of more than one person must be a registered legal entity\n- You must own, or have the rights to, the technology you submit\n- Your solution must be deployed in Sub-Saharan Africa or India",
+      "benefits": "Core Track: US$2.5 million, US$1 million and US$500,000 for the top three, plus up to US$125,000 for each of up to 8 finalists\nMoonshot Track (Sub-Saharan Africa): US$250,000, US$100,000 and US$50,000 for the top three, plus US$33,333 for each of up to 3 finalists\nTeams keep ownership of their intellectual property",
+      "requirements": "- A team profile and registration on XPRIZE's platform\n- A signed Competitor Agreement\n- A written qualifying submission for each track\nThe registration fee is waived for teams headquartered in Sub-Saharan Africa.",
+      "application_steps": "Read the official competition guidelines\nCreate an account on XPRIZE's Prize Operations Platform\nRegister your team, then choose a track and Sub-Saharan Africa or India\nSign the Competitor Agreement and send your qualifying submission before your track's deadline",
+      "disciplines": [
+        "all"
+      ],
+      "tags": [
+        "edtech",
+        "education",
+        "AI",
+        "literacy",
+        "numeracy",
+        "startup",
+        "innovation",
+        "tech"
+      ],
+      "location_scope": "global",
+      "location": "Global, tested in Sub-Saharan Africa or India",
+      "delivery_format": "hybrid",
+      "deadline": "2027-03-15",
+      "deadline_time": "20:00",
+      "deadline_note": "Core Track: March 15. The Moonshot Track closes earlier: February 15, 2027, 8:00 pm WAT.",
+      "funding_type": "cash_prize",
+      "funding_amount_max": 2500000,
+      "funding_currency": "USD",
+      "funding_note": "First prize in the Core Track, from a US$6 million total purse.",
+      "application_url": "https://pop.xprize.org/prizes/accelerate_learning/",
+      "official_website": "https://www.xprize.org/",
+      "source_url": "https://www.xprize.org/competitions/accelerate-learning",
+      "verified_on": "2026-12-15",
+      "verification_notes": "Read the competition page and Competition Guidelines v1.0 (2026-11-10) on 2026-12-15: s.2.5 purse, s.5.1 eligibility, s.5.3 fees (US$700/US$300, waived for Sub-Saharan Africa) and deadlines (19:00 UTC). XPRIZE's 'Pay It Forward' share option is voluntary. All dates are marked preliminary: re-check in January.",
+      "publish": true
+    },
+    {
+      "title": "DIV Fund: Development Innovation Grants",
+      "organization": "Development Innovation Ventures (DIV) Fund",
+      "category": "grant",
+      "categories": [
+        "entrepreneurship"
+      ],
+      "summary": "Grants in three stages for tested innovations that improve lives in low- and middle-income countries. Not for ideas or untested prototypes.",
+      "eligible_summary": "Registered organisations with a tested solution",
+      "description": "The DIV Fund backs solutions to poverty that are already being used in the real world and could one day reach over a million people.\n\nYou apply for the stage that matches your evidence:\n- Stage 1, pilot: up to US$300,000\n- Stage 2, test and position for scale: up to US$1 million\n- Stage 3, scale: up to US$4 million",
+      "eligibility": "- A registered organisation: startup, social enterprise, nonprofit, business, university or research institution. Individuals can't apply\n- Your solution must be past the prototype stage and already tested or used in a real-world setting\n- It must serve people in low- or middle-income countries. Local organisations are welcome\n- Intermediaries such as incubators, accelerators and bootcamps are typically not funded",
+      "benefits": "A grant paid in milestones: up to US$300,000 (Stage 1), US$1 million (Stage 2) or US$4 million (Stage 3). These are ceilings, and you request what you need.",
+      "requirements": "- A clear theory of change backed by evidence\n- Evidence on impact, cost-effectiveness and how it could scale\n- The online application form (you can download a copy to prepare)\nCo-funding is valued but not required.",
+      "application_steps": "Read the Request for Proposals in full\nDecide which stage fits your evidence\nDownload the application form and prepare your answers offline\nSubmit through the DIV Fund's online portal",
+      "disciplines": [
+        "all"
+      ],
+      "tags": [
+        "startup",
+        "social impact",
+        "education",
+        "edtech",
+        "health",
+        "agriculture",
+        "innovation",
+        "development"
+      ],
+      "location_scope": "global",
+      "location": "Low- and middle-income countries, including Nigeria",
+      "delivery_format": "online",
+      "is_rolling": true,
+      "deadline_note": "Applications are accepted all year. Funding panels meet several times a year.",
+      "funding_type": "grant",
+      "funding_amount_max": 4000000,
+      "funding_currency": "USD",
+      "funding_note": "US$4 million is the Stage 3 ceiling. Pilots (Stage 1) can get up to US$300,000.",
+      "application_url": "https://www.div.fund/apply/form",
+      "official_website": "https://www.div.fund/",
+      "source_url": "https://www.div.fund/apply",
+      "verified_on": "2026-12-15",
+      "verification_notes": "Read div.fund/apply and /apply/rfp on 2026-12-15: 'accepts applications on a rolling basis throughout the year'; stage caps 300k / 1m / 4m. Aggregators quote older caps (200k / 1.5m).",
+      "publish": true
+    },
+    {
+      "title": "ACT Foundation Grant 2027",
+      "organization": "Aspire Coronation Trust (ACT) Foundation",
+      "category": "grant",
+      "summary": "Scale-up grants for established African nonprofits and social enterprises in health, environment, entrepreneurship and leadership.",
+      "eligible_summary": "Registered organisations, 2+ years old, 3+ paid staff",
+      "description": "ACT Foundation's 2027 cycle funds proven work that is ready to grow, for 6–12 months. It isn't for new ideas or individuals: your organisation needs a track record.\n\nFocus areas: health, environment, entrepreneurship and leadership.",
+      "eligibility": "- A legally registered African nonprofit, NGO, community organisation or eligible social enterprise\n- At least 24 months of registration and operation\n- A functioning board or trustees\n- At least 3 paid full-time or part-time staff\n- The work must be delivered in Africa, directly by your organisation\n- Individuals can't receive this grant",
+      "benefits": "A scale-up grant lasting 6–12 months. ACT doesn't publish the amount.",
+      "requirements": "- Evidence of what you have already achieved\n- The extra results ACT's funding would unlock\n- One application per organisation, in English. You can't revise it after submitting\nMatching funds aren't required.",
+      "application_steps": "Check that your organisation meets every requirement\nOpen the ACT Connect portal from ACT's official page\nComplete the application in English\nReview it carefully, then submit before the deadline",
+      "disciplines": [
+        "all"
+      ],
+      "tags": [
+        "nonprofit",
+        "NGO",
+        "social enterprise",
+        "social impact",
+        "health",
+        "environment",
+        "climate",
+        "leadership"
+      ],
+      "location_scope": "africa",
+      "location": "Africa, including Nigeria",
+      "delivery_format": "online",
+      "opens_at": "2026-11-30",
+      "deadline": "2026-12-20",
+      "deadline_time": "23:59",
+      "deadline_note": "Some other sites still say December 18. ACT's own page says December 20.",
+      "funding_type": "grant",
+      "funding_note": "ACT doesn't state an amount on its official page.",
+      "application_url": "https://actrustfoundation.org/grant_application",
+      "official_website": "https://actrustfoundation.org/",
+      "source_url": "https://actrustfoundation.org/grant_application",
+      "verified_on": "2026-12-15",
+      "verification_notes": "Read actrustfoundation.org/grant_application on 2026-12-15: 'Closes: Sunday, 20 December 2026, 11:59 PM WAT'. Its Apply button uses a tinyurl, so we link to the official page instead. No amount is published.",
+      "publish": true
+    },
+    {
+      "title": "Student Venture Capital Grant (S-VCG)",
+      "organization": "Federal Ministry of Education, Nigeria",
+      "category": "grant",
+      "categories": [
+        "entrepreneurship"
+      ],
+      "summary": "Federal Government equity-free funding for student-led ventures in science, technology, engineering, maths and medical science.",
+      "eligible_summary": "Nigerian tertiary students, 300 level and above",
+      "description": "S-VCG is the Federal Ministry of Education's fund for student-led businesses. The second round closed on September 30, 2026. As of December 15, 2026, the portal shows applications closed and we found no announced date for the next round.\n\nUse the time to prepare: the requirements below are from the round that just closed, so a new round may differ.",
+      "eligibility": "From the last round:\n- Enrolled at a Nigerian university, polytechnic or college of education, public or private\n- 300 level or its equivalent and above. Students in lower levels can join a team led by someone who qualifies\n- A business registered with the CAC\n- A project in science, technology, engineering, mathematics or medical sciences\n- Beyond proof of concept, not just an idea",
+      "benefits": "Up to ₦50 million in equity-free funding, released in stages as you reach milestones\nFeedback and support to validate your venture\nA listing in the national innovation repository",
+      "requirements": "From the last round:\n- CAC registration\n- A business plan with spending milestones and key performance indicators\n- A pitch video and funding request",
+      "application_steps": "Register your business with the CAC\nMove your project beyond proof of concept\nPrepare a business plan with milestones and a pitch video\nApply on the official S-VCG portal when a new round opens",
+      "disciplines": [
+        "all"
+      ],
+      "tags": [
+        "startup",
+        "student startup",
+        "SVCG",
+        "STEM",
+        "tech",
+        "innovation",
+        "government"
+      ],
+      "location_scope": "nigeria",
+      "location": "Nigeria",
+      "deadline": "2026-09-30",
+      "deadline_note": "The second round closed on September 30, 2026.",
+      "keep_when_closed": true,
+      "funding_type": "government_grant",
+      "funding_amount_max": 50000000,
+      "funding_currency": "NGN",
+      "funding_note": "Per venture, released in milestone-based stages.",
+      "application_url": "https://svcg.education.gov.ng/",
+      "official_website": "https://svcg.education.gov.ng/",
+      "source_url": "https://svcg.education.gov.ng/",
+      "verified_on": "2026-12-15",
+      "verification_notes": "Portal read on 2026-12-15: 'Applications Closed', up to N50M, 'equity-free seed investment'. Closing date from Voice of Nigeria (von.gov.ng, 2026-09-05). When the next round opens, update THIS record's dates rather than adding a new one.",
+      "publish": true
     }
   ]
 }

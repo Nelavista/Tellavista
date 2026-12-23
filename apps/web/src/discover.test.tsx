@@ -8,7 +8,7 @@ import { createRoot, type Root } from 'react-dom/client';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
-import { safeExternalUrl } from './lib/discover';
+import { daysLeftLabel, formatClosingTime, formatDeadline, safeExternalUrl } from './lib/discover';
 import { Discover } from './routes/Discover';
 import { DiscoverDetail } from './routes/DiscoverDetail';
 
@@ -77,6 +77,55 @@ afterEach(() => {
 });
 
 describe('Discover', () => {
+  it('shows funding, the countdown and the closing time, and filters by funding', async () => {
+    const funded = {
+      ...card,
+      deadline: '2027-01-15',
+      deadline_time: '18:00',
+      is_rolling: false,
+      status: 'closing_soon',
+      days_left: 3,
+      funding: {
+        type: 'equity_investment',
+        type_label: 'Equity investment',
+        funding_class: 'dilutive',
+        class_label: 'Takes equity',
+        amount_text: 'Up to US$1 million',
+        amount_min: null,
+        amount_max: 1000000,
+        currency: 'USD',
+        note: null,
+        equity_required: true,
+        repayment_required: false,
+      },
+    };
+    const fetchMock = vi.fn(async () => jsonResponse(200, { opportunities: [funded], categories: ['competition'] }));
+    vi.stubGlobal('fetch', fetchMock);
+
+    const container = mount(
+      <MemoryRouter initialEntries={['/opportunities/discover?funding=dilutive']}>
+        <Routes>
+          <Route path="/opportunities/discover" element={<Discover />} />
+        </Routes>
+      </MemoryRouter>,
+    );
+
+    await waitFor(() => expect(container.textContent).toContain('Up to US$1 million equity investment'));
+    expect(String(fetchMock.mock.calls[0]?.[0 as never])).toContain('funding=dilutive');
+    expect(container.textContent).toContain('Takes equity');
+    expect(container.textContent).toContain('3 days left');
+    expect(container.textContent).toContain('6:00 pm WAT');
+  });
+
+  it('formats closing times and countdowns', () => {
+    expect(formatClosingTime('00:30')).toBe('12:30 am');
+    expect(formatClosingTime('23:59')).toBe('11:59 pm');
+    expect(formatDeadline('2027-01-15', null)).not.toContain('WAT');
+    expect(daysLeftLabel(0)).toBe('Closing today');
+    expect(daysLeftLabel(1)).toBe('1 day left');
+    expect(daysLeftLabel(null)).toBeNull();
+  });
+
   it('sends the URL category filter to the API and lists the cards', async () => {
     const fetchMock = vi.fn(async () =>
       jsonResponse(200, { opportunities: [card], categories: ['competition', 'entrepreneurship'] }),

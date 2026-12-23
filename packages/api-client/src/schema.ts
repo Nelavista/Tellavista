@@ -282,6 +282,7 @@ export type NewsletterStatusOut = Schemas['NewsletterStatusOut'];
 // competitions...). The student shapes are a fixed contract the mobile app uses.
 export type DiscoverCardOut = Schemas['DiscoverCardOut'];
 export type DiscoverDetailOut = Schemas['DiscoverDetailOut'];
+export type DiscoverFundingOut = Schemas['DiscoverFundingOut'];
 export type DiscoverListOut = Schemas['DiscoverListOut'];
 export type DiscoverMineOut = Schemas['DiscoverMineOut'];
 export type DiscoverSavedOut = Schemas['DiscoverSavedOut'];

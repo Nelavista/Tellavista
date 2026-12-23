@@ -31,8 +31,12 @@ const TEXT_FIELDS: Array<[string, string, 'input' | 'textarea' | 'url' | 'date']
   ['eligible_summary', 'Eligible (short line)', 'input'],
   ['location', 'Location', 'input'],
   ['deadline', 'Deadline', 'date'],
+  ['deadline_time', 'Closing time (HH:MM, WAT; empty = end of day)', 'input'],
   ['opens_at', 'Opens on', 'date'],
   ['deadline_note', 'Deadline note', 'input'],
+  ['funding_amount_min', 'Funding: minimum per applicant (whole number)', 'input'],
+  ['funding_amount_max', 'Funding: maximum per applicant (whole number)', 'input'],
+  ['funding_note', 'Funding note (e.g. pool shared by 5 ventures)', 'input'],
   ['application_url', 'Official application URL', 'url'],
   ['official_website', 'Official website', 'url'],
   ['source_url', 'Source URL (where you verified it)', 'url'],
@@ -56,6 +60,9 @@ const EMPTY_FORM: Form = {
   is_rolling: false,
   is_partner: false,
   featured: false,
+  keep_when_closed: false,
+  funding_type: '',
+  funding_currency: '',
 };
 
 function toForm(row: OpsDiscoverOut): Form {
@@ -73,6 +80,9 @@ function toForm(row: OpsDiscoverOut): Form {
   form.is_rolling = row.is_rolling;
   form.is_partner = row.is_partner;
   form.featured = row.featured;
+  form.keep_when_closed = row.keep_when_closed ?? false;
+  form.funding_type = row.funding_type ?? '';
+  form.funding_currency = row.funding_currency ?? '';
   return form;
 }
 
@@ -100,7 +110,19 @@ function toPayload(form: Form): Record<string, unknown> {
   payload.is_rolling = Boolean(form.is_rolling);
   payload.is_partner = Boolean(form.is_partner);
   payload.featured = Boolean(form.featured);
+  payload.keep_when_closed = Boolean(form.keep_when_closed);
+  payload.funding_type = form.funding_type || null;
+  payload.funding_currency = form.funding_currency || null;
   return payload;
+}
+
+/** A funding type reads with its class, so ops see what students will be told. */
+function optionLabel(key: string, option: string, tax: OpsDiscoverTaxonomyOut | null): string {
+  if (key === 'funding_type' && tax) {
+    const type = tax.funding_types.find((t) => t.key === option);
+    if (type) return `${type.label} (${tax.funding_classes[type.funding_class] ?? type.funding_class})`;
+  }
+  return option.replace(/_/g, ' ');
 }
 
 function errorText(err: unknown, fallback: string): string {
@@ -251,6 +273,16 @@ export function Discover(): JSX.Element {
 
       {editing !== null ? (
         <Panel title={editing === 'new' ? 'New listing' : `Edit #${editing.id}`}>
+          {editing !== 'new' && editing.possible_duplicate ? (
+            <Banner tone="warning">
+              <p>
+                Possible duplicate of #{editing.possible_duplicate.id} “{editing.possible_duplicate.title}” (
+                {editing.possible_duplicate.organization}
+                {editing.possible_duplicate.is_archived ? ', archived' : ''}). If it is the same programme, delete
+                this draft and update that listing instead.
+              </p>
+            </Banner>
+          ) : null}
           {editing !== 'new' && editing.publish_problems.length > 0 ? (
             <Banner tone="info">
               <p>Before it can be published: {editing.publish_problems.join(' ')}</p>
@@ -286,6 +318,8 @@ export function Discover(): JSX.Element {
                 ['category', 'Category', tax?.categories ?? [String(form.category)]],
                 ['location_scope', 'Location scope', tax?.location_scopes ?? [String(form.location_scope)]],
                 ['delivery_format', 'Format', ['', ...(tax?.delivery_formats ?? [])]],
+                ['funding_type', 'Funding type', ['', ...(tax?.funding_types.map((t) => t.key) ?? [])]],
+                ['funding_currency', 'Funding currency', ['', ...(tax?.currencies ?? [])]],
               ] as Array<[string, string, string[]]>
             ).map(([key, label, options]) => (
               <div key={key}>
@@ -300,7 +334,7 @@ export function Discover(): JSX.Element {
                 >
                   {options.map((option) => (
                     <option key={option} value={option}>
-                      {option ? option.replace(/_/g, ' ') : 'Not stated'}
+                      {option ? optionLabel(key, option, tax) : key === 'funding_type' ? 'No funding' : 'Not stated'}
                     </option>
                   ))}
                 </select>
@@ -333,6 +367,7 @@ export function Discover(): JSX.Element {
                 ['is_rolling', 'No closing date published'],
                 ['is_partner', 'Signed Nelavista partner'],
                 ['featured', 'Featured'],
+                ['keep_when_closed', 'Keep as a closed record (publish after it closes, for reference)'],
               ] as Array<[string, string]>
             ).map(([key, label]) => (
               <label className="nv-check" key={key}>

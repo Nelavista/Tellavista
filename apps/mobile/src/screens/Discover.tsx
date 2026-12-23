@@ -79,11 +79,35 @@ function formatDate(value: string | null | undefined): string | null {
   return date.toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' });
 }
 
+/** "18:00" -> "6:00 pm". Closing times are 24-hour HH:MM in WAT. */
+function formatClosingTime(hhmm: string): string {
+  const [h, m] = hhmm.split(':').map(Number);
+  if (h === undefined || m === undefined || Number.isNaN(h) || Number.isNaN(m)) return hhmm;
+  return `${h % 12 || 12}:${String(m).padStart(2, '0')} ${h < 12 ? 'am' : 'pm'}`;
+}
+
 function deadlineText(card: DiscoverCardOut): string {
   if (card.is_rolling) return 'Rolling deadline';
   const date = formatDate(card.deadline);
-  if (date) return card.status === 'closed' ? `Closed ${date}` : `Closes ${date}`;
+  if (date) {
+    const time = card.deadline_time ? `, ${formatClosingTime(card.deadline_time)} WAT` : '';
+    return card.status === 'closed' ? `Closed ${date}` : `Closes ${date}${time}`;
+  }
   return card.deadline_note ?? 'Deadline not stated';
+}
+
+function daysLeftLabel(days: number | null | undefined): string {
+  if (days === null || days === undefined) return 'Closing soon';
+  if (days === 0) return 'Closing today';
+  return `${days} day${days === 1 ? '' : 's'} left`;
+}
+
+/** "Up to ₦50 million grant. No equity, no repayment." (amount formatted by the API). */
+function fundingText(card: DiscoverCardOut): string | null {
+  const funding = card.funding;
+  if (!funding) return null;
+  const head = funding.amount_text ? `${funding.amount_text} ${funding.type_label.toLowerCase()}` : funding.type_label;
+  return `${head}. ${funding.class_label}.`;
 }
 
 function isWebUrl(url: string | null | undefined): url is string {
@@ -103,7 +127,7 @@ function CardBadges({ card }: { card: DiscoverCardOut }): JSX.Element | null {
   const badges: JSX.Element[] = [];
   if (card.verification_status === 'verified') badges.push(<Badge key="v" label="Verified" tone="info" />);
   if (card.is_partner) badges.push(<Badge key="p" label="Partner" tone="info" />);
-  if (card.status === 'closing_soon') badges.push(<Badge key="c" label="Closing soon" tone="warn" />);
+  if (card.status === 'closing_soon') badges.push(<Badge key="c" label={daysLeftLabel(card.days_left)} tone="warn" />);
   if (card.status === 'closed') badges.push(<Badge key="x" label="Closed" tone="muted" />);
   if (card.applied) badges.push(<Badge key="a" label="Applied" tone="ok" />);
   else if (card.saved) badges.push(<Badge key="s" label="Saved" tone="muted" />);
@@ -111,11 +135,12 @@ function CardBadges({ card }: { card: DiscoverCardOut }): JSX.Element | null {
 }
 
 function CardRow({ card, onPress }: { card: DiscoverCardOut; onPress: () => void }): JSX.Element {
+  const funding = fundingText(card);
   return (
     <ListRow
       title={card.title}
       subtitle={card.organization}
-      meta={`${humanize(card.category)}. ${deadlineText(card)}`}
+      meta={`${humanize(card.category)}. ${deadlineText(card)}${funding ? ` ${funding}` : ''}`}
       badge={<CardBadges card={card} />}
       onPress={onPress}
     />
@@ -132,10 +157,19 @@ const STATUS_OPTIONS: ReadonlyArray<{ value: StatusFilter; label: string }> = [
   { value: 'closing_soon', label: 'Closing soon' },
 ];
 
+type FundingFilter = 'any' | 'non_dilutive' | 'dilutive' | 'debt';
+const FUNDING_OPTIONS: ReadonlyArray<{ value: FundingFilter; label: string }> = [
+  { value: 'any', label: 'Offers money' },
+  { value: 'non_dilutive', label: 'No equity, no repayment' },
+  { value: 'dilutive', label: 'Takes equity' },
+  { value: 'debt', label: 'Must be repaid' },
+];
+
 export function DiscoverScreen({ category: initialCategory }: { category?: string }): JSX.Element {
   const nav = useNav();
   const [category, setCategory] = React.useState<string | null>(initialCategory ?? null);
   const [status, setStatus] = React.useState<StatusFilter | null>(null);
+  const [funding, setFunding] = React.useState<FundingFilter | null>(null);
   const [verified, setVerified] = React.useState(false);
   const [query, setQuery] = React.useState('');
   const q = useDebounced(query.trim());
@@ -144,6 +178,7 @@ export function DiscoverScreen({ category: initialCategory }: { category?: strin
   if (category) params.set('category', category);
   if (q) params.set('q', q);
   if (status) params.set('status', status);
+  if (funding) params.set('funding', funding);
   if (verified) params.set('verified', 'true');
   const qs = params.toString();
   const { remote, reload } = useApi<DiscoverListOut>(`/discover${qs ? `?${qs}` : ''}`);
@@ -154,10 +189,11 @@ export function DiscoverScreen({ category: initialCategory }: { category?: strin
     if (remote.status === 'ready' && remote.data.categories.length > 0) setCategories(remote.data.categories);
   }, [remote]);
 
-  const filtered = Boolean(category || q || status || verified);
+  const filtered = Boolean(category || q || status || funding || verified);
   function clear(): void {
     setCategory(null);
     setStatus(null);
+    setFunding(null);
     setVerified(false);
     setQuery('');
   }
@@ -193,6 +229,7 @@ export function DiscoverScreen({ category: initialCategory }: { category?: strin
         />
       ) : null}
       <Chips options={STATUS_OPTIONS} value={status} onChange={setStatus} allLabel="Any deadline" />
+      <Chips options={FUNDING_OPTIONS} value={funding} onChange={setFunding} allLabel="Any funding" />
       <Checkbox checked={verified} label="Verified only" onChange={setVerified} />
 
       {remote.status === 'loading' ? <Loading /> : null}
@@ -376,6 +413,14 @@ export function DiscoverDetailScreen({ slug }: { slug: string }): JSX.Element {
         {opp.deadline_note && !opp.is_rolling && opp.deadline ? <Muted>{opp.deadline_note}</Muted> : null}
         {opp.summary ? <Body>{opp.summary}</Body> : null}
       </Card>
+
+      {opp.funding ? (
+        <Card tone="tinted">
+          <H2>Funding</H2>
+          <Body>{fundingText(opp)}</Body>
+          {opp.funding.note ? <Muted>{opp.funding.note}</Muted> : null}
+        </Card>
+      ) : null}
 
       <Card>
         {opp.status === 'closed' ? (

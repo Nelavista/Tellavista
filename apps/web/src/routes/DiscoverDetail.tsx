@@ -14,7 +14,14 @@ import { BadgeCheck, ExternalLink } from 'lucide-react';
 import * as React from 'react';
 import { Link, useParams } from 'react-router-dom';
 
-import { formatDiscoverDate, labelFor, safeExternalUrl } from '../lib/discover';
+import {
+  daysLeftLabel,
+  formatDeadline,
+  formatDiscoverDate,
+  fundingHeadline,
+  labelFor,
+  safeExternalUrl,
+} from '../lib/discover';
 import { ApiError, http } from '../lib/http';
 import { useApiResource } from '../lib/resource';
 
@@ -164,7 +171,7 @@ export function DiscoverDetail(): JSX.Element {
             {opp.status === 'closed' ? (
               <Badge tone="neutral">Closed</Badge>
             ) : opp.status === 'closing_soon' ? (
-              <Badge tone="warning">Closing soon</Badge>
+              <Badge tone="warning">{daysLeftLabel(opp.days_left) ?? 'Closing soon'}</Badge>
             ) : (
               <Badge tone="success">Open</Badge>
             )}
@@ -181,12 +188,18 @@ export function DiscoverDetail(): JSX.Element {
           <li>
             <strong>Deadline:</strong>{' '}
             {opp.deadline
-              ? formatDiscoverDate(opp.deadline)
+              ? formatDeadline(opp.deadline, opp.deadline_time)
               : opp.is_rolling
                 ? 'No closing date published'
                 : 'Not stated by the organiser'}
             {opp.deadline_note ? ` — ${opp.deadline_note}` : ''}
           </li>
+          {opp.funding ? (
+            <li>
+              <strong>Funding:</strong> {fundingHeadline(opp.funding)}. {opp.funding.class_label}.
+              {opp.funding.note ? ` ${opp.funding.note}` : ''}
+            </li>
+          ) : null}
           {opp.eligible_summary ? (
             <li>
               <strong>Eligible:</strong> {opp.eligible_summary}

@@ -14,10 +14,20 @@ Trust rules (the same ones the ops console enforces, see `app.services.discover.
   unverified draft students never see.
 * An entry is published ONLY if it asks to be (`"publish": true`) AND passes every
   publish check (verified, source, application route, deadline or rolling, not
-  closed). A closed programme is never published, whatever the manifest says.
+  closed). A closed programme is never published as open; one marked
+  `keep_when_closed` is published straight into the closed programmes list, for
+  reference.
+* A new entry that looks like a listing already in the database under another slug
+  (same application link, or the same title apart from the year) is skipped, never
+  added twice (`catalog.find_duplicate`).
 * Upserts by slug (default "<organization> <title>"), so re-running is safe. A row
   ops has since edited in the console (its notes no longer carry the seed marker)
-  is left alone unless `overwrite=True`.
+  is left alone unless `overwrite=True`. With `new_only=True`, only missing
+  listings are added and every existing row is left exactly as it is.
+
+Funding (V1 PR #44): `funding_type`, `funding_amount_min`/`_max` (what ONE applicant
+can receive, in whole units of `funding_currency`), `funding_note`, `deadline_time`
+("HH:MM" in WAT) and `keep_when_closed` go through the same validation as an ops edit.
 """
 from __future__ import annotations
 
@@ -53,6 +63,7 @@ def run(
     entries: Iterable[Mapping[str, Any]] | None = None,
     *,
     overwrite: bool = False,
+    new_only: bool = False,
 ) -> dict[str, int]:
     """Upsert the manifest. Returns counts; the caller commits."""
     report = {"created": 0, "updated": 0, "skipped": 0, "invalid": 0, "published": 0, "drafts": 0}
@@ -62,6 +73,9 @@ def run(
         )
         opp = db.scalar(select(StudentOpportunity).where(StudentOpportunity.slug == slug))
         is_new = opp is None
+        if not is_new and new_only:
+            report["skipped"] += 1
+            continue
         if (
             opp is not None
             and not overwrite
@@ -97,6 +111,11 @@ def run(
             if not is_new:
                 db.refresh(opp)
             report["invalid"] += 1
+            continue
+
+        if is_new and catalog.find_duplicate(db, opp) is not None:
+            savepoint.rollback()
+            report["skipped"] += 1
             continue
 
         verified_on = entry.get("verified_on")

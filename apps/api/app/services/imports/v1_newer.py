@@ -57,7 +57,13 @@ from app.services.academia.campus_maps import (
     category_from_name,
     to_micro,
 )
-from app.services.discover.catalog import safe_external_url
+from app.services.discover.catalog import (
+    CLOSING_TIME_RE,
+    CURRENCIES,
+    FUNDING_TYPE_CLASS,
+    MAX_FUNDING_AMOUNT,
+    safe_external_url,
+)
 
 # Kept in step with app.seed.campus_map.SEED_KIND, so seeded and imported points
 # dedupe against each other on (university, title).
@@ -108,6 +114,11 @@ def _int(value: Any) -> int | None:
         return int(value)
     except (TypeError, ValueError):
         return None
+
+
+def _amount(value: Any) -> int | None:
+    amount = _int(value)
+    return amount if amount and 0 < amount <= MAX_FUNDING_AMOUNT else None
 
 
 class _Users:
@@ -165,6 +176,9 @@ def _discover_fields(row: dict, users: _Users) -> dict[str, Any]:
     if verification not in VERIFICATION_STATUSES:
         verification = "unverified"
     published = bool(row.get("is_published")) and verification == VERIFICATION_VERIFIED
+    closing_time = _text(row.get("deadline_time"))
+    funding_type = _text(row.get("funding_type"))
+    currency = (_text(row.get("funding_currency")) or "").upper()
     return {
         "title": _text(row.get("title"), 200) or "",
         "organization": _text(row.get("organization"), 150) or "",
@@ -188,6 +202,13 @@ def _discover_fields(row: dict, users: _Users) -> dict[str, Any]:
         "is_rolling": bool(row.get("is_rolling")),
         "deadline_note": _text(row.get("deadline_note"), 200),
         "manually_closed": bool(row.get("manually_closed")),
+        "deadline_time": closing_time if closing_time and CLOSING_TIME_RE.fullmatch(closing_time) else None,
+        "keep_when_closed": bool(row.get("keep_when_closed")),
+        "funding_type": funding_type if funding_type in FUNDING_TYPE_CLASS else None,
+        "funding_amount_min": _amount(row.get("funding_amount_min")),
+        "funding_amount_max": _amount(row.get("funding_amount_max")),
+        "funding_currency": currency if currency in CURRENCIES else None,
+        "funding_note": _text(row.get("funding_note"), 200),
         "application_url": safe_external_url(row.get("application_url")),
         "official_website": safe_external_url(row.get("official_website")),
         "source_url": safe_external_url(row.get("source_url")),

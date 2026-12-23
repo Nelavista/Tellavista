@@ -11,6 +11,25 @@ from typing import Literal
 from pydantic import BaseModel
 
 DiscoverStatus = Literal["open", "closing_soon", "closed"]
+FundingClass = Literal["non_dilutive", "dilutive", "debt"]
+
+
+class DiscoverFundingOut(BaseModel):
+    """The money a listing offers, ready to show. `amount_text` is formatted on the
+    server ("Up to ₦50 million") so web and mobile read the same words."""
+
+    type: str
+    type_label: str
+    funding_class: FundingClass
+    # "No equity, no repayment" | "Takes equity" | "Must be repaid".
+    class_label: str
+    amount_text: str | None = None
+    amount_min: int | None = None
+    amount_max: int | None = None
+    currency: str | None = None
+    note: str | None = None
+    equity_required: bool
+    repayment_required: bool
 
 
 class DiscoverCardOut(BaseModel):
@@ -26,6 +45,12 @@ class DiscoverCardOut(BaseModel):
     deadline: date | None = None
     is_rolling: bool
     deadline_note: str | None = None
+    # The organiser's closing time on the deadline day, "HH:MM" in WAT.
+    deadline_time: str | None = None
+    # Whole days to the deadline while it is open; null when closed or no deadline.
+    days_left: int | None = None
+    # Null when the listing offers no money.
+    funding: DiscoverFundingOut | None = None
     status: DiscoverStatus
     verification_status: str
     is_partner: bool
@@ -77,6 +102,14 @@ class DiscoverReportOut(BaseModel):
 # --- ops --------------------------------------------------------------------
 
 
+class OpsDiscoverDuplicateOut(BaseModel):
+    id: int
+    slug: str
+    title: str
+    organization: str
+    is_archived: bool
+
+
 class OpsDiscoverOut(BaseModel):
     """Everything ops edits, plus the state and counts the console needs."""
 
@@ -103,6 +136,13 @@ class OpsDiscoverOut(BaseModel):
     deadline: date | None = None
     is_rolling: bool
     deadline_note: str | None = None
+    deadline_time: str | None = None
+    keep_when_closed: bool = False
+    funding_type: str | None = None
+    funding_amount_min: int | None = None
+    funding_amount_max: int | None = None
+    funding_currency: str | None = None
+    funding_note: str | None = None
     manually_closed: bool
     application_url: str | None = None
     official_website: str | None = None
@@ -127,6 +167,9 @@ class OpsDiscoverOut(BaseModel):
     save_count: int = 0
     applied_count: int = 0
     open_report_count: int = 0
+    # Set on a single listing (create, read, edit): another listing that looks like
+    # the same programme. A warning for ops, never a block.
+    possible_duplicate: OpsDiscoverDuplicateOut | None = None
 
 
 class OpsDiscoverListOut(BaseModel):
@@ -158,6 +201,12 @@ class OpsDiscoverReportListOut(BaseModel):
     reports: list[OpsDiscoverReportOut]
 
 
+class OpsFundingTypeOut(BaseModel):
+    key: str
+    label: str
+    funding_class: FundingClass
+
+
 class OpsDiscoverTaxonomyOut(BaseModel):
     """The allowed keys, so the admin form never hard-codes a list that drifts."""
 
@@ -168,3 +217,6 @@ class OpsDiscoverTaxonomyOut(BaseModel):
     delivery_formats: list[str]
     report_reasons: list[str]
     actions: list[str]
+    funding_types: list[OpsFundingTypeOut]
+    funding_classes: dict[str, str]
+    currencies: list[str]

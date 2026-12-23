@@ -33,11 +33,13 @@ from app.api.v1.domains.discover.schemas import (
     DiscoverReportOut,
     DiscoverSavedOut,
     OpsDiscoverActionOut,
+    OpsDiscoverDuplicateOut,
     OpsDiscoverListOut,
     OpsDiscoverOut,
     OpsDiscoverReportListOut,
     OpsDiscoverReportOut,
     OpsDiscoverTaxonomyOut,
+    OpsFundingTypeOut,
 )
 from app.core import flags
 from app.core.authz import require_permission
@@ -87,11 +89,13 @@ def list_discover(
     status: Literal["open", "closing_soon"] | None = Query(default=None),
     verified: bool | None = Query(default=None),
     saved: bool | None = Query(default=None),
+    funding: Literal["any", "non_dilutive", "dilutive", "debt"] | None = Query(default=None),
     user: User = Depends(get_current_user),
     db: Session = Depends(get_db),
 ) -> DiscoverListOut:
     """The live feed: published, verified, not archived, not closed (and already
-    open). Featured first, then the nearest deadline."""
+    open). Featured first, then the nearest deadline. `funding=any` keeps listings
+    that offer money; a class keeps those whose money is of that class."""
     rows, categories = catalog.list_discover(
         db,
         user,
@@ -100,6 +104,7 @@ def list_discover(
         status=status,
         verified=verified,
         saved=saved,
+        funding=funding,
     )
     return DiscoverListOut(opportunities=_cards(db, user, rows), categories=categories)
 
@@ -221,6 +226,14 @@ class OpsDiscoverIn(BaseModel):
     deadline: str | None = Field(default=None, max_length=10)
     is_rolling: bool = False
     deadline_note: str | None = Field(default=None, max_length=200)
+    deadline_time: str | None = Field(default=None, max_length=5)
+    keep_when_closed: bool = False
+    funding_type: str | None = Field(default=None, max_length=30)
+    # Text is accepted ("50,000,000"); the catalog parses it and explains a bad value.
+    funding_amount_min: int | str | None = Field(default=None)
+    funding_amount_max: int | str | None = Field(default=None)
+    funding_currency: str | None = Field(default=None, max_length=3)
+    funding_note: str | None = Field(default=None, max_length=200)
     application_url: str | None = Field(default=None, max_length=500)
     official_website: str | None = Field(default=None, max_length=500)
     source_url: str | None = Field(default=None, max_length=500)
@@ -253,6 +266,14 @@ class OpsDiscoverPatchIn(BaseModel):
     deadline: str | None = Field(default=None, max_length=10)
     is_rolling: bool | None = None
     deadline_note: str | None = Field(default=None, max_length=200)
+    deadline_time: str | None = Field(default=None, max_length=5)
+    keep_when_closed: bool | None = None
+    funding_type: str | None = Field(default=None, max_length=30)
+    # Text is accepted ("50,000,000"); the catalog parses it and explains a bad value.
+    funding_amount_min: int | str | None = Field(default=None)
+    funding_amount_max: int | str | None = Field(default=None)
+    funding_currency: str | None = Field(default=None, max_length=3)
+    funding_note: str | None = Field(default=None, max_length=200)
     application_url: str | None = Field(default=None, max_length=500)
     official_website: str | None = Field(default=None, max_length=500)
     source_url: str | None = Field(default=None, max_length=500)
@@ -309,6 +330,13 @@ def _ops_out(opp: StudentOpportunity, counts: dict[str, int] | None = None) -> O
         deadline=opp.deadline,
         is_rolling=opp.is_rolling,
         deadline_note=opp.deadline_note,
+        deadline_time=opp.deadline_time,
+        keep_when_closed=opp.keep_when_closed,
+        funding_type=opp.funding_type,
+        funding_amount_min=opp.funding_amount_min,
+        funding_amount_max=opp.funding_amount_max,
+        funding_currency=opp.funding_currency,
+        funding_note=opp.funding_note,
         manually_closed=opp.manually_closed,
         application_url=opp.application_url,
         official_website=opp.official_website,
@@ -336,7 +364,17 @@ def _ops_out(opp: StudentOpportunity, counts: dict[str, int] | None = None) -> O
 
 
 def _ops_one(db: Session, opp: StudentOpportunity) -> OpsDiscoverOut:
-    return _ops_out(opp, catalog.counts_for(db, [opp.id])[opp.id])
+    out = _ops_out(opp, catalog.counts_for(db, [opp.id])[opp.id])
+    duplicate = catalog.find_duplicate(db, opp)
+    if duplicate is not None:
+        out.possible_duplicate = OpsDiscoverDuplicateOut(
+            id=duplicate.id,
+            slug=duplicate.slug,
+            title=duplicate.title,
+            organization=duplicate.organization,
+            is_archived=duplicate.is_archived,
+        )
+    return out
 
 
 def _opportunity(db: Session, opportunity_id: int) -> StudentOpportunity:
@@ -375,6 +413,12 @@ def discover_taxonomy(
         delivery_formats=list(catalog.DELIVERY_FORMATS),
         report_reasons=list(REPORT_REASONS),
         actions=list(catalog.OPS_ACTIONS),
+        funding_types=[
+            OpsFundingTypeOut(key=key, label=label, funding_class=cls)
+            for key, label, cls in catalog.FUNDING_TYPES
+        ],
+        funding_classes={key: value["label"] for key, value in catalog.FUNDING_CLASSES.items()},
+        currencies=list(catalog.CURRENCIES),
     )
 
 

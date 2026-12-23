@@ -1663,7 +1663,8 @@ export interface paths {
         /**
          * List Discover
          * @description The live feed: published, verified, not archived, not closed (and already
-         *     open). Featured first, then the nearest deadline.
+         *     open). Featured first, then the nearest deadline. `funding=any` keeps listings
+         *     that offer money; a class keeps those whose money is of that class.
          */
         get: operations["list_discover_v1_discover_get"];
         put?: never;
@@ -5421,6 +5422,11 @@ export interface components {
             is_rolling: boolean;
             /** Deadline Note */
             deadline_note?: string | null;
+            /** Deadline Time */
+            deadline_time?: string | null;
+            /** Days Left */
+            days_left?: number | null;
+            funding?: components["schemas"]["DiscoverFundingOut"] | null;
             /**
              * Status
              * @enum {string}
@@ -5463,6 +5469,11 @@ export interface components {
             is_rolling: boolean;
             /** Deadline Note */
             deadline_note?: string | null;
+            /** Deadline Time */
+            deadline_time?: string | null;
+            /** Days Left */
+            days_left?: number | null;
+            funding?: components["schemas"]["DiscoverFundingOut"] | null;
             /**
              * Status
              * @enum {string}
@@ -5508,6 +5519,38 @@ export interface components {
             verified_at?: string | null;
             /** Last Checked At */
             last_checked_at?: string | null;
+        };
+        /**
+         * DiscoverFundingOut
+         * @description The money a listing offers, ready to show. `amount_text` is formatted on the
+         *     server ("Up to ₦50 million") so web and mobile read the same words.
+         */
+        DiscoverFundingOut: {
+            /** Type */
+            type: string;
+            /** Type Label */
+            type_label: string;
+            /**
+             * Funding Class
+             * @enum {string}
+             */
+            funding_class: "non_dilutive" | "dilutive" | "debt";
+            /** Class Label */
+            class_label: string;
+            /** Amount Text */
+            amount_text?: string | null;
+            /** Amount Min */
+            amount_min?: number | null;
+            /** Amount Max */
+            amount_max?: number | null;
+            /** Currency */
+            currency?: string | null;
+            /** Note */
+            note?: string | null;
+            /** Equity Required */
+            equity_required: boolean;
+            /** Repayment Required */
+            repayment_required: boolean;
         };
         /** DiscoverListOut */
         DiscoverListOut: {
@@ -7317,6 +7360,19 @@ export interface components {
             /** Message */
             message: string;
         };
+        /** OpsDiscoverDuplicateOut */
+        OpsDiscoverDuplicateOut: {
+            /** Id */
+            id: number;
+            /** Slug */
+            slug: string;
+            /** Title */
+            title: string;
+            /** Organization */
+            organization: string;
+            /** Is Archived */
+            is_archived: boolean;
+        };
         /** OpsDiscoverIn */
         OpsDiscoverIn: {
             /** Title */
@@ -7372,6 +7428,23 @@ export interface components {
             is_rolling: boolean;
             /** Deadline Note */
             deadline_note?: string | null;
+            /** Deadline Time */
+            deadline_time?: string | null;
+            /**
+             * Keep When Closed
+             * @default false
+             */
+            keep_when_closed: boolean;
+            /** Funding Type */
+            funding_type?: string | null;
+            /** Funding Amount Min */
+            funding_amount_min?: number | string | null;
+            /** Funding Amount Max */
+            funding_amount_max?: number | string | null;
+            /** Funding Currency */
+            funding_currency?: string | null;
+            /** Funding Note */
+            funding_note?: string | null;
             /** Application Url */
             application_url?: string | null;
             /** Official Website */
@@ -7451,6 +7524,23 @@ export interface components {
             is_rolling: boolean;
             /** Deadline Note */
             deadline_note?: string | null;
+            /** Deadline Time */
+            deadline_time?: string | null;
+            /**
+             * Keep When Closed
+             * @default false
+             */
+            keep_when_closed: boolean;
+            /** Funding Type */
+            funding_type?: string | null;
+            /** Funding Amount Min */
+            funding_amount_min?: number | null;
+            /** Funding Amount Max */
+            funding_amount_max?: number | null;
+            /** Funding Currency */
+            funding_currency?: string | null;
+            /** Funding Note */
+            funding_note?: string | null;
             /** Manually Closed */
             manually_closed: boolean;
             /** Application Url */
@@ -7506,6 +7596,7 @@ export interface components {
              * @default 0
              */
             open_report_count: number;
+            possible_duplicate?: components["schemas"]["OpsDiscoverDuplicateOut"] | null;
         };
         /** OpsDiscoverPatchIn */
         OpsDiscoverPatchIn: {
@@ -7553,6 +7644,20 @@ export interface components {
             is_rolling?: boolean | null;
             /** Deadline Note */
             deadline_note?: string | null;
+            /** Deadline Time */
+            deadline_time?: string | null;
+            /** Keep When Closed */
+            keep_when_closed?: boolean | null;
+            /** Funding Type */
+            funding_type?: string | null;
+            /** Funding Amount Min */
+            funding_amount_min?: number | string | null;
+            /** Funding Amount Max */
+            funding_amount_max?: number | string | null;
+            /** Funding Currency */
+            funding_currency?: string | null;
+            /** Funding Note */
+            funding_note?: string | null;
             /** Application Url */
             application_url?: string | null;
             /** Official Website */
@@ -7619,6 +7724,26 @@ export interface components {
             report_reasons: string[];
             /** Actions */
             actions: string[];
+            /** Funding Types */
+            funding_types: components["schemas"]["OpsFundingTypeOut"][];
+            /** Funding Classes */
+            funding_classes: {
+                [key: string]: string;
+            };
+            /** Currencies */
+            currencies: string[];
+        };
+        /** OpsFundingTypeOut */
+        OpsFundingTypeOut: {
+            /** Key */
+            key: string;
+            /** Label */
+            label: string;
+            /**
+             * Funding Class
+             * @enum {string}
+             */
+            funding_class: "non_dilutive" | "dilutive" | "debt";
         };
         /** OpsGigActionOut */
         OpsGigActionOut: {
@@ -13264,6 +13389,7 @@ export interface operations {
                 status?: ("open" | "closing_soon") | null;
                 verified?: boolean | null;
                 saved?: boolean | null;
+                funding?: ("any" | "non_dilutive" | "dilutive" | "debt") | null;
             };
             header?: {
                 authorization?: string | null;

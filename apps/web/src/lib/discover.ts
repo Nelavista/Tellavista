@@ -1,4 +1,5 @@
 /** Labels and link rules shared by the Discover screens. */
+import type { DiscoverFundingOut } from '@nelavista/api-client';
 
 const CATEGORY_LABELS: Record<string, string> = {
   scholarship: 'Scholarship',
@@ -48,3 +49,37 @@ export function safeExternalUrl(raw: string | null | undefined): string | null {
     return null;
   }
 }
+
+/** "18:00" -> "6:00 pm". Closing times are stored as 24-hour HH:MM in WAT. */
+export function formatClosingTime(hhmm: string): string {
+  const [h, m] = hhmm.split(':').map(Number);
+  if (h === undefined || m === undefined || Number.isNaN(h) || Number.isNaN(m)) return hhmm;
+  return `${h % 12 || 12}:${String(m).padStart(2, '0')} ${h < 12 ? 'am' : 'pm'}`;
+}
+
+/** "15 January 2027, 6:00 pm WAT", or just the date when no closing time is known. */
+export function formatDeadline(iso: string, time?: string | null): string {
+  const day = formatDiscoverDate(iso);
+  return time ? `${day}, ${formatClosingTime(time)} WAT` : day;
+}
+
+/** "3 days left" / "Closing today", for a listing in its last 14 days. */
+export function daysLeftLabel(days: number | null | undefined): string | null {
+  if (days === null || days === undefined) return null;
+  if (days === 0) return 'Closing today';
+  return `${days} day${days === 1 ? '' : 's'} left`;
+}
+
+/** "Up to ₦50 million grant" — the amount (formatted by the API) and the type. */
+export function fundingHeadline(funding: DiscoverFundingOut): string {
+  const type = funding.type_label.toLowerCase();
+  return funding.amount_text ? `${funding.amount_text} ${type}` : funding.type_label;
+}
+
+/** The student filter for money: the API's `funding` query values. */
+export const FUNDING_FILTERS: ReadonlyArray<{ value: string; label: string }> = [
+  { value: 'any', label: 'Offers money' },
+  { value: 'non_dilutive', label: 'No equity, no repayment' },
+  { value: 'dilutive', label: 'Takes equity' },
+  { value: 'debt', label: 'Must be repaid' },
+];
